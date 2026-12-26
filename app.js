@@ -3164,4 +3164,11 @@
 
   // Initial Render
   renderAll();
+
+  // Register Service Worker for PWA installation & offline caching
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 })();
