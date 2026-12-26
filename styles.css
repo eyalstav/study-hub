@@ -362,13 +362,6 @@ code {
   flex-direction: column;
   gap: 8px;
 }
-.footer-btns-row {
-  display: flex;
-  gap: 8px;
-}
-.footer-btns-row .ghost-btn {
-  flex: 1;
-}
 
 /* Main Stage */
 .main-stage {
@@ -491,6 +484,11 @@ code {
 }
 .icon-btn:hover {
   background: var(--surface-alt);
+}
+.icon-btn.is-active {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .pill-btn {

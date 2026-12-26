@@ -42,11 +42,6 @@
       <nav class="sidebar-nav" id="sidebarNav" aria-label="ניווט פרקים"></nav>
 
       <div class="sidebar-footer">
-        <div class="footer-btns-row">
-          <button class="ghost-btn" id="exportProgressBtn" title="ייצוא התקדמות לקובץ JSON">↓ ייצוא</button>
-          <button class="ghost-btn" id="importProgressBtn" title="ייבוא התקדמות מקובץ JSON">↑ ייבוא</button>
-          <input type="file" id="importProgressInput" accept=".json" style="display:none;">
-        </div>
         <button class="ghost-btn" id="resetProgressBtn" title="אפס התקדמות שמורה" style="width:100%;">↺ איפוס התקדמות</button>
       </div>
     </aside>
@@ -69,6 +64,9 @@
 
         <div class="topbar-left">
           <button class="pill-btn" id="markCompleteBtn" title="סמן שקף כהושלם">○ סמן כהושלם</button>
+          <button class="icon-btn" id="fullscreenToggleBtn" title="מסך מלא (F)" aria-label="מעבר למסך מלא">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
           <button class="icon-btn" id="themeToggleBtn" title="החלף מצב בהיר/כהה" aria-label="החלף מצב תצוגה">🌙</button>
         </div>
 

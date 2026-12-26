@@ -3105,50 +3105,43 @@
     renderAll();
   });
 
-  const exportProgressBtn = document.getElementById('exportProgressBtn');
-  const importProgressBtn = document.getElementById('importProgressBtn');
-  const importProgressInput = document.getElementById('importProgressInput');
-  if (exportProgressBtn) {
-    exportProgressBtn.addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'linear-algebra-20109-progress.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-  }
-  if (importProgressBtn && importProgressInput) {
-    importProgressBtn.addEventListener('click', () => importProgressInput.click());
-    importProgressInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result));
-          state = {
-            ...defaultState,
-            ...parsed,
-            completedSlides: parsed.completedSlides || {},
-            exerciseStatus: parsed.exerciseStatus || {},
-            quickChecks: parsed.quickChecks || {}
-          };
-          document.documentElement.setAttribute('data-theme', state.theme);
-          themeToggleBtn.textContent = state.theme === 'dark' ? '☀️' : '🌙';
-          saveState();
-          renderAll();
-          alert('ההתקדמות יובאה בהצלחה!');
-        } catch {
-          alert('קובץ לא תקין.');
-        }
-      };
-      reader.readAsText(file);
-      importProgressInput.value = '';
-    });
+  const fullscreenToggleBtn = document.getElementById('fullscreenToggleBtn');
+  const FS_ENTER_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+  const FS_EXIT_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>';
+  const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const syncFullscreenBtn = () => {
+    if (!fullscreenToggleBtn) return;
+    const active = isFullscreen();
+    fullscreenToggleBtn.innerHTML = active ? FS_EXIT_SVG : FS_ENTER_SVG;
+    fullscreenToggleBtn.title = active ? 'יציאה ממסך מלא (Esc)' : 'מסך מלא (F)';
+    fullscreenToggleBtn.setAttribute('aria-label', active ? 'יציאה ממסך מלא' : 'מעבר למסך מלא');
+    fullscreenToggleBtn.classList.toggle('is-active', active);
+  };
+  const toggleFullscreen = () => {
+    try {
+      if (isFullscreen()) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        const p = exit && exit.call(document);
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        const el = document.documentElement;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        const p = req && req.call(el);
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    } catch {
+      // Ignore fullscreen errors (e.g. blocked by browser policy)
+    }
+  };
+  if (fullscreenToggleBtn) {
+    if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled) {
+      fullscreenToggleBtn.style.display = 'none';
+    } else {
+      fullscreenToggleBtn.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', syncFullscreenBtn);
+      document.addEventListener('webkitfullscreenchange', syncFullscreenBtn);
+      syncFullscreenBtn();
+    }
   }
 
   prevSlideBtn.addEventListener('click', goPrev);
@@ -3164,6 +3157,8 @@
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
       goPrev();
+    } else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      toggleFullscreen();
     }
   });
 
