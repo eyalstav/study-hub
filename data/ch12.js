@@ -1,0 +1,405 @@
+window.CHAPTER_DATA = window.CHAPTER_DATA || {};
+
+window.CHAPTER_DATA.ch12 = {
+  id: 'ch12',
+  slides: [
+    // ================= SLIDE 1: INTRO & VIDEOS =================
+    {
+      tag: 'פרק 12 · שקף 1 מתוך 7',
+      title: 'המכפלה הסקלרית — מבוא וסרטונים (12.1–12.5)',
+      subtitle: 'אורך, זווית, אורתוגונליות, משלים אורתוגונלי $U^\perp$, היטלים ותהליך גרם-שמידט!',
+      blocks: [
+        {
+          type: 'html',
+          content: String.raw`
+            <p>עד עכשיו ידענו לדבר על קווים ומישורים, אבל לא על <strong>אורך</strong> או <strong>זווית ישרה ($90^\circ$)</strong>. פרק 12 מוסיף ל-$\mathbb{R}^n$ את <strong>המכפלה הסקלרית</strong> — ומביא לנו כלים יפהפיים: המשלים האורתוגונלי $U^\perp$, נוסחת ההיטל, ו<strong>תהליך גרם-שמידט</strong> שמופיע בכל ממ״ן 15!</p>
+            <div class="roadmap-grid">
+              <div class="roadmap-step">
+                <strong>12.1 · מכפלה סקלרית ונורמה</strong>
+                <span>$a\cdot b = \sum a_i b_i$, $\|a\| = \sqrt{a\cdot a}$, קושי-שוורץ $|a\cdot b|\le \|a\|\|b\|$.</span>
+              </div>
+              <div class="roadmap-step">
+                <strong>12.2–12.3 · אורתוגונליות ו-$U^\perp$</strong>
+                <span>$\mathbb{R}^n = U \oplus U^\perp$, $(U^\perp)^\perp = U$, $P(A) = (W_R)^\perp$!</span>
+              </div>
+              <div class="roadmap-step">
+                <strong>12.4 · בסיס אורתונורמלי והיטל</strong>
+                <span>קבוצה אורתוגונלית תמיד בת״ל! נוסחת ההיטל על $U$.</span>
+              </div>
+              <div class="roadmap-step">
+                <strong>12.5 · תהליך גרם-שמידט</strong>
+                <span>הפיכת כל בסיס לבסיס אורתוגונלי (ומנורמל = אורתונורמלי).</span>
+              </div>
+            </div>
+          `
+        },
+        {
+          type: 'videos',
+          heading: '🎬 סרטוני יוטיוב מומלצים לפרק 12',
+          intro: 'אינטואיציה עמוקה למכפלה סקלרית והיטלים (3Blue1Brown) + מדריך נקי לגרם-שמידט.',
+          items: [
+            {
+              id: 'LyGKycYT2v0',
+              lang: 'en',
+              channel: '3Blue1Brown',
+              title: 'Dot products and duality (Chapter 9)',
+              note: 'אינטואיציה מושלמת לקשר שבין מכפלה סקלרית להיטל אורתוגונלי.'
+            },
+            {
+              id: 'zHbfZWZJTGc',
+              lang: 'en',
+              channel: 'Professor Dave Explains',
+              title: 'The Gram-Schmidt Process',
+              note: 'הסבר ברור, קצר וממוקד של שלבי תהליך גרם-שמידט עם דוגמה!'
+            }
+          ]
+        }
+      ]
+    },
+
+    // ================= SLIDE 2: DOT PRODUCT, NORM & CAUCHY-SCHWARZ =================
+    {
+      tag: 'פרק 12 · שקף 2 מתוך 7',
+      title: 'מכפלה סקלרית, נורמה וקושי-שוורץ (12.1)',
+      subtitle: 'תכונות החיוביות, אי-שוויון קושי-שוורץ ואורך של וקטור.',
+      blocks: [
+        {
+          type: 'def',
+          label: 'הגדרות 12.1.1 & 12.1.3 & משפט 12.1.2',
+          content: String.raw`
+            <p>לכל $a=(a_1,\dots,a_n),\; b=(b_1,\dots,b_n) \in \mathbb{R}^n$:
+            $$a \cdot b = \sum_{i=1}^n a_i b_i = a^t b, \qquad \|a\| = \sqrt{a\cdot a} = \sqrt{\sum_{i=1}^n a_i^2}$$</p>
+            <p style="margin:6px 0 0;"><strong>4 התכונות:</strong> סימטריות ($a\cdot b = b\cdot a$), לינאריות ברכיב ראשון, לינאריות ברכיב שני, ו<strong>חיוביות</strong>: $a\cdot a \ge 0$, וגם $a\cdot a = 0 \iff \mathbf{a = 0}$!</p>
+          `
+        },
+        {
+          type: 'thm',
+          label: 'משפט 12.1.4 — אי-שוויון קושי-שוורץ',
+          content: String.raw`
+            לכל $a,b \in \mathbb{R}^n$:
+            $$|a \cdot b| \le \|a\|\,\|b\|$$
+            (שוויון מתקיים $\iff$ $a$ ו-$b$ תלויים לינארית!)
+          `
+        },
+        {
+          type: 'quick_check',
+          title: '⚡ מיני-תרגול מהיר — מכפלה סקלרית ונורמה',
+          items: [
+            {
+              id: 'ch12-qc1',
+              prompt: String.raw`אם $\|a\| = 3$ ו-$\|b\| = 4$ ו-$a \cdot b = 0$, מהו $\|a + b\|$?`,
+              options: [String.raw`$7$`, String.raw`$5$`, String.raw`$12$`, String.raw`$25$`],
+              correct: 1,
+              explanation: String.raw`משפט פיתגורס: $\|a+b\|^2 = \|a\|^2 + 2(a\cdot b) + \|b\|^2 = 9 + 0 + 16 = 25 \implies \|a+b\| = 5$!`
+            },
+            {
+              id: 'ch12-qc2',
+              prompt: String.raw`עבור $v\in\mathbb{R}^n$, מהו הערך המרבי האפשרי של $v\cdot u$ כש-$\|v\|=2$ ו-$\|u\|=5$?`,
+              options: [String.raw`$7$`, String.raw`$10$`, String.raw`$25$`, String.raw`אינסוף`],
+              correct: 1,
+              explanation: String.raw`מאי-שוויון קושי-שוורץ: $|v\cdot u| \le \|v\|\|u\| = 2\cdot 5 = 10$!`
+            }
+          ]
+        }
+      ]
+    },
+
+    // ================= SLIDE 3: ORTHOGONALITY & U PERP =================
+    {
+      tag: 'פרק 12 · שקף 3 מתוך 7',
+      title: 'אורתוגונליות והמשלים האורתוגונלי $U^\perp$ (12.2–12.3)',
+      subtitle: 'הפירוק $\mathbb{R}^n = U \oplus U^\perp$ והקשר הישיר למערכת ההומוגנית $Ax = 0$!',
+      blocks: [
+        {
+          type: 'def',
+          label: 'הגדרות 12.2.1–12.2.4 & טענה 12.2.3',
+          content: String.raw`
+            <ul>
+              <li>$a \perp b$ ($a$ אורתוגונלי ל-$b$) אם $a\cdot b = 0$.</li>
+              <li><strong>המשלים האורתוגונלי:</strong> $U^\perp = \{v\in\mathbb{R}^n \mid v\cdot u = 0\;\forall u\in U\}$.</li>
+              <li><strong>טענה 12.2.3 (קיצור דרך למציאת $U^\perp$!):</strong> אם $U = \operatorname{Sp}\{u_1,\dots,u_k\}$, אז $v\in U^\perp \iff v\cdot u_i = 0$ לכל $i=1,\dots,k$! (כלומר $U^\perp$ הוא בדיוק <strong>מרחב הפתרונות $P(A)$</strong> של המטריצה ששורותיה הם $u_1,\dots,u_k$ — טענה 12.3.1!)</li>
+            </ul>
+          `
+        },
+        {
+          type: 'thm',
+          label: '⭐ משפט 12.3.2 — הפירוק האורתוגונלי',
+          content: String.raw`
+            לכל תת-מרחב $U \subseteq \mathbb{R}^n$:
+            <ol>
+              <li><strong>$\mathbb{R}^n = U \oplus U^\perp$</strong> — ובפרט <strong>$\dim U^\perp = n - \dim U$</strong>!</li>
+              <li><strong>$(U^\perp)^\perp = U$</strong>!</li>
+            </ol>
+          `
+        },
+        {
+          type: 'quick_check',
+          title: '⚡ מיני-תרגול מהיר — המשלים האורתוגונלי',
+          items: [
+            {
+              id: 'ch12-qc3',
+              prompt: String.raw`אם $U \subseteq \mathbb{R}^5$ עם $\dim U = 2$, מהו $\dim U^\perp$?`,
+              options: [String.raw`$2$`, String.raw`$3$`, String.raw`$5$`, String.raw`$7$`],
+              correct: 1,
+              explanation: String.raw`ממשפט 12.3.2: $\dim U^\perp = 5 - 2 = 3$.`
+            },
+            {
+              id: 'ch12-qc4',
+              prompt: String.raw`אם $W_R$ הוא מרחב השורות של מטריצה $A\in M_{m\times n}(\mathbb{R})$, מהו $(W_R)^\perp$?`,
+              options: [String.raw`מרחב העמודות $W_C$`, String.raw`מרחב הפתרונות $P(A)$ של $Ax = 0$`, String.raw`$\{0\}$`],
+              correct: 1,
+              explanation: String.raw`$Ax = 0$ אומר בדיוק ש-$x$ אורתוגונלי לכל שורה של $A$, כלומר $x \in (W_R)^\perp$ (טענה 12.3.1)!`
+            },
+            {
+              id: 'ch12-qc-open1',
+              kind: 'open',
+              prompt: String.raw`מצאו בסיס ל-$U^\perp$ ב-$\mathbb{R}^3$ עבור $U = \operatorname{Sp}\{(1,-1,2)\}$.`,
+              hint: String.raw`פתרו את המשוואה היחידה $x - y + 2z = 0$!`,
+              solution: String.raw`$x = y - 2z \implies (y-2z, y, z) = y(1,1,0) + z(-2,0,1)$. בסיס: $\{(1,1,0),\; (-2,0,1)\}$ ($\dim U^\perp = 3-1 = 2$ ✓).`
+            }
+          ]
+        }
+      ]
+    },
+
+    // ================= SLIDE 4: ORTHONORMAL BASES & PROJECTIONS =================
+    {
+      tag: 'פרק 12 · שקף 4 מתוך 7',
+      title: 'בסיסים אורתונורמליים והיטלים (12.4)',
+      subtitle: 'בסיס אורתונורמלי חוסך את כל פתרון המערכת למציאת קואורדינטות!',
+      blocks: [
+        {
+          type: 'thm',
+          label: 'משפט 12.4.2, משפט 12.4.4 & מסקנה 12.4.6',
+          content: String.raw`
+            <ul>
+              <li><strong>קבוצה אורתוגונלית</strong> = לא מכילה את $0$ וכל זוג וקטורים בה אורתוגונלי ($u_i\cdot u_j = 0$). <strong>אורתונורמלית</strong> = אורתוגונלית וגם $\|u_i\| = 1$ לכל $i$.</li>
+              <li><strong>משפט 12.4.2:</strong> כל קבוצה אורתוגונלית היא <strong>בלתי תלויה לינארית</strong>!</li>
+              <li><strong>משפט 12.4.4 (קואורדינטות בקליק!):</strong> אם $(u_1,\dots,u_n)$ בסיס אורתונורמלי של $\mathbb{R}^n$, אז לכל $a\in\mathbb{R}^n$:
+              $$a = \sum_{i=1}^n (a\cdot u_i)\,u_i$$</li>
+              <li><strong>מסקנה 12.4.6 (ההיטל האורתוגונלי על $U$):</strong> אם $(u_1,\dots,u_k)$ בסיס <em>אורתוגונלי</em> של $U$, ההיטל של $a\in\mathbb{R}^n$ על $U$ הוא:
+              $$P_U(a) = \sum_{i=1}^k \frac{a\cdot u_i}{\|u_i\|^2}\,u_i$$</li>
+            </ul>
+          `
+        },
+        {
+          type: 'quick_check',
+          title: '⚡ מיני-תרגול מהיר — בסיס אורתוגונלי והיטל',
+          items: [
+            {
+              id: 'ch12-qc5',
+              prompt: String.raw`אם $U$ תת-מרחב ו-$a = w_1 + w_2$ הפירוק היחיד עם $w_1\in U$ ו-$w_2\in U^\perp$, מהו $w_1$?`,
+              options: [String.raw`ההיטל $P_U(a)$`, String.raw`הווקטור $a - P_U(a)$`, String.raw`אפס`],
+              correct: 0,
+              explanation: String.raw`$w_1 = P_U(a) \in U$ ו-$w_2 = a - P_U(a) = P_{U^\perp}(a) \in U^\perp$!`
+            },
+            {
+              id: 'ch12-qc6',
+              prompt: String.raw`האם קבוצה המכילה את $\mathbf{0}$ יכולה להיות אורתוגונלית לפי הגדרת האו״פ (12.4.1)?`,
+              options: [String.raw`כן, כי $0\cdot v = 0$`, String.raw`לא — הגדרה 12.4.1 אוסרת במפורש להכיל את $0$!`],
+              correct: 1,
+              explanation: String.raw`לפי הגדרה 12.4.1 תנאי 1, קבוצה אורתוגונלית <em>אינה</em> מכילה את $0$ — וזה מה שמבטיח שהיא תמיד בת״ל (12.4.2)!`
+            },
+            {
+              id: 'ch12-qc-open2',
+              kind: 'open',
+              prompt: String.raw`חשבו את ההיטל האורתוגונלי של $a = (3, 1)$ על התת-מרחב $U = \operatorname{Sp}\{(1, 1)\}$.`,
+              hint: String.raw`השתמשו במסקנה 12.4.6: $P_U(a) = \dfrac{a\cdot u}{\|u\|^2}\,u$.`,
+              solution: String.raw`$a\cdot u = 3(1)+1(1) = 4$, $\|u\|^2 = 1^2+1^2 = 2$. לכן $P_U(a) = \frac{4}{2}(1,1) = \mathbf{(2, 2)}$. (בדיקה: $a - P_U(a) = (1,-1) \perp (1,1)$! ✓)`
+            }
+          ]
+        }
+      ]
+    },
+
+    // ================= SLIDE 5: GRAM-SCHMIDT + CALCULATOR =================
+    {
+      tag: 'פרק 12 · שקף 5 מתוך 7',
+      title: 'תהליך גרם-שמידט (12.5) + מחשבון שלב-אחר-שלב',
+      subtitle: 'הפוך כל בסיס של U לבסיס אורתוגונלי ואורתונורמלי בלי לטעות בסימנים!',
+      blocks: [
+        {
+          type: 'thm',
+          label: 'משפט 12.5.2 — אלגוריתם גרם-שמידט',
+          content: String.raw`
+            בהינתן בסיס $(u_1,\dots,u_k)$ של $U\subseteq\mathbb{R}^n$, בונים בסיס אורתוגונלי $(u_1^*,\dots,u_k^*)$ של $U$:
+            $$u_1^* = u_1, \qquad u_i^* = u_i - \sum_{p=1}^{i-1} \frac{u_i \cdot u_p^*}{\|u_p^*\|^2}\,u_p^* \qquad (i = 2,\dots,k)$$
+            <p style="margin:6px 0 0;font-size:0.88rem;">לבסיס <strong>אורתונורמלי</strong>: מחלקים כל $u_i^*$ בנורמה שלו: $\hat{u}_i = \dfrac{u_i^*}{\|u_i^*\|}$. (טיפ לחישוב ידני: מותר לכפול $u_i^*$ בסקלר חיובי כדי להיפטר משברים לפני שממשיכים לשלב הבא!)</p>
+          `
+        },
+        {
+          type: 'widget',
+          name: 'gram-schmidt'
+        }
+      ]
+    },
+
+    // ================= SLIDE 6: DEFINITIONS DECK =================
+    {
+      tag: 'פרק 12 · שקף 6 מתוך 7',
+      title: 'סיכום כל ההגדרות והמשפטים של פרק 12 (12.1–12.5)',
+      subtitle: 'כרטיסיות בחינה עצמית על פרק 12 במלואו.',
+      blocks: [
+        {
+          type: 'definitions_deck',
+          items: [
+            { kind: 'def', ref: '12.1.1, 12.1.3', title: 'מכפלה סקלרית ונורמה', body: String.raw`$a\cdot b = \sum a_i b_i$; $\|a\| = \sqrt{a\cdot a}$.` },
+            { kind: 'thm', ref: '12.1.2', title: 'תכונות המכפלה הסקלרית', body: String.raw`סימטריות, לינאריות בכל רכיב, וחיוביות ($a\cdot a\ge 0$, ושווה $0\iff a=0$).` },
+            { kind: 'thm', ref: '12.1.4', title: 'אי-שוויון קושי-שוורץ', body: String.raw`$|a\cdot b| \le \|a\|\,\|b\|$.` },
+            { kind: 'def', ref: '12.2.1–12.2.4', title: 'אורתוגונליות ו-U⊥', body: String.raw`$a\perp b \iff a\cdot b=0$. $U^\perp = \{v\in\mathbb{R}^n \mid v\cdot u=0\;\forall u\in U\}$.` },
+            { kind: 'thm', ref: '12.2.3, 12.3.1', title: 'חישוב U⊥ כמערכת משוואות', body: String.raw`$v\in U^\perp \iff$ אורתוגונלי לאיברי קבוצה פורשת של $U$. לכן $P(A) = (W_R)^\perp$.` },
+            { kind: 'thm', ref: '12.3.2', title: 'הפירוק האורתוגונלי', body: String.raw`$\mathbb{R}^n = U\oplus U^\perp$, $\dim U^\perp = n - \dim U$, ו-$(U^\perp)^\perp = U$.` },
+            { kind: 'def', ref: '12.4.1–12.4.3', title: 'קבוצה אורתוגונלית/אורתונורמלית', body: String.raw`ללא $0$, $u_i\cdot u_j=0$ ($i\neq j$). אורתונורמלית: גם $\|u_i\|=1$. תמיד בת״ל (12.4.2)!` },
+            { kind: 'thm', ref: '12.4.4', title: 'פירוק לפי בסיס אורתונורמלי', body: String.raw`$a = \sum (a\cdot u_i)u_i$, ו-$a\cdot b = \sum (a\cdot u_i)(b\cdot u_i)$.` },
+            { kind: 'cor', ref: '12.4.6', title: 'נוסחת ההיטל האורתוגונלי', body: String.raw`$P_U(a) = \sum \frac{a\cdot u_i}{\|u_i\|^2} u_i$ עבור בסיס אורתוגונלי $(u_1,\dots,u_k)$ של $U$.` },
+            { kind: 'thm', ref: '12.5.1–12.5.2', title: 'תהליך גרם-שמידט', body: String.raw`בונה מכל בסיס של $U$ בסיס אורתוגונלי (ומנורמל) המשמר את $\operatorname{Sp}\{u_1,\dots,u_i\}$ בכל שלב.` }
+          ]
+        }
+      ]
+    },
+
+    // ================= SLIDE 7: EXERCISES (9 QUESTIONS) =================
+    {
+      tag: 'פרק 12 · שקף 7 מתוך 7',
+      title: 'תרגול מדורג — פרק 12 (9 שאלות · ממ״ן 15 ומבחני 2025א)',
+      subtitle: 'מנורמה וגרם-שמידט ועד מטריצות אורתוגונליות ושאלות המבחן האמיתיות!',
+      blocks: [
+        {
+          type: 'exercises',
+          items: [
+            {
+              id: 'ch12-ex1',
+              level: 1,
+              source: 'בסיס · סעיף 12.1–12.2',
+              question: String.raw`מצאו בסיס ל-$U^\perp$ ב-$\mathbb{R}^3$ עבור $U = \operatorname{Sp}\{(1,2,-1),\; (2,1,0)\}$.`,
+              hint: String.raw`פתרו את המערכת ההומוגנית ששורותיה הן שני הווקטורים!`,
+              solution: String.raw`
+                $$\begin{pmatrix}1&2&-1\\2&1&0\end{pmatrix} \xrightarrow{R_2\leftarrow R_2-2R_1} \begin{pmatrix}1&2&-1\\0&-3&2\end{pmatrix}$$
+                <p>נסמן $z = 3t \implies y = 2t,\; x = 3t - 4t = -t$. לכן $U^\perp = \operatorname{Sp}\{(-1, 2, 3)\}$ ($\dim U^\perp = 3 - 2 = 1$ ✓).</p>
+              `
+            },
+            {
+              id: 'ch12-ex2',
+              level: 2,
+              source: 'טכני · סעיף 12.5',
+              question: String.raw`הפעילו תהליך גרם-שמידט על $B = ((1,1,0),\; (1,0,1),\; (0,1,1))$ לקבלת בסיס אורתוגונלי של $\mathbb{R}^3$.`,
+              hint: String.raw`אפשר לבדוק את עצמך במחשבון גרם-שמידט בשקף 5!`,
+              solution: String.raw`
+                <ul>
+                  <li>$u_1^* = (1,1,0)$, $\|u_1^*\|^2 = 2$.</li>
+                  <li>$u_2^* = (1,0,1) - \frac{1}{2}(1,1,0) = \left(\frac{1}{2}, -\frac{1}{2}, 1\right)$ (מכפלה ב-2: $(1,-1,2)$), $\|u_2^*\|^2 = 6$.</li>
+                  <li>$u_3^* = (0,1,1) - \frac{1}{2}(1,1,0) - \frac{1}{6}(1,-1,2) = \left(-\frac{2}{3}, \frac{2}{3}, \frac{2}{3}\right)$ (מכפלה ב-$\frac{3}{2}$: $(-1,1,1)$).</li>
+                </ul>
+                <p>בדיקה: $(1,1,0)\cdot(1,-1,2)=0$, $(1,1,0)\cdot(-1,1,1)=0$, $(1,-1,2)\cdot(-1,1,1)=0$! ✓</p>
+              `
+            },
+            {
+              id: 'ch12-ex3',
+              level: 2,
+              source: 'הוכחה קצרה · סעיף 12.2',
+              question: String.raw`הוכיחו: לכל שני תת-מרחבים $U, W \subseteq \mathbb{R}^n$, מתקיים $(U + W)^\perp = U^\perp \cap W^\perp$.`,
+              hint: String.raw`השתמשו בטענה 12.2.3: וקטור אורתוגונלי ל-$U+W \iff$ אורתוגונלי גם ל-$U$ וגם ל-$W$!`,
+              solution: String.raw`
+                <ul>
+                  <li>$(\subseteq)$: אם $v\in(U+W)^\perp$, מאחר ש-$U\subseteq U+W$ ו-$W\subseteq U+W$, $v$ אורתוגונלי לכל איבר ב-$U$ ולכל איבר ב-$W$ $\implies v\in U^\perp \cap W^\perp$.</li>
+                  <li>$(\supseteq)$: אם $v\in U^\perp \cap W^\perp$, אז לכל $u+w \in U+W$: $v\cdot(u+w) = v\cdot u + v\cdot w = 0 + 0 = 0 \implies v\in(U+W)^\perp$. ✓</li>
+                </ul>
+              `
+            },
+            {
+              id: 'ch12-ex4',
+              level: 3,
+              source: 'ממ״ן 15 · 2025א ש׳ 4',
+              question: String.raw`תהי $A\in M_n(\mathbb{R})$ מטריצה המקיימת $A^t A = I$ (מטריצה אורתוגונלית).<br>
+              א. הוכיחו שקבוצת עמודות המטריצה $A$ היא קבוצה <strong>אורתונורמלית</strong>.<br>
+              ב. הוכיחו שאם ל-$A$ יש ערך עצמי ממשי $\lambda\in\mathbb{R}$, אז בהכרח <strong>$\lambda = 1$ או $\lambda = -1$</strong>.`,
+              hint: String.raw`בא׳: הביטו על האיבר $(i,j)$ במכפלה $A^t A = I$! בב׳: חשבו $(Av)^t (Av)$ בשתי דרכים!`,
+              solution: String.raw`
+                <p><strong>א.</strong> האיבר $(i,j)$ של $A^t A$ הוא מכפלת השורה ה-$i$ של $A^t$ (שהיא העמודה ה-$i$ של $A$!) בעמודה ה-$j$ של $A$. מ-$A^t A = I$:
+                $$A_{[i]}^c \cdot A_{[j]}^c = \delta_{ij} = \begin{cases}1 & i=j\\0 & i\neq j\end{cases}$$
+                לכן עמודות $A$ מהוות קבוצה אורתונורמלית! ✓</p>
+                <p><strong>ב.</strong> יהי $v\neq 0$ המקיים $Av = \lambda v$. אז מצד אחד $(Av)^t(Av) = (\lambda v)^t(\lambda v) = \lambda^2 (v\cdot v)$, ומצד שני $(Av)^t(Av) = v^t(A^t A)v = v^t I v = v\cdot v$. נשווה: $(\lambda^2 - 1)\|v\|^2 = 0$. מאחר ש-$v\neq 0$, $\|v\|^2 > 0$, לכן $\lambda^2 = 1 \implies \mathbf{\lambda = \pm 1}$. ✓</p>
+              `
+            },
+            {
+              id: 'ch12-ex5',
+              level: 3,
+              source: 'ממ״ן 15 · 2025א ש׳ 5א-ב',
+              question: String.raw`יהי $U = \{(2a+2b,\; -2a,\; a+5b,\; 4b) \mid a,b\in\mathbb{R}\} \subseteq \mathbb{R}^4$.<br>
+              א. מצאו בסיס אורתונורמלי ל-$U$.<br>
+              ב. מצאו בסיס אורתונורמלי ל-$U^\perp$.`,
+              hint: String.raw`בא׳: הוציאו בסיס $\{(2,-2,1,0),\; (2,0,5,4)\}$ והפעילו גרם-שמידט! בב׳: פתרו מערכת הומוגנית עם שני הווקטורים כשורות ואז גרם-שמידט!`,
+              solution: String.raw`
+                <p><strong>א.</strong> בסיס ל-$U$: $u_1 = (2,-2,1,0),\; u_2 = (2,0,5,4)$.<br>
+                גרם-שמידט: $u_1^* = (2,-2,1,0)$ ($\|u_1^*\|=3$). $u_2^* = (2,0,5,4) - \frac{9}{9}(2,-2,1,0) = (0,2,4,4)$ ($\|u_2^*\|=6$).<br>
+                ננרמל: <strong>$\left(\frac{2}{3},-\frac{2}{3},\frac{1}{3},0\right),\; \left(0,\frac{1}{3},\frac{2}{3},\frac{2}{3}\right)$</strong>. ✓</p>
+                <p><strong>ב.</strong> נפתור $\begin{pmatrix}2&-2&1&0\\0&2&4&4\end{pmatrix}x = 0 \implies$ בסיס ל-$U^\perp$: $u_3=(2,2,0,-1),\; u_4=(5,4,-2,0)$.<br>
+                גרם-שמידט: $u_3^* = (2,2,0,-1)$ ($\|u_3^*\|=3$), $u_4^* = (5,4,-2,0) - \frac{18}{9}(2,2,0,-1) = (1,0,-2,2)$ ($\|u_4^*\|=3$).<br>
+                ננרמל: <strong>$\left(\frac{2}{3},\frac{2}{3},0,-\frac{1}{3}\right),\; \left(\frac{1}{3},0,-\frac{2}{3},\frac{2}{3}\right)$</strong>. ✓</p>
+              `
+            },
+            {
+              id: 'ch12-ex6',
+              level: 3,
+              source: 'ממ״ן 15 · 2025א ש׳ 5ג',
+              question: String.raw`בהמשך לשאלה הקודמת, נתון שההיטל האורתוגונלי של $w = (1,1,m,n)$ על $U^\perp$ הוא $w_2 = \left(\frac{7}{9}, \frac{2}{3}, k, l\right)$. מצאו את $m, n, k, l$ ואת ההיטל $w_1$ של $w$ על $U$.`,
+              hint: String.raw`השתמשו בנוסחה $w_2 = (w\cdot v_3)v_3 + (w\cdot v_4)v_4$ (או בדרישה $w_2\perp U$ ו-$w-w_2 \perp U^\perp$)!`,
+              solution: String.raw`
+                <p>כיוון ש-$w_2 \in U^\perp$, הוא אורתוגונלי ל-$u_1=(2,-2,1,0)$ ול-$u_2=(2,0,5,4)$:</p>
+                <ul>
+                  <li>$w_2 \cdot u_1 = \frac{14}{9} - \frac{12}{9} + k = 0 \implies \mathbf{k = -\frac{2}{9}}$!</li>
+                  <li>$w_2 \cdot u_2 = \frac{14}{9} + 5\!\left(-\frac{2}{9}\right) + 4l = 0 \implies \frac{4}{9} + 4l = 0 \implies \mathbf{l = -\frac{1}{9}}$!</li>
+                </ul>
+                <p>וכיוון ש-$w_1 = w - w_2 = \left(\frac{2}{9}, \frac{1}{3}, m+\frac{2}{9}, n+\frac{1}{9}\right) \in U$, הוא אורתוגונלי ל-$u_3=(2,2,0,-1)$ ול-$u_4=(5,4,-2,0)$:</p>
+                <ul>
+                  <li>$w_1\cdot u_3 = \frac{4}{9} + \frac{6}{9} - \left(n+\frac{1}{9}\right) = 0 \implies \mathbf{n = 1}$!</li>
+                  <li>$w_1\cdot u_4 = \frac{10}{9} + \frac{12}{9} - 2\!\left(m+\frac{2}{9}\right) = 0 \implies \mathbf{m = 1}$!</li>
+                </ul>
+                <p>לכן $w = (1,1,1,1)$ ו-$w_1 = \left(\frac{2}{9},\; \frac{1}{3},\; \frac{11}{9},\; \frac{10}{9}\right)$! (שיטה הרבה יותר מהירה מהנוסחה!)</p>
+              `
+            },
+            {
+              id: 'ch12-ex7',
+              level: 3,
+              source: 'מבחן אמיתי · 2025א מועד 81 ש׳ 5א',
+              question: String.raw`יהיו $U, V$ תת-מרחבים של $\mathbb{R}^n$. נתון ש-$U^\perp \cap V^\perp \neq \{0\}$. הוכיחו כי <strong>$U + V \neq \mathbb{R}^n$</strong>.`,
+              hint: String.raw`קחו $0\neq w \in U^\perp \cap V^\perp$, הניחו בשלילה $U+V = \mathbb{R}^n$, כתבו $w = u + v$ וחשבו $w\cdot w$!`,
+              solution: String.raw`
+                <p>מהנתון קיים $w\neq 0$ השייך ל-$U^\perp \cap V^\perp$, כלומר $w\cdot u = 0$ לכל $u\in U$ ו-$w\cdot v = 0$ לכל $v\in V$.</p>
+                <p>נניח בשלילה ש-$U + V = \mathbb{R}^n$. אז בפרט קיימים $u\in U,\; v\in V$ כך ש-$w = u + v$. נחשב:</p>
+                $$w\cdot w = w\cdot(u + v) = w\cdot u + w\cdot v = 0 + 0 = 0$$
+                <p>מתכונת החיוביות (משפט 12.1.2ד׳) נובע $w = 0$ — סתירה! לכן <strong>$U + V \neq \mathbb{R}^n$</strong>. ✓</p>
+              `
+            },
+            {
+              id: 'ch12-ex8',
+              level: 4,
+              source: 'מבחן אמיתי · 2025א מועד 84 ש׳ 5ב',
+              question: String.raw`תהי $T:\mathbb{R}^n \to \mathbb{R}^n$ העתקה לינארית. הוכיחו שאם $\ker T = (\operatorname{Im} T)^\perp$, אז <strong>$\ker T = \ker(T^2)$</strong>.`,
+              hint: String.raw`ממשפט 12.3.2 מקבלים $\operatorname{Im} T \oplus \ker T = \mathbb{R}^n$, ובפרט $\operatorname{Im} T \cap \ker T = \{0\}$! עכשיו קחו $v\in\ker(T^2)$ והביטו על $T(v)$!`,
+              solution: String.raw`
+                <p>ממשפט 12.3.2 והנתון $\ker T = (\operatorname{Im} T)^\perp$ נקבל $\operatorname{Im} T \oplus \ker T = \mathbb{R}^n$, ובפרט <strong>$\operatorname{Im} T \cap \ker T = \{0\}$</strong>.</p>
+                <p>ברור ש-$\ker T \subseteq \ker(T^2)$. לכיוון השני, יהי $v\in\ker(T^2)$, כלומר $T(T(v)) = 0$.</p>
+                <p>מצד אחד $T(v) \in \operatorname{Im} T$; מצד שני $T(T(v))=0 \implies T(v) \in \ker T$.<br>
+                לכן $T(v) \in \operatorname{Im} T \cap \ker T = \{0\} \implies T(v) = 0 \implies v\in\ker T$!</p>
+                <p>משתי ההכלות: <strong>$\ker T = \ker(T^2)$</strong>. ✓</p>
+              `
+            },
+            {
+              id: 'ch12-ex9',
+              level: 4,
+              source: 'שילוב · אורתוגונליות וע״ע',
+              question: String.raw`תהי $A\in M_n(\mathbb{R})$ מטריצה <strong>סימטרית</strong> ($A^t = A$). הוכיחו שו״ע $u, v$ השייכים לשני ע״ע <strong>שונים</strong> $\lambda \neq \mu$ של $A$ הם <strong>אורתוגונליים</strong> ($u\cdot v = 0$)!`,
+              hint: String.raw`חשבו את $(Au)\cdot v = u^t A^t v$ בשתי דרכים והשתמשו ב-$A^t = A$!`,
+              solution: String.raw`
+                <p>נחשב את המספר $u^t A v$ בשתי דרכים (בעזרת $A^t = A$):</p>
+                $$\lambda(u\cdot v) = (\lambda u)\cdot v = (Au)^t v = u^t A^t v = u^t (Av) = u^t (\mu v) = \mu(u\cdot v)$$
+                <p>נעביר אגף: $(\lambda - \mu)(u\cdot v) = 0$. מאחר ש-$\lambda \neq \mu$, נקבל <strong>$u\cdot v = 0$</strong>, כלומר $u \perp v$! ✓</p>
+              `
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};

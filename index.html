@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>אלגברה לינארית 1 (20109) — מרכז לימוד אינטראקטיבי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Backdrop for mobile sidebar -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-badge">20109</div>
+          <div class="brand-text">
+            <h1>אלגברה לינארית 1</h1>
+            <p>סילבוס מלא · האו״פ</p>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-close-btn" id="sidebarCloseBtn" title="סגור תפריט" aria-label="סגור תפריט">✕</button>
+      </div>
+
+      <div class="overall-progress">
+        <div class="progress-row">
+          <span>התקדמות כללית</span>
+          <strong id="overallProgressText">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-sub" id="overallProgressSub">0 מתוך 0 שקפים הושלמו</div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="ניווט פרקים"></nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-btns-row">
+          <button class="ghost-btn" id="exportProgressBtn" title="ייצוא התקדמות לקובץ JSON">↓ ייצוא</button>
+          <button class="ghost-btn" id="importProgressBtn" title="ייבוא התקדמות מקובץ JSON">↑ ייבוא</button>
+          <input type="file" id="importProgressInput" accept=".json" style="display:none;">
+        </div>
+        <button class="ghost-btn" id="resetProgressBtn" title="אפס התקדמות שמורה" style="width:100%;">↺ איפוס התקדמות</button>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="main-stage">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-btn" id="sidebarToggleBtn" title="פתח/סגור תפריט" aria-label="פתח או סגור תפריט">☰</button>
+          <div class="breadcrumb">
+            <span class="crumb-chapter" id="crumbChapter">פרק 1</span>
+            <span class="crumb-sep">›</span>
+            <span class="crumb-slide" id="crumbSlide">שקף 1</span>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></div>
+        </div>
+
+        <div class="topbar-left">
+          <button class="pill-btn" id="markCompleteBtn" title="סמן שקף כהושלם">○ סמן כהושלם</button>
+          <button class="icon-btn" id="themeToggleBtn" title="החלף מצב בהיר/כהה" aria-label="החלף מצב תצוגה">🌙</button>
+        </div>
+
+        <div class="top-progress-line">
+          <div class="top-progress-line-fill" id="slideProgressFill" style="width: 0%"></div>
+        </div>
+      </header>
+
+      <div class="slide-scroll" id="slideScroll">
+        <article class="slide-container" id="slideContainer">
+          <!-- Slide content rendered here -->
+        </article>
+      </div>
+
+      <footer class="bottom-nav">
+        <button class="nav-btn nav-prev" id="prevSlideBtn">
+          <span>→</span>
+          <span>השקף הקודם</span>
+        </button>
+
+        <div class="bottom-meta">
+          <span id="slideCounter">1 / 1</span>
+          <span class="kbd-hint">מקלדת: <kbd>←</kbd> הבא · <kbd>→</kbd> קודם</span>
+        </div>
+
+        <button class="nav-btn nav-next" id="nextSlideBtn">
+          <span>השקף הבא</span>
+          <span>←</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- KaTeX (defer ensures loaded before app runs) -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Data & App -->
+  <script src="data/syllabus.js"></script>
+  <script src="data/ch01.js"></script>
+  <script src="data/ch02.js"></script>
+  <script src="data/ch03.js"></script>
+  <script src="data/ch04.js"></script>
+  <script src="data/ch05.js"></script>
+  <script src="data/ch06.js"></script>
+  <script src="data/ch07.js"></script>
+  <script src="data/ch08.js"></script>
+  <script src="data/ch09.js"></script>
+  <script src="data/ch10.js"></script>
+  <script src="data/ch11.js"></script>
+  <script src="data/ch12.js"></script>
+  <script src="data/exams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
