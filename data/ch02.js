@@ -110,7 +110,27 @@ window.CHAPTER_DATA.ch02 = {
               <li><strong>ב-$\mathbb{R}^3$ (3 משתנים):</strong> אוסף ריק, נקודה בודדת, ישר, מישור, או כל המרחב $\mathbb{R}^3$.</li>
             </ul>
             <p style="font-size:0.88rem;margin:0;">שים לב לחיבור לפרק 1: <strong>מספר המשתנים החופשיים</strong> הוא בדיוק ״הממד״ של הפתרון: 0 = נקודה, 1 = ישר, 2 = מישור!</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — פתרון הומוגני (דרך הראשית) מול אי-הומוגני (מוזז)',
+            svg: `<svg viewBox="0 0 340 120" width="340" height="120">
+              <line x1="25" y1="68" x2="315" y2="68" class="cv-axis"/>
+              <line x1="150" y1="12" x2="150" y2="112" class="cv-axis"/>
+              <!-- Homogeneous line through origin -->
+              <line x1="75" y1="104" x2="235" y2="28" class="cv-primary" stroke-width="2.2"/>
+              <circle cx="150" cy="68" r="3.5" fill="var(--text)"/>
+              <text x="160" y="82" class="cv-muted">(0,0)</text>
+              <text x="239" y="29" class="cv-text-primary">Ax = 0 (עובר ב-0)</text>
+              <!-- Non-homogeneous shifted parallel line -->
+              <line x1="65" y1="76" x2="225" y2="0" class="cv-purple cv-dashed" stroke-width="2"/>
+              <text x="200" y="14" class="cv-text-purple">Ax = b (מוזז ב-xₚ)</text>
+              <!-- Shift arrow -->
+              <defs><marker id="ch2-shift" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ex-border)"/></marker></defs>
+              <line x1="150" y1="68" x2="132" y2="44" class="cv-green" stroke-width="1.8" marker-end="url(#ch2-shift)"/>
+              <text x="115" y="57" class="cv-text-green">xₚ</text>
+            </svg>`,
+            caption: String.raw`אוסף הפתרונות של $Ax=b$ הוא פשוט הפתרון של ההומוגנית $Ax=0$, <strong>מוזז</strong> ע״י פתרון פרטי $x_p$!`
+          }
         },
         {
           type: 'quick_check',
@@ -141,7 +161,34 @@ window.CHAPTER_DATA.ch02 = {
             יהיו $\mathbf{a}_1,\dots,\mathbf{a}_k \in \mathbb{F}^n$. סכום מהצורה
             $$s_1\mathbf{a}_1 + s_2\mathbf{a}_2 + \dots + s_k\mathbf{a}_k \qquad (s_1,\dots,s_k \in F)$$
             נקרא <strong>צירוף לינארי</strong> של $\mathbf{a}_1,\dots,\mathbf{a}_k$ עם המקדמים $s_1,\dots,s_k$.
-          `
+          `,
+          visual: {
+            title: 'המחשה — כלל המקבילית: 2a₁ + a₂',
+            svg: `<svg viewBox="0 0 320 120" width="320" height="120">
+              <defs>
+                <marker id="ch2-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker>
+                <marker id="ch2-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ex-border)"/></marker>
+                <marker id="ch2-pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--thm-border)"/></marker>
+              </defs>
+              <line x1="20" y1="98" x2="300" y2="98" class="cv-axis"/>
+              <line x1="40" y1="108" x2="40" y2="10" class="cv-axis"/>
+              <!-- a1 and 2a1 -->
+              <line x1="40" y1="98" x2="210" y2="98" class="cv-primary" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ch2-p)"/>
+              <line x1="40" y1="98" x2="124" y2="98" class="cv-primary" stroke-width="3" marker-end="url(#ch2-p)"/>
+              <text x="82" y="114" text-anchor="middle" class="cv-text-primary">a₁</text>
+              <text x="172" y="114" text-anchor="middle" class="cv-text-primary">2a₁</text>
+              <!-- a2 -->
+              <line x1="40" y1="98" x2="88" y2="28" class="cv-green" stroke-width="2.5" marker-end="url(#ch2-g)"/>
+              <text x="46" y="56" class="cv-text-green">a₂</text>
+              <!-- dashed parallelogram -->
+              <line x1="210" y1="98" x2="258" y2="28" class="cv-green cv-dashed" stroke-width="1.5"/>
+              <line x1="88" y1="28" x2="258" y2="28" class="cv-primary cv-dashed" stroke-width="1.5"/>
+              <!-- result 2a1 + a2 -->
+              <line x1="40" y1="98" x2="255" y2="30" class="cv-purple" stroke-width="2.8" marker-end="url(#ch2-pu)"/>
+              <text x="262" y="25" class="cv-text-purple">2a₁ + a₂</text>
+            </svg>`,
+            caption: String.raw`מתיחה בסקלר ($2\mathbf{a}_1$) + חיבור ראש-לזנב ($\mathbf{a}_2$) = הצירוף הלינארי $2\mathbf{a}_1 + \mathbf{a}_2$.`
+          }
         },
         {
           type: 'thm',
@@ -152,12 +199,45 @@ window.CHAPTER_DATA.ch02 = {
             אם ורק אם $(s_1,\dots,s_k)$ הוא פתרון של המערכת הלינארית שבה $\mathbf{a}_1,\dots,\mathbf{a}_k$ הן עמודות מטריצת המקדמים ו-$\mathbf{b}$ היא עמודת המקדמים החופשיים:
             $$\left(\begin{array}{ccc|c} \uparrow & & \uparrow & \uparrow \\ \mathbf{a}_1 & \cdots & \mathbf{a}_k & \mathbf{b} \\ \downarrow & & \downarrow & \downarrow \end{array}\right)$$
             <p style="margin:6px 0 0;font-size:0.9rem;">בפרט: <strong>$\mathbf{b}$ הוא צירוף לינארי של $\mathbf{a}_1,\dots,\mathbf{a}_k$ $\iff$ למערכת יש פתרון!</strong></p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — שני פנים לאותו דבר',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>שפה וקטורית</strong>$s_1\mathbf{a}_1 + s_2\mathbf{a}_2 = \mathbf{b}$</div>
+                <div class="cv-arrow">⟺</div>
+                <div class="cv-matrix-grid" style="grid-template-columns:auto auto auto;">
+                  <span class="cv-cell cv-pivot">a₁</span><span class="cv-cell cv-pivot">a₂</span><span class="cv-cell cv-sep-col" style="background:var(--ex-bg);color:var(--ex-label);font-weight:700;">b</span>
+                  <span class="cv-cell cv-muted">↓</span><span class="cv-cell cv-muted">↓</span><span class="cv-cell cv-sep-col cv-muted">↓</span>
+                </div>
+                <div class="cv-arrow">⟺</div>
+                <div class="cv-card cv-ok"><strong>מערכת עקבית</strong>קיים פתרון $(s_1, s_2)$</div>
+              </div>
+            `,
+            caption: String.raw`מציבים את הווקטורים <strong>כעמודות</strong> (לא כשורות!) ואת וקטור המטרה $\mathbf{b}$ מימין לקו.`
+          }
         },
         {
           type: 'thm',
           label: 'משפט 2.5.2 — סגירות פתרונות מערכת הומוגנית',
-          content: String.raw`אם $\mathbf{a}_1,\dots,\mathbf{a}_k$ הם פתרונות של מערכת הומוגנית, אז <strong>כל צירוף לינארי</strong> שלהם הוא גם פתרון של אותה מערכת.`
+          content: String.raw`אם $\mathbf{a}_1,\dots,\mathbf{a}_k$ הם פתרונות של מערכת הומוגנית, אז <strong>כל צירוף לינארי</strong> שלהם הוא גם פתרון של אותה מערכת.`,
+          visual: {
+            title: 'המחשה — חיבור ומתיחה נשארים על הישר דרך הראשית',
+            svg: `<svg viewBox="0 0 320 96" width="320" height="96">
+              <defs><marker id="ch2-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker></defs>
+              <line x1="20" y1="80" x2="300" y2="80" class="cv-axis"/>
+              <line x1="70" y1="90" x2="70" y2="8" class="cv-axis"/>
+              <line x1="30" y1="90" x2="290" y2="18" class="cv-purple cv-dashed" stroke-width="1.6"/>
+              <circle cx="70" cy="80" r="3" fill="var(--text)"/>
+              <circle cx="135" cy="61" r="4.5" fill="var(--primary)"/>
+              <text x="135" y="51" text-anchor="middle" class="cv-text-primary">a₁</text>
+              <circle cx="200" cy="43" r="4.5" fill="var(--ex-border)"/>
+              <text x="200" y="33" text-anchor="middle" class="cv-text-green">a₂</text>
+              <circle cx="265" cy="25" r="5" fill="var(--thm-border)"/>
+              <text x="265" y="15" text-anchor="middle" class="cv-text-purple">s₁a₁ + s₂a₂</text>
+            </svg>`,
+            caption: String.raw`אוסף הפתרונות של מערכת הומוגנית ״סגור״: כל צירוף לינארי של פתרונות נשאר פתרון.`
+          }
         },
         {
           type: 'widget',
@@ -202,7 +282,34 @@ window.CHAPTER_DATA.ch02 = {
               <li><strong>תלויה לינארית (ת״ל)</strong> אם <strong>קיימים</strong> סקלרים $s_1,\dots,s_k \in F$ <strong>לא כולם אפס</strong> כך ש-$s_1\mathbf{a}_1 + \dots + s_k\mathbf{a}_k = \mathbf{0}$.</li>
             </ul>
             <p style="font-size:0.86rem;margin:0;"><strong>שים לב להבדל בין קבוצה לסדרה:</strong> בקבוצה אין חשיבות לסדר ואין איברים כפולים; בסדרה $(\mathbf{v}, \mathbf{v})$ יש כפילות ולכן היא תמיד ת״ל ($1\cdot\mathbf{v} + (-1)\cdot\mathbf{v} = \mathbf{0}$).</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — בלתי תלויים (בת״ל) מול תלויים (ת״ל) במישור',
+            svg: `<svg viewBox="0 0 360 110" width="360" height="110">
+              <defs>
+                <marker id="ch2-li1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ex-border)"/></marker>
+                <marker id="ch2-ld1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger-border)"/></marker>
+              </defs>
+              <!-- LI -->
+              <rect x="10" y="6" width="160" height="98" rx="10" class="cv-box"/>
+              <circle cx="48" cy="76" r="3" fill="var(--text)"/>
+              <line x1="48" y1="76" x2="142" y2="70" class="cv-green" stroke-width="2.5" marker-end="url(#ch2-li1)"/>
+              <line x1="48" y1="76" x2="88" y2="24" class="cv-green" stroke-width="2.5" marker-end="url(#ch2-li1)"/>
+              <text x="140" y="62" class="cv-text-green">v₁</text>
+              <text x="96" y="30" class="cv-text-green">v₂</text>
+              <text x="90" y="96" text-anchor="middle" class="cv-text-green">✓ בת״ל (כיוונים שונים)</text>
+              <!-- LD -->
+              <rect x="190" y="6" width="160" height="98" rx="10" class="cv-box"/>
+              <line x1="210" y1="78" x2="335" y2="22" class="cv-red cv-dashed" stroke-width="1.2"/>
+              <circle cx="222" cy="73" r="3" fill="var(--text)"/>
+              <line x1="222" y1="73" x2="322" y2="28" class="cv-red" stroke-width="2" marker-end="url(#ch2-ld1)"/>
+              <line x1="222" y1="73" x2="274" y2="50" class="cv-red" stroke-width="3" marker-end="url(#ch2-ld1)"/>
+              <text x="274" y="42" class="cv-text-red">v₁</text>
+              <text x="310" y="24" class="cv-text-red">v₂=2v₁</text>
+              <text x="270" y="96" text-anchor="middle" class="cv-text-red">✗ ת״ל (על אותו ישר)</text>
+            </svg>`,
+            caption: String.raw`בת״ל = אף וקטור אינו ״מיותר״. ת״ל = לפחות אחד נמצא על הקו/מישור של האחרים.`
+          }
         },
         {
           type: 'thm',
@@ -214,7 +321,18 @@ window.CHAPTER_DATA.ch02 = {
               <li><strong>טענה 2.6.5 (הבדיקה הטכנית):</strong> שימו את הווקטורים <strong>כעמודות</strong> במטריצה $A$. הם בת״ל $\iff$ למערכת ההומוגנית $Ax=0$ יש <strong>רק פתרון טריוויאלי</strong> (כל המשתנים קשורים / אין משתנה חופשי)!</li>
               <li><strong>משפט 2.6.6 & מסקנה 2.6.7:</strong> ב-$\mathbb{F}^n$, אם $k > n$ אז $k$ וקטורים <strong>תמיד ת״ל</strong>! (לכן קבוצה בת״ל ב-$\mathbb{F}^n$ מכילה לכל היותר $n$ וקטורים.)</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — קיצורי דרך מיידיים לתלות לינארית',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-no"><strong>$\mathbf{0} \in S$?</strong>תמיד ת״ל! ($1\cdot\mathbf{0}=\mathbf{0}$)</div>
+                <div class="cv-card cv-no"><strong>ב-$\mathbb{F}^n$: $k > n$?</strong>תמיד ת״ל! (יותר עמודות משורות)</div>
+                <div class="cv-card cv-ok"><strong>כל עמודה עם פותח?</strong>בת״ל! ($Ax=0$ טריוויאלי בלבד)</div>
+              </div>
+            `,
+            caption: String.raw`לפני שמדרגים, תמיד בדקו: האם $\mathbf{0}$ בקבוצה? האם יש יותר מ-$n$ וקטורים ב-$\mathbb{F}^n$?`
+          }
         },
         {
           type: 'tip',
@@ -262,7 +380,20 @@ window.CHAPTER_DATA.ch02 = {
               <li>קבוצת וקטורים ב-$\mathbb{F}^n$ נקראת <strong>בסיס ל-$\mathbb{F}^n$</strong> אם היא: (א) <strong>בלתי תלויה לינארית</strong>, ו-(ב) <strong>פורשת את $\mathbb{F}^n$</strong>.</li>
               <li><strong>בסיס סדור</strong> הוא סדרת וקטורים $(\mathbf{a}_1,\dots,\mathbf{a}_n)$ שאיבריה מהווים בסיס (לסדר יש חשיבות — בפרקים 8 ו-10 נצטרך קואורדינטות!).</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — בסיס הוא האיזון המושלם',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>בת״ל (בלי עודף)</strong>לכל היותר $n$ וקטורים</div>
+                <div class="cv-arrow">+</div>
+                <div class="cv-card cv-purple-c"><strong>פורשת (בלי חסר)</strong>לפחות $n$ וקטורים</div>
+                <div class="cv-arrow">=</div>
+                <div class="cv-card cv-ok"><strong>בסיס!</strong>בדיוק $n$ · הצגה יחידה</div>
+              </div>
+            `,
+            caption: String.raw`מעט מדי וקטורים $\implies$ לא פורש; יותר מדי $\implies$ תלויים; בדיוק במידה הנכונה $\implies$ בסיס.`
+          }
         },
         {
           type: 'thm',
@@ -282,7 +413,23 @@ window.CHAPTER_DATA.ch02 = {
                 </tbody>
               </table>
             </div>
-          `
+          `,
+          visual: {
+            title: 'המחשה — סרגל הגדלים של קבוצת k וקטורים ב-Fⁿ',
+            svg: `<svg viewBox="0 0 380 76" width="380" height="76">
+              <rect x="12" y="16" width="110" height="36" rx="8" class="cv-box-amber"/>
+              <text x="67" y="32" text-anchor="middle" class="cv-text-amber">k &lt; n</text>
+              <text x="67" y="46" text-anchor="middle" class="cv-muted">לא פורשת!</text>
+              <rect x="135" y="12" width="110" height="44" rx="8" class="cv-box-green"/>
+              <text x="190" y="30" text-anchor="middle" class="cv-text-green">k = n</text>
+              <text x="190" y="46" text-anchor="middle" class="cv-muted">בת״ל ⇔ פורשת ⇔ בסיס</text>
+              <rect x="258" y="16" width="110" height="36" rx="8" class="cv-box-red"/>
+              <text x="313" y="32" text-anchor="middle" class="cv-text-red">k &gt; n</text>
+              <text x="313" y="46" text-anchor="middle" class="cv-muted">תמיד ת״ל!</text>
+              <text x="190" y="70" text-anchor="middle" class="cv-muted">מספר הווקטורים בקבוצה (k) ביחס לגודל המרחב (n)</text>
+            </svg>`,
+            caption: String.raw`רק ב-<strong>$k = n$</strong> בדיקה אחת (בת״ל או פורשת) מבטיחה אוטומטית שזה בסיס.`
+          }
         },
         {
           type: 'example',

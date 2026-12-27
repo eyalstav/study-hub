@@ -72,7 +72,29 @@ window.CHAPTER_DATA.ch05 = {
             <p style="margin:0;"><strong>משפט חילוק עם שארית:</strong> לכל שלם $a\in\mathbb{Z}$ וטבעי $b\in\mathbb{N}$, קיים <strong>זוג יחיד</strong> של שלמים $(q, r)$ כך ש:
             $$a = qb + r \qquad \text{וגם} \qquad \mathbf{0 \le r < b}$$
             השארית $r$ מסומנת $a \bmod b$.</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — קפיצות של b על ציר המספרים (דוגמה: 13 = 2·5 + 3)',
+            svg: `<svg viewBox="0 0 380 86" width="380" height="86">
+              <line x1="20" y1="54" x2="360" y2="54" class="cv-axis"/>
+              <!-- ticks at 0, 5, 10, 15 -->
+              <line x1="40" y1="48" x2="40" y2="60" class="cv-axis"/><text x="40" y="74" text-anchor="middle" class="cv-muted">0</text>
+              <line x1="140" y1="48" x2="140" y2="60" class="cv-axis"/><text x="140" y="74" text-anchor="middle" class="cv-muted">5</text>
+              <line x1="240" y1="48" x2="240" y2="60" class="cv-axis"/><text x="240" y="74" text-anchor="middle" class="cv-muted">10</text>
+              <line x1="340" y1="48" x2="340" y2="60" class="cv-axis"/><text x="340" y="74" text-anchor="middle" class="cv-muted">15</text>
+              <!-- two jumps of 5 -->
+              <path d="M 40 50 Q 90 12 140 50" class="cv-primary" stroke-width="2" fill="none"/>
+              <text x="90" y="25" text-anchor="middle" class="cv-text-primary">+5</text>
+              <path d="M 140 50 Q 190 12 240 50" class="cv-primary" stroke-width="2" fill="none"/>
+              <text x="190" y="25" text-anchor="middle" class="cv-text-primary">+5</text>
+              <!-- remainder r=3 -->
+              <line x1="240" y1="54" x2="300" y2="54" class="cv-green" stroke-width="4"/>
+              <circle cx="300" cy="54" r="4.5" fill="var(--ex-border)"/>
+              <text x="270" y="42" text-anchor="middle" class="cv-text-green">שארית r=3</text>
+              <text x="300" y="74" text-anchor="middle" class="cv-text-green">13</text>
+            </svg>`,
+            caption: String.raw`השארית $r$ היא המרחק קדימה מהכפולה הגדולה ביותר של $b$ שעדיין קטנה או שווה ל-$a$, ולכן תמיד $0 \le r < b$.`
+          }
         },
         {
           type: 'tip',
@@ -95,7 +117,28 @@ window.CHAPTER_DATA.ch05 = {
               $$a + b \equiv c + d \pmod n \qquad \text{וגם} \qquad ab \equiv cd \pmod n$$</li>
               <li><strong>למה 5.2.6 (מפתח לביטויים מסובכים!):</strong> אפשר להקטין כל מספר לשארית שלו מודולו $n$ <em>לפני</em> החיבור/כפל, וגם בסוף! $(a+b)\bmod n = ((a\bmod n)+(b\bmod n))\bmod n$.</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — שעון מודולו 5 (חזרה ל-0 אחרי 4)',
+            svg: `<svg viewBox="0 0 360 128" width="360" height="128">
+              <!-- Clock circle for Z_5 -->
+              <circle cx="96" cy="64" r="46" class="cv-box"/>
+              <text x="96" y="68" text-anchor="middle" class="cv-text-primary">mod 5</text>
+              <!-- 5 positions around circle -->
+              <circle cx="96" cy="18" r="11" class="cv-box-hi"/><text x="96" y="22" text-anchor="middle" class="cv-text-bold">0</text>
+              <circle cx="140" cy="50" r="11" class="cv-box"/><text x="140" y="54" text-anchor="middle" class="cv-text-bold">1</text>
+              <circle cx="123" cy="101" r="11" class="cv-box"/><text x="123" y="105" text-anchor="middle" class="cv-text-bold">2</text>
+              <circle cx="69" cy="101" r="11" class="cv-box"/><text x="69" y="105" text-anchor="middle" class="cv-text-bold">3</text>
+              <circle cx="52" cy="50" r="11" class="cv-box"/><text x="52" y="54" text-anchor="middle" class="cv-text-bold">4</text>
+              <!-- equivalence classes -->
+              <rect x="178" y="18" width="166" height="92" rx="10" class="cv-box"/>
+              <text x="261" y="39" text-anchor="middle" class="cv-text-bold">אותה נקודה על השעון:</text>
+              <text x="261" y="60" text-anchor="middle" class="cv-text-primary cv-mono">… -7 ≡ -2 ≡ 3 ≡ 8 ≡ 13 …</text>
+              <text x="261" y="81" text-anchor="middle" class="cv-text-green cv-mono">3 + 4 = 7 ≡ 2  (mod 5)</text>
+              <text x="261" y="99" text-anchor="middle" class="cv-muted">הפרש בין כל זוג מתחלק ב-5</text>
+            </svg>`,
+            caption: String.raw`חיבור וכפל מודולו $n$ הם בדיוק תנועה במעגל של $n$ שעות: כל קפיצה של $n$ מחזירה לאותה נקודה!`
+          }
         },
         {
           type: 'quick_check',
@@ -144,6 +187,29 @@ window.CHAPTER_DATA.ch05 = {
               <li>אם <strong>$n$ פריק</strong> (למשל $\mathbb{Z}_4, \mathbb{Z}_6$): <strong>אינה שדה!</strong> קיימים מחלקי אפס (למשל ב-$\mathbb{Z}_6$: $2\cdot_6 3 = 0$).</li>
             </ul>
           `
+        },
+        {
+          type: 'visual',
+          title: 'המחשה — זוגות הופכיים ב-ℤ₅ (שדה!) מול מחלקי אפס ב-ℤ₆ (לא שדה!)',
+          html: String.raw`
+            <div class="cv-flow" style="gap:16px;">
+              <div class="cv-card cv-ok">
+                <strong>$\mathbb{Z}_5$ ($5$ ראשוני) — שדה ✓</strong>
+                <div style="margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;">
+                  1↔1 · 2↔3 · 4↔4
+                </div>
+                <span style="font-size:0.76rem;color:var(--text-muted);">לכל $a\neq 0$ יש הופכי יחיד</span>
+              </div>
+              <div class="cv-card cv-no">
+                <strong>$\mathbb{Z}_6$ ($6=2\cdot 3$ פריק) — לא שדה ✗</strong>
+                <div style="margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;">
+                  2·3 = 6 ≡ 0 &nbsp;|&nbsp; 4·3 = 12 ≡ 0
+                </div>
+                <span style="font-size:0.76rem;color:var(--text-muted);">ל-$2,3,4$ אין הופכי!</span>
+              </div>
+            </div>
+          `,
+          caption: String.raw`זכרו את זוגות ההופכיים של $\mathbb{Z}_5$: <strong>$2^{-1}=3$</strong>, <strong>$3^{-1}=2$</strong>, <strong>$4^{-1}=4$</strong> (כי $4\cdot 4=16\equiv_5 1$).`
         },
         {
           type: 'widget',

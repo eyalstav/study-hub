@@ -1,4 +1,4 @@
-const CACHE_NAME = 'la20109-v1';
+const CACHE_NAME = 'la20109-v2';
 
 const PRECACHE_URLS = [
   './',

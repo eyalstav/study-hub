@@ -95,7 +95,19 @@ window.CHAPTER_DATA.ch07 = {
                 </ol>
               </div>
             </div>
-          `
+          `,
+          visual: {
+            title: 'המחשה — אותה תבנית של 10 אקסיומות, עולמות שונים',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>$\mathbb{R}^n, \mathbb{C}^n$</strong>חצים / $n$-יות</div>
+                <div class="cv-card cv-purple-c"><strong>$\mathbb{R}_n[x]$</strong>פולינומים</div>
+                <div class="cv-card cv-ok"><strong>$M_{m\times n}(F)$</strong>מטריצות</div>
+                <div class="cv-card cv-warn"><strong>$F^X$</strong>פונקציות</div>
+              </div>
+            `,
+            caption: String.raw`ברגע שמוכיחים שמשהו הוא מרחב לינארי, כל משפט בקורס (בסיס, ממד, העתקה…) עובד עליו מיד!`
+          }
         },
         {
           type: 'thm',
@@ -106,7 +118,20 @@ window.CHAPTER_DATA.ch07 = {
               <li>$\lambda \cdot 0_V = 0_V$ וגם $0_F \cdot v = 0_V$ וגם $(-1)\cdot v = -v$.</li>
               <li><strong>$\lambda v = 0_V \iff \lambda = 0_F$ או $v = 0_V$</strong> (7.2.3ד׳).</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — מתי מכפלת סקלר בווקטור מתאפסת?',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>$\lambda \cdot v = 0_V$</strong></div>
+                <div class="cv-arrow">⟺</div>
+                <div class="cv-card cv-ok"><strong>$\lambda = 0_F$</strong>(סקלר אפס)</div>
+                <span class="cv-arrow">או</span>
+                <div class="cv-card cv-purple-c"><strong>$v = 0_V$</strong>(וקטור האפס)</div>
+              </div>
+            `,
+            caption: String.raw`והבדיקה הראשונה להפרכת ״כפל מוזר״: $1_F \cdot v \stackrel{?}{=} v$!`
+          }
         },
         {
           type: 'quick_check',
@@ -148,7 +173,27 @@ window.CHAPTER_DATA.ch07 = {
               <li><strong>סגירות לכפל בסקלר:</strong> $w\in W,\; \lambda\in F \implies \lambda w \in W$.</li>
             </ol>
             <p style="margin:6px 0 0;font-size:0.88rem;"><strong>גרסה מאוחדת (7.3.2׳):</strong> (1) $0_V \in W$, (2) לכל $\lambda_1,\lambda_2\in F$ ו-$w_1,w_2\in W$: $\lambda_1 w_1 + \lambda_2 w_2 \in W$.</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — ישר דרך הראשית (תת-מרחב) מול ישר מוזז (לא!)',
+            svg: `<svg viewBox="0 0 360 104" width="360" height="104">
+              <!-- Valid subspace -->
+              <rect x="8" y="6" width="164" height="92" rx="10" class="cv-box"/>
+              <line x1="22" y1="54" x2="158" y2="54" class="cv-axis"/>
+              <line x1="90" y1="14" x2="90" y2="86" class="cv-axis"/>
+              <line x1="36" y1="78" x2="144" y2="30" class="cv-green" stroke-width="2.4"/>
+              <circle cx="90" cy="54" r="4" fill="var(--ex-border)"/>
+              <text x="90" y="94" text-anchor="middle" class="cv-text-green">✓ עובר ב-0, סגור ל-+, ·</text>
+              <!-- Invalid shifted line -->
+              <rect x="188" y="6" width="164" height="92" rx="10" class="cv-box"/>
+              <line x1="202" y1="54" x2="338" y2="54" class="cv-axis"/>
+              <line x1="270" y1="14" x2="270" y2="86" class="cv-axis"/>
+              <line x1="216" y1="62" x2="324" y2="14" class="cv-red" stroke-width="2.4"/>
+              <circle cx="270" cy="54" r="4" fill="var(--danger-border)"/>
+              <text x="270" y="94" text-anchor="middle" class="cv-text-red">✗ 0 ∉ W — לא תת-מרחב</text>
+            </svg>`,
+            caption: String.raw`המבחן המהיר: תמיד בדקו קודם אם $0_V \in W$! אם לא — סיימתם בשורה אחת.`
+          }
         },
         {
           type: 'thm',
@@ -158,7 +203,28 @@ window.CHAPTER_DATA.ch07 = {
               <li><strong>חיתוך:</strong> אם $W_1, W_2$ תת-מרחבים של $V$, אז <strong>$W_1 \cap W_2$ הוא תמיד תת-מרחב של $V$</strong>! (כנ״ל חיתוך כלשהו.)</li>
               <li><strong>איחוד (מלכודת מבחן קלאסית! — 2025א מועד 84 ש׳ 1א):</strong> $W_1 \cup W_2$ הוא תת-מרחב של $V$ <strong>אם ורק אם $W_1 \subseteq W_2$ או $W_2 \subseteq W_1$</strong>!</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — למה צורת X (איחוד שני ישרים) אינה תת-מרחב',
+            svg: `<svg viewBox="0 0 360 112" width="360" height="112">
+              <defs><marker id="ch7-u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger-border)"/></marker></defs>
+              <rect x="8" y="6" width="164" height="100" rx="10" class="cv-box"/>
+              <line x1="28" y1="84" x2="152" y2="26" class="cv-primary" stroke-width="2.2"/>
+              <line x1="28" y1="26" x2="152" y2="84" class="cv-purple" stroke-width="2.2"/>
+              <circle cx="90" cy="55" r="4.5" fill="var(--ex-border)"/>
+              <text x="90" y="99" text-anchor="middle" class="cv-text-green">✓ חיתוך = {0} (תת-מרחב)</text>
+              <!-- Union fails addition -->
+              <rect x="188" y="6" width="164" height="100" rx="10" class="cv-box"/>
+              <line x1="208" y1="84" x2="332" y2="26" class="cv-primary" stroke-width="2"/>
+              <line x1="208" y1="26" x2="332" y2="84" class="cv-purple" stroke-width="2"/>
+              <circle cx="300" cy="41" r="3.5" fill="var(--primary)"/>
+              <circle cx="300" cy="69" r="3.5" fill="var(--thm-border)"/>
+              <line x1="270" y1="55" x2="330" y2="55" class="cv-red cv-dashed" stroke-width="1.8" marker-end="url(#ch7-u)"/>
+              <text x="334" y="59" class="cv-text-red" style="font-size:9px;">u+w</text>
+              <text x="270" y="99" text-anchor="middle" class="cv-text-red">✗ איחוד: u+w בורח החוצה!</text>
+            </svg>`,
+            caption: String.raw`חיבור וקטור מ-$W_1$ עם וקטור מ-$W_2$ נופל באמצע — מחוץ לאיחוד $W_1 \cup W_2$.`
+          }
         },
         {
           type: 'quick_check',
@@ -205,7 +271,21 @@ window.CHAPTER_DATA.ch07 = {
               <li><strong>משפט 7.5.1(א):</strong> $\operatorname{Sp}(K)$ הוא תמיד תת-מרחב של $V$ המכיל את $K$. (מזה נובע טריק מבחן ענק: <em>כדי להוכיח ש-$W$ תת-מרחב, מספיק להציג אותו כ-$W = \operatorname{Sp}(\dots)$!</em>)</li>
               <li><strong>משפט 7.5.1(ב):</strong> $\operatorname{Sp}(K)$ הוא התת-מרחב <em>הקטן ביותר</em> המכיל את $K$.</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — Sp(K) הוא המעטפת הלינארית הקטנה ביותר',
+            svg: `<svg viewBox="0 0 340 96" width="340" height="96">
+              <ellipse cx="170" cy="48" rx="140" ry="38" class="cv-box"/>
+              <text x="64" y="42" class="cv-muted">V (המרחב)</text>
+              <ellipse cx="186" cy="48" rx="88" ry="28" class="cv-box-hi"/>
+              <text x="128" y="40" class="cv-text-primary">Sp(K)</text>
+              <circle cx="175" cy="42" r="4" fill="var(--thm-border)"/>
+              <circle cx="204" cy="56" r="4" fill="var(--thm-border)"/>
+              <circle cx="222" cy="39" r="4" fill="var(--thm-border)"/>
+              <text x="242" y="54" class="cv-text-purple">K</text>
+            </svg>`,
+            caption: String.raw`לוקחים את הנקודות של $K$ וממלאים את כל הצירופים הלינאריים שלהן — לא יותר ולא פחות.`
+          }
         },
         {
           type: 'thm',
@@ -213,7 +293,20 @@ window.CHAPTER_DATA.ch07 = {
           content: String.raw`
             $$\operatorname{Sp}(K) = \operatorname{Sp}(T) \iff \begin{cases} K \subseteq \operatorname{Sp}(T) & (\text{כל וקטור ב-}K\text{ צ״ל של }T) \\ T \subseteq \operatorname{Sp}(K) & (\text{כל וקטור ב-}T\text{ צ״ל של }K) \end{cases}$$
             <p style="margin:6px 0 0;font-size:0.86rem;">בפרט: הוספת וקטור שכבר נמצא ב-$\operatorname{Sp}(K)$ או ביצוע "פעולות שורה אלמנטריות" על רשימת היוצרים לא משנים את $\operatorname{Sp}(K)$!</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — הכלה דו-כיוונית',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>$K \subseteq \operatorname{Sp}(T)$</strong>כל $k\in K$ הוא צ״ל של $T$</div>
+                <div class="cv-arrow">+</div>
+                <div class="cv-card cv-purple-c"><strong>$T \subseteq \operatorname{Sp}(K)$</strong>כל $t\in T$ הוא צ״ל של $K$</div>
+                <div class="cv-arrow">⟺</div>
+                <div class="cv-card cv-ok"><strong>$\operatorname{Sp}(K) = \operatorname{Sp}(T)$</strong></div>
+              </div>
+            `,
+            caption: String.raw`בדרך כלל מספיק להוכיח שכל קבוצת יוצרים ״נבנית״ מהשנייה.`
+          }
         },
         {
           type: 'quick_check',
@@ -259,7 +352,29 @@ window.CHAPTER_DATA.ch07 = {
               <li><strong>סכום תת-מרחבים:</strong> $U + W = \{u + w \mid u\in U,\; w\in W\}$ (תמיד תת-מרחב — הקטן ביותר המכיל את $U$ ואת $W$, ומתקיים $\operatorname{Sp}(K) + \operatorname{Sp}(T) = \operatorname{Sp}(K \cup T)$!).</li>
               <li><strong>סכום ישר $V = U \oplus W$:</strong> מתקיים כאשר (א) $V = U + W$, ו-(ב) לכל $v\in V$ יש <strong>הצגה יחידה</strong> $v = u + w$ ($u\in U, w\in W$).</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — סכום רגיל (U∩W ≠ {0}) מול סכום ישר (U∩W = {0})',
+            svg: `<svg viewBox="0 0 360 100" width="360" height="100">
+              <!-- Regular sum -->
+              <rect x="8" y="6" width="164" height="88" rx="10" class="cv-box"/>
+              <ellipse cx="68" cy="46" rx="44" ry="26" class="cv-primary-fill" opacity="0.65"/>
+              <ellipse cx="112" cy="46" rx="44" ry="26" class="cv-purple-fill" opacity="0.65"/>
+              <text x="50" y="49" text-anchor="middle" class="cv-text-primary">U</text>
+              <text x="130" y="49" text-anchor="middle" class="cv-text-purple">W</text>
+              <text x="90" y="49" text-anchor="middle" class="cv-text-red" style="font-size:9px;">U∩W</text>
+              <text x="90" y="86" text-anchor="middle" class="cv-muted">U + W (הצגה לא יחידה)</text>
+              <!-- Direct sum -->
+              <rect x="188" y="6" width="164" height="88" rx="10" class="cv-box"/>
+              <line x1="210" y1="64" x2="328" y2="64" class="cv-primary" stroke-width="2.2"/>
+              <line x1="250" y1="74" x2="250" y2="18" class="cv-purple" stroke-width="2.2"/>
+              <circle cx="250" cy="64" r="4.5" fill="var(--ex-border)"/>
+              <text x="318" y="57" class="cv-text-primary">U</text>
+              <text x="258" y="25" class="cv-text-purple">W</text>
+              <text x="270" y="86" text-anchor="middle" class="cv-text-green">U ⊕ W (U∩W = {0})</text>
+            </svg>`,
+            caption: String.raw`בסכום ישר שני התת-מרחבים ״לא חופפים״ פרט לאפס, כך שכל וקטור מתפרק באופן <strong>יחיד</strong>.`
+          }
         },
         {
           type: 'thm',
@@ -269,7 +384,25 @@ window.CHAPTER_DATA.ch07 = {
             <p style="margin:6px 0 0;"><strong>ל-$n$ תת-מרחבים $U_1,\dots,U_n$ (משפט 7.7.5–7.7.6):</strong></p>
             $$W = U_1 \oplus \dots \oplus U_n \iff \begin{cases} W = U_1 + \dots + U_n \\ \forall j:\; U_j \cap (U_1 + \dots + \widehat{U_j} + \dots + U_n) = \{0\} \end{cases}$$
             <p style="margin:6px 0 0;color:var(--danger-text);font-size:0.88rem;"><strong>⚠️ המלכודת הכי מפורסמת במבחנים:</strong> עבור 3 תת-מרחבים, הבדיקה $U_1\cap U_2 = U_1\cap U_3 = U_2\cap U_3 = \{0\}$ <strong>אינה מספיקה!</strong> דוגמה ב-$\mathbb{R}^2$: שלושה ישרים שונים דרך הראשית נחתכים בזוגות רק ב-$\{0\}$, אבל $U_1 \cap (U_2+U_3) = U_1 \cap \mathbb{R}^2 = U_1 \neq \{0\}$!</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — מלכודת 3 ישרים ב-ℝ²',
+            svg: `<svg viewBox="0 0 360 98" width="360" height="98">
+              <rect x="8" y="6" width="142" height="86" rx="10" class="cv-box"/>
+              <line x1="26" y1="68" x2="132" y2="68" class="cv-primary" stroke-width="2"/>
+              <line x1="79" y1="80" x2="79" y2="16" class="cv-purple" stroke-width="2"/>
+              <line x1="36" y1="78" x2="122" y2="20" class="cv-red" stroke-width="2"/>
+              <circle cx="79" cy="68" r="4" fill="var(--text)"/>
+              <text x="128" y="25" class="cv-text-red">U₃</text>
+              <text x="134" y="63" class="cv-text-primary">U₁</text>
+              <text x="86" y="23" class="cv-text-purple">U₂</text>
+              <rect x="166" y="14" width="186" height="70" rx="10" class="cv-box-red"/>
+              <text x="259" y="37" text-anchor="middle" class="cv-text-red">✗ לא סכום ישר!</text>
+              <text x="259" y="56" text-anchor="middle" class="cv-text">חיתוך זוגי: {0} ✓</text>
+              <text x="259" y="73" text-anchor="middle" class="cv-text-red">אבל U₃ ⊆ U₁+U₂ = ℝ²!</text>
+            </svg>`,
+            caption: String.raw`עבור 3+ תת-מרחבים בודקים שכל אחד חותך את <strong>סכום כל השאר</strong> ב-$\{0\}$ (ולא רק בזוגות).`
+          }
         },
         {
           type: 'quick_check',

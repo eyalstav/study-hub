@@ -77,7 +77,23 @@ window.CHAPTER_DATA.ch09 = {
             פונקציה $T: V \to W$ (בין מרחבים מעל <em>אותו שדה</em> $F$) היא <strong>לינארית</strong> אם לכל $u,v\in V$ ו-$\lambda,\mu\in F$:
             $$T(\lambda u + \mu v) = \lambda T(u) + \mu T(v)$$
             <p style="margin:6px 0 0;font-size:0.89rem;"><strong>משפט 9.1.2:</strong> תמיד מתקיים <strong>$T(0_V) = 0_W$</strong> ו-$T(-v) = -T(v)$. (המבחן הכי מהיר להפרכה: אם $T(0) \neq 0$, היא לא לינארית!)</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — העתקה לינארית שומרת על חיבור וכפל בסקלר',
+            svg: `<svg viewBox="0 0 360 92" width="360" height="92">
+              <defs><marker id="ch9-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker></defs>
+              <rect x="12" y="16" width="128" height="60" rx="10" class="cv-box-hi"/>
+              <text x="76" y="40" text-anchor="middle" class="cv-text-primary">λu + μv ∈ V</text>
+              <text x="76" y="60" text-anchor="middle" class="cv-muted">0_V ∈ V</text>
+              <path d="M 144 40 L 214 40" class="cv-primary" stroke-width="2" marker-end="url(#ch9-t)"/>
+              <text x="179" y="32" text-anchor="middle" class="cv-text-primary">T</text>
+              <path d="M 144 58 L 214 58" class="cv-green cv-dashed" stroke-width="1.6" marker-end="url(#ch9-t)"/>
+              <rect x="220" y="16" width="128" height="60" rx="10" class="cv-box-green"/>
+              <text x="284" y="40" text-anchor="middle" class="cv-text-green">λT(u) + μT(v) ∈ W</text>
+              <text x="284" y="60" text-anchor="middle" class="cv-muted">0_W ∈ W</text>
+            </svg>`,
+            caption: String.raw`אפשר לחבר ולמתוח <strong>לפני</strong> הפעלת $T$ או <strong>אחרי</strong> הפעלת $T$ — התוצאה זהה!`
+          }
         },
         {
           type: 'def',
@@ -88,7 +104,32 @@ window.CHAPTER_DATA.ch09 = {
               <li><strong>גרעין:</strong> $\ker T = \{v\in V \mid T(v) = 0_W\}$ — תת-מרחב של <strong>$V$</strong>.</li>
               <li><strong>איך מוצאים Im(T) בקלות (למה 9.3.6)?</strong> אם $V = \operatorname{Sp}\{v_1,\dots,v_n\}$, אז <strong>$\operatorname{Im} T = \operatorname{Sp}\{T(v_1),\dots,T(v_n)\}$</strong>!</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — איפה גרים Ker(T) ו-Im(T)?',
+            svg: `<svg viewBox="0 0 380 112" width="380" height="112">
+              <defs><marker id="ch9-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger-border)"/></marker>
+              <marker id="ch9-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ex-border)"/></marker></defs>
+              <!-- V -->
+              <ellipse cx="78" cy="56" rx="64" ry="44" class="cv-box"/>
+              <text x="78" y="25" text-anchor="middle" class="cv-text-bold">V (תחום)</text>
+              <ellipse cx="78" cy="68" rx="40" ry="22" class="cv-box-red"/>
+              <text x="78" y="72" text-anchor="middle" class="cv-text-red">ker T</text>
+              <!-- W -->
+              <ellipse cx="302" cy="56" rx="64" ry="44" class="cv-box"/>
+              <text x="302" y="25" text-anchor="middle" class="cv-text-bold">W (טווח)</text>
+              <ellipse cx="302" cy="62" rx="44" ry="26" class="cv-box-green"/>
+              <text x="302" y="51" text-anchor="middle" class="cv-text-green">Im T</text>
+              <circle cx="302" cy="70" r="4" fill="var(--danger-border)"/>
+              <text x="312" y="74" class="cv-text-red">0_W</text>
+              <!-- arrows -->
+              <path d="M 118 68 L 296 70" class="cv-red" stroke-width="1.8" marker-end="url(#ch9-k)"/>
+              <path d="M 134 40 L 258 48" class="cv-green" stroke-width="1.8" marker-end="url(#ch9-i)"/>
+              <text x="190" y="37" text-anchor="middle" class="cv-text-green">T(v)</text>
+              <text x="190" y="84" text-anchor="middle" class="cv-text-red">מתכווץ ל-0_W</text>
+            </svg>`,
+            caption: String.raw`$\ker T \subseteq V$ הוא החלק שנמחץ ל-$0_W$; $\operatorname{Im} T \subseteq W$ הוא כל מה ש-$T$ מצליחה להגיע אליו.`
+          }
         },
         {
           type: 'thm',
@@ -96,7 +137,20 @@ window.CHAPTER_DATA.ch09 = {
           content: String.raw`
             אם $B = \{v_1,\dots,v_n\}$ בסיס של $V$ ו-$w_1,\dots,w_n \in W$ וקטורים <em>כלשהם</em>, אז <strong>קיימת העתקה לינארית אחת ויחידה</strong> $T: V \to W$ המקיימת $T(v_i) = w_i$ לכל $i=1,\dots,n$.
             <br>(ואם $v_1,\dots,v_k$ <em>תלויים</em> לינארית — כדי שתהיה העתקה לינארית, <strong>חובה</strong> שכל צ״ל שמתקיים בין $v_i$ יתקיים גם בין $T(v_i)$!)
-          `
+          `,
+          visual: {
+            title: 'המחשה — קובעים את T על הבסיס, והשאר נקבע אוטומטית',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>בסיס $\{v_1,\dots,v_n\}$</strong>$v = \sum \alpha_i v_i$</div>
+                <div class="cv-arrow">$\xrightarrow{T}$</div>
+                <div class="cv-card cv-purple-c"><strong>תמונות $w_1,\dots,w_n$</strong>נבחרו חופשי!</div>
+                <div class="cv-arrow">⟹</div>
+                <div class="cv-card cv-ok"><strong>$T(v) = \sum \alpha_i w_i$</strong>יחידה לכל $v\in V$!</div>
+              </div>
+            `,
+            caption: String.raw`מספיק לדעת לאן נשלחים וקטורי הבסיס — כל שאר ההעתקה נובעת מלינאריות!`
+          }
         },
         {
           type: 'quick_check',
@@ -144,7 +198,18 @@ window.CHAPTER_DATA.ch09 = {
               <li><strong>משפט 9.5.9:</strong> שני מרחבים נוצרים סופית מעל אותו שדה איזומורפיים ($V \cong W$) <strong>$\iff \dim V = \dim W$</strong>!</li>
               <li><strong>למה 9.5.6:</strong> העתקה לינארית <em>חח״ע</em> שולחת קבוצה בת״ל לקבוצה בת״ל!</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — חח״ע, על ואיזומורפיזם',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>חח״ע (אין התנגשויות)</strong>$\ker T = \{0_V\}$<br><span style="font-size:0.75rem;">$\dim V \le \dim W$</span></div>
+                <div class="cv-card cv-purple-c"><strong>על (מכסה הכל)</strong>$\operatorname{Im} T = W$<br><span style="font-size:0.75rem;">$\dim V \ge \dim W$</span></div>
+                <div class="cv-card cv-ok"><strong>איזומורפיזם ($V \cong W$)</strong>חח״ע + על<br><span style="font-size:0.75rem;">$\dim V = \dim W$</span></div>
+              </div>
+            `,
+            caption: String.raw`שני מרחבים סוף-ממדיים הם ״אותו מרחב בתחפושת״ ($V\cong W$) בדיוק כשממדם זהה.`
+          }
         },
         {
           type: 'thm',
@@ -154,7 +219,17 @@ window.CHAPTER_DATA.ch09 = {
             $$\dim(\ker T) + \dim(\operatorname{Im} T) = \dim V$$
             <p style="margin:6px 0 0;"><strong>מסקנה 9.6.2 (כמעט בכל מבחן!):</strong> אם <strong>$\dim V = \dim W$</strong> (סופיים), אז עבור $T: V\to W$ לינארית, 3 התנאים שקולים:
             <br>(א) $T$ איזומורפיזם &nbsp;$\iff$&nbsp; (ב) $\ker T = \{0\}$ (חח״ע) &nbsp;$\iff$&nbsp; (ג) $\operatorname{Im} T = W$ (על)!</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — חלוקת הממד של התחום V',
+            html: String.raw`
+              <div class="cv-bar-wrap">
+                <div class="cv-bar-seg" style="width:40%;background:var(--danger-bg);color:var(--danger-text);border-right:1px solid var(--border-strong);">dim(ker T)</div>
+                <div class="cv-bar-seg" style="width:60%;background:var(--ex-bg);color:var(--ex-label);">dim(Im T)</div>
+              </div>
+            `,
+            caption: String.raw`סכום הממדים של מה שנמחץ לאפס ($\ker T$) ושל מה שנשאר בחיים ($\operatorname{Im} T$) שווה תמיד ל-$\dim V$!`
+          }
         },
         {
           type: 'quick_check',

@@ -95,7 +95,21 @@ window.CHAPTER_DATA.ch01 = {
               <li><strong>פילוג (דיסטריבוטיביות):</strong> לכל $a,b,c \in F$, $a\cdot(b+c) = (a\cdot b)+(a\cdot c)$.</li>
               <li><strong>הפיכים:</strong> לכל $a\in F$ קיים נגדי $-a\in F$ כך ש-$a+(-a)=0_F$. לכל $a\in F$ עם $a\neq 0_F$ קיים הופכי $a^{-1}\in F$ כך ש-$a\cdot a^{-1}=1_F$.</li>
             </ol>
-          `
+          `,
+          visual: {
+            title: 'המחשה — שדה סגור ל-4 הפעולות',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>$a, b \in F$</strong>איברים בשדה</div>
+                <div class="cv-arrow">→</div>
+                <div class="cv-card cv-ok"><strong>$+$ · $-$</strong>ניטרלי $0_F$ · נגדי $-a$</div>
+                <div class="cv-card cv-purple-c"><strong>$\cdot$ · $\div$ ($a\neq 0$)</strong>ניטרלי $1_F$ · הופכי $a^{-1}$</div>
+                <div class="cv-arrow">→</div>
+                <div class="cv-card cv-hi"><strong>$\in F$</strong>נשארים בפנים!</div>
+              </div>
+            `,
+            caption: String.raw`בשדה מותר לחבר, לחסר, לכפול ולחלק בכל איבר שונה מאפס — ותמיד להישאר בתוך $F$ ($0_F \neq 1_F$).`
+          }
         },
         {
           type: 'thm',
@@ -104,7 +118,17 @@ window.CHAPTER_DATA.ch01 = {
             <p>בשדה $F$, לכל $a,b \in F$ מתקיים:</p>
             $$ab = 0 \iff a = 0 \text{ או } b = 0$$
             <p>מסקנה 1.2.7: ל-$0_F$ אין איבר הופכי ביחס לכפל. בנוסף, הנגדי $-a$ וההופכי $a^{-1}$ (עבור $a\neq 0$) הם <strong>יחידים</strong> (טענות 1.2.2, 1.2.4).</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — בשדה מול מחלקי אפס',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-ok"><strong>בשדה (למשל $\mathbb{R}, \mathbb{Z}_5$)</strong>$a \cdot b = 0 \implies a=0$ או $b=0$<br><span class="cv-badge-ok">✓ אין מחלקי אפס</span></div>
+                <div class="cv-card cv-no"><strong>לא שדה (למשל $\mathbb{Z}_6$)</strong>$2 \cdot_6 3 = 0$ למרות ש-$2,3 \neq 0$<br><span class="cv-badge-no">✗ יש מחלקי אפס</span></div>
+              </div>
+            `,
+            caption: String.raw`ברגע שקיימים $a,b\neq 0$ עם $ab=0$, הקבוצה לא יכולה להיות שדה.`
+          }
         },
         {
           type: 'html',
@@ -212,14 +236,45 @@ window.CHAPTER_DATA.ch01 = {
               <li><strong>הוספת כפולה של שורה לשורה אחרת:</strong> $R_i \leftarrow R_i + c R_j$ כאשר $i \neq j$ ו-$c \in F$ כלשהו.</li>
             </ol>
             <p>מטריצה $A$ <strong>שקולת שורה</strong> ל-$B$ (לפעמים נסמן $A \sim B$) אם קיימת סדרה סופית של פעולות שורה אלמנטריות המובילה מ-$A$ ל-$B$.</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — שלוש הפעולות המותרות',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>1. החלפה</strong>$R_1 \leftrightarrow R_2$<br><span style="color:var(--text-muted);font-size:0.78rem;">הפיכה: החלפה חוזרת</span></div>
+                <div class="cv-card cv-purple-c"><strong>2. כפל בסקלר $c\neq 0$</strong>$R_i \leftarrow cR_i$<br><span style="color:var(--text-muted);font-size:0.78rem;">הפיכה: כפל ב-$1/c$</span></div>
+                <div class="cv-card cv-ok"><strong>3. צירוף שורה</strong>$R_i \leftarrow R_i + cR_j$<br><span style="color:var(--text-muted);font-size:0.78rem;">הפיכה: חיסור $cR_j$</span></div>
+              </div>
+            `,
+            caption: String.raw`כל פעולה אלמנטרית ניתנת ל״ביטול״ ע״י פעולה אלמנטרית הפוכה — לכן אסור לכפול ב-$0$!`
+          }
         },
         {
           type: 'thm',
           label: 'משפט 1.7.3 — שימור קבוצת הפתרונות',
           content: String.raw`
             <p>אם מערכת מתקבלת ממערכת נתונה על ידי סדרה סופית של פעולות שורה אלמנטריות, אז היא <strong>שקולה למערכת המקורית</strong> (אותה קבוצת פתרונות בדיוק). זה עובד כי <strong>כל פעולה אלמנטרית היא הפיכה!</strong></p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — הלוך וחזור שומר על אותם פתרונות',
+            svg: `<svg viewBox="0 0 380 86" width="380" height="86">
+              <defs>
+                <marker id="ch1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker>
+                <marker id="ch1-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ex-border)"/></marker>
+              </defs>
+              <rect x="14" y="20" width="110" height="46" rx="10" class="cv-box-hi"/>
+              <text x="69" y="40" text-anchor="middle" class="cv-text-bold">[A | b]</text>
+              <text x="69" y="56" text-anchor="middle" class="cv-muted">פתרונות: S</text>
+              <rect x="256" y="20" width="110" height="46" rx="10" class="cv-box-green"/>
+              <text x="311" y="40" text-anchor="middle" class="cv-text-bold">[A' | b']</text>
+              <text x="311" y="56" text-anchor="middle" class="cv-muted">פתרונות: S' = S</text>
+              <path d="M 128 34 L 250 34" class="cv-primary" stroke-width="1.8" marker-end="url(#ch1-arr)"/>
+              <text x="190" y="27" text-anchor="middle" class="cv-text-primary">φ (פעולה אלמנטרית)</text>
+              <path d="M 250 52 L 128 52" class="cv-green" stroke-width="1.8" marker-end="url(#ch1-arr-g)"/>
+              <text x="190" y="68" text-anchor="middle" class="cv-text-green">φ⁻¹ (הפעולה ההפוכה)</text>
+            </svg>`,
+            caption: String.raw`כי אפשר לחזור אחורה, שום פתרון לא נאבד ושום פתרון מזויף לא מתווסף: $S = S'$.`
+          }
         },
         {
           type: 'tip',
@@ -262,7 +317,32 @@ window.CHAPTER_DATA.ch01 = {
               <li><strong>משתנה קשור / חופשי:</strong> משתנה שבצידו איבר פותח נקרא <em>קשור</em>. כל משתנה אחר נקרא <em>חופשי</em> (מקבל פרמטר).</li>
               <li><strong>מטריצת מדרגות קנונית (RREF):</strong> מטריצת מדרגות שבה: (1) כל האיברים הפותחים הם $1$; (2) בכל עמודה עם איבר פותח, <strong>כל שאר האיברים הם $0$</strong>.</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — צורת מדרגות (REF) מול קנונית (RREF)',
+            html: String.raw`
+              <div class="cv-flow" style="gap:16px;">
+                <div style="text-align:center;">
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">REF (מדורגת)</div>
+                  <div class="cv-matrix-grid" style="grid-template-columns:repeat(4,24px);">
+                    <span class="cv-cell cv-pivot">2</span><span class="cv-cell">5</span><span class="cv-cell">1</span><span class="cv-cell">3</span>
+                    <span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-pivot">-4</span><span class="cv-cell">2</span>
+                    <span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span>
+                  </div>
+                </div>
+                <div class="cv-arrow">→</div>
+                <div style="text-align:center;">
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:4px;">RREF (קנונית)</div>
+                  <div class="cv-matrix-grid" style="grid-template-columns:repeat(4,24px);">
+                    <span class="cv-cell cv-pivot">1</span><span class="cv-cell">∗</span><span class="cv-cell cv-zero">0</span><span class="cv-cell">∗</span>
+                    <span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-pivot">1</span><span class="cv-cell">∗</span>
+                    <span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span>
+                  </div>
+                </div>
+              </div>
+            `,
+            caption: String.raw`המשבצות הכחולות הן <strong>איברים פותחים</strong>. ב-RREF כל פותח הוא $1$ ומעליו ומתחתיו יש רק אפסים.`
+          }
         },
         {
           type: 'thm',
@@ -270,7 +350,33 @@ window.CHAPTER_DATA.ch01 = {
           content: String.raw`
             <p><strong>לכל מטריצה מעל כל שדה קיימת הצגה קנונית והיא יחידה!</strong></p>
             <p style="font-size:0.9rem;margin-top:6px;">שימו לב להבדל: למטריצה יש הרבה מטריצות <em>מדרגות</em> (תלוי באיזה סדר דירגתם), אבל <strong>מטריצת מדרגות קנונית יש בדיוק אחת</strong>.</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — הרבה מסלולי דירוג, קנונית אחת בלבד',
+            svg: `<svg viewBox="0 0 380 96" width="380" height="96">
+              <defs>
+                <marker id="ch1-u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--thm-border)"/></marker>
+              </defs>
+              <rect x="12" y="28" width="54" height="40" rx="9" class="cv-box-hi"/>
+              <text x="39" y="52" text-anchor="middle" class="cv-text-bold">A</text>
+              <path d="M 66 38 L 132 18" class="cv-purple" stroke-width="1.5" marker-end="url(#ch1-u)"/>
+              <path d="M 66 48 L 132 48" class="cv-purple" stroke-width="1.5" marker-end="url(#ch1-u)"/>
+              <path d="M 66 58 L 132 78" class="cv-purple" stroke-width="1.5" marker-end="url(#ch1-u)"/>
+              <rect x="136" y="6" width="76" height="24" rx="7" class="cv-box"/>
+              <text x="174" y="22" text-anchor="middle" class="cv-text">REF₁</text>
+              <rect x="136" y="36" width="76" height="24" rx="7" class="cv-box"/>
+              <text x="174" y="52" text-anchor="middle" class="cv-text">REF₂</text>
+              <rect x="136" y="66" width="76" height="24" rx="7" class="cv-box"/>
+              <text x="174" y="82" text-anchor="middle" class="cv-text">REF₃</text>
+              <path d="M 212 18 L 274 42" class="cv-purple" stroke-width="1.5" marker-end="url(#ch1-u)"/>
+              <path d="M 212 48 L 274 48" class="cv-purple" stroke-width="1.5" marker-end="url(#ch1-u)"/>
+              <path d="M 212 78 L 274 54" class="cv-purple" stroke-width="1.5" marker-end="url(#ch1-u)"/>
+              <rect x="278" y="24" width="88" height="48" rx="10" class="cv-box-purple"/>
+              <text x="322" y="45" text-anchor="middle" class="cv-text-purple">RREF(A)</text>
+              <text x="322" y="62" text-anchor="middle" class="cv-muted">יחידה!</text>
+            </svg>`,
+            caption: String.raw`לא משנה באיזה סדר פעולות דירגת — בסוף כולם מתכנסים לאותה מטריצה קנונית בדיוק.`
+          }
         },
         {
           type: 'widget',
@@ -297,7 +403,29 @@ window.CHAPTER_DATA.ch01 = {
           label: 'משפט 1.12.1 — בוחן עקביות',
           content: String.raw`
             <p>מערכת לינארית מדורגת $[A \mid b]$ היא <strong>עקבית</strong> (יש לה לפחות פתרון אחד) אם ורק אם אין בה <strong>שורת סתירה</strong> מהצורה $[0, 0, \dots, 0 \mid c]$ עם $c \neq 0$ (כלומר, אין איבר פותח בעמודה האחרונה).</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — זיהוי שורת סתירה במבט אחד',
+            html: String.raw`
+              <div class="cv-flow" style="gap:16px;">
+                <div style="text-align:center;">
+                  <div class="cv-matrix-grid" style="grid-template-columns:repeat(4,24px);">
+                    <span class="cv-cell cv-pivot">1</span><span class="cv-cell">2</span><span class="cv-cell">0</span><span class="cv-cell cv-sep-col">4</span>
+                    <span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-sep-col cv-sign-neg" style="border-left:1.5px solid var(--danger-border);">c≠0</span>
+                  </div>
+                  <div style="margin-top:5px;"><span class="cv-badge-no">✗ סתירה: 0 = c</span></div>
+                </div>
+                <div style="text-align:center;">
+                  <div class="cv-matrix-grid" style="grid-template-columns:repeat(4,24px);">
+                    <span class="cv-cell cv-pivot">1</span><span class="cv-cell">2</span><span class="cv-cell">0</span><span class="cv-cell cv-sep-col">4</span>
+                    <span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-sep-col cv-zero">0</span>
+                  </div>
+                  <div style="margin-top:5px;"><span class="cv-badge-ok">✓ תקין: 0 = 0</span></div>
+                </div>
+              </div>
+            `,
+            caption: String.raw`שורת אפסים מלאה ($0=0$) מותרת לגמרי; רק שורה מהצורה $[0\cdots 0 \mid c\neq 0]$ פוסלת קיום פתרון.`
+          }
         },
         {
           type: 'thm',
@@ -310,7 +438,29 @@ window.CHAPTER_DATA.ch01 = {
               <li>אם $k \ge 1$ ו-$F$ <strong>שדה סופי</strong> עם $|F|$ איברים $\implies$ בדיוק $|F|^k$ <strong>פתרונות</strong>!</li>
             </ul>
             <p style="font-size:0.9rem;">בפרט, מעל $\mathbb{R}$ (או כל שדה אינסופי) יש למערכת לינארית תמיד בדיוק אחת מ-3 אפשרויות: <strong>אין פתרון / פתרון יחיד / אינסוף פתרונות</strong>.</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — שלושת המצבים של שתי משוואות ב-ℝ²',
+            svg: `<svg viewBox="0 0 390 108" width="390" height="108">
+              <!-- Case 1: No solution -->
+              <rect x="6" y="6" width="118" height="96" rx="10" class="cv-box"/>
+              <line x1="24" y1="68" x2="106" y2="26" class="cv-red" stroke-width="2"/>
+              <line x1="24" y1="84" x2="106" y2="42" class="cv-primary" stroke-width="2"/>
+              <text x="65" y="96" text-anchor="middle" class="cv-text-red">אין פתרון (מקבילים)</text>
+              <!-- Case 2: Unique solution -->
+              <rect x="136" y="6" width="118" height="96" rx="10" class="cv-box"/>
+              <line x1="154" y1="74" x2="236" y2="24" class="cv-primary" stroke-width="2"/>
+              <line x1="154" y1="28" x2="236" y2="76" class="cv-purple" stroke-width="2"/>
+              <circle cx="195" cy="49" r="4.5" fill="var(--ex-border)"/>
+              <text x="195" y="96" text-anchor="middle" class="cv-text-green">פתרון יחיד (k = 0)</text>
+              <!-- Case 3: Infinitely many -->
+              <rect x="266" y="6" width="118" height="96" rx="10" class="cv-box"/>
+              <line x1="284" y1="76" x2="366" y2="26" class="cv-primary" stroke-width="4.5" opacity="0.45"/>
+              <line x1="284" y1="76" x2="366" y2="26" class="cv-purple cv-dashed" stroke-width="2"/>
+              <text x="325" y="96" text-anchor="middle" class="cv-text-purple">אינסוף (k ≥ 1)</text>
+            </svg>`,
+            caption: String.raw`מעל $\mathbb{R}$ שתי משוואות לא יכולות להיחתך ב-2 נקודות: או מקבילות, או נקודה אחת, או ישר מתלכד.`
+          }
         },
         {
           type: 'html',

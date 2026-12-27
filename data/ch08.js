@@ -81,7 +81,20 @@ window.CHAPTER_DATA.ch08 = {
               <li><strong>תת-מרחב (8.3.4):</strong> אם $U\subseteq V$ אז $\dim U \le \dim V$, ו<strong>$U = V \iff \dim U = \dim V$</strong>! (סופר שימושי להוכחת שוויון תת-מרחבים!)</li>
               <li><strong>משפט ההשלמה לבסיס (8.3.5):</strong> כל קבוצה בת״ל ב-$V$ ניתנת להשלמה לבסיס של $V$.</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — סולם הממד (dim V = n)',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>בת״ל</strong>$|S| \le n$ → אפשר להשלים</div>
+                <div class="cv-arrow">≤</div>
+                <div class="cv-card cv-ok"><strong>בסיס</strong>$|B| = n = \dim V$</div>
+                <div class="cv-arrow">≤</div>
+                <div class="cv-card cv-purple-c"><strong>פורשת</strong>$|T| \ge n$ → אפשר לצמצם</div>
+              </div>
+            `,
+            caption: String.raw`כל קבוצה בת״ל ניתן להשלים למעלה עד גודל $n$; כל קבוצה פורשת ניתן לצמצם למטה עד גודל $n$.`
+          }
         },
         {
           type: 'thm',
@@ -90,7 +103,18 @@ window.CHAPTER_DATA.ch08 = {
             <p>לכל שני תת-מרחבים $U, W$ של מרחב נוצר סופית $V$:</p>
             $$\dim(U + W) = \dim U + \dim W - \dim(U \cap W)$$
             <p style="margin:6px 0 0;"><strong>מסקנה 8.3.7 (קיצור דרך לסכום ישר):</strong> אם $V = U + W$, אז $V = U \oplus W \iff \mathbf{\dim V = \dim U + \dim W}$.</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — אל תספרו את החיתוך פעמיים!',
+            html: String.raw`
+              <div class="cv-bar-wrap">
+                <div class="cv-bar-seg" style="width:38%;background:var(--primary-soft);color:var(--primary);border-right:1px solid var(--border-strong);">U בלבד</div>
+                <div class="cv-bar-seg" style="width:24%;background:var(--danger-bg);color:var(--danger-text);border-right:1px solid var(--border-strong);">U ∩ W</div>
+                <div class="cv-bar-seg" style="width:38%;background:var(--thm-bg);color:var(--thm-label);">W בלבד</div>
+              </div>
+            `,
+            caption: String.raw`כשמחברים $\dim U + \dim W$ החיתוך $U\cap W$ נספר <strong>פעמיים</strong> — לכן מחסרים $\dim(U\cap W)$ פעם אחת!`
+          }
         },
         {
           type: 'quick_check',
@@ -137,7 +161,29 @@ window.CHAPTER_DATA.ch08 = {
             $$[v]_{B'} = M\,[v]_B$$
             <p style="margin:6px 0 0;"><strong>איך בונים אותה?</strong> שימו בעמודה $j$ את וקטור הקואורדינטות <strong>$[v_j]_{B'}$</strong> של וקטור הבסיס הישן $v_j$ לפי הבסיס החדש $B'$! (כלומר: $M = \bigl([v_1]_{B'} \mid \dots \mid [v_n]_{B'}\bigr)$.)<br>
             <strong>הכיוון ההפוך (8.4.9):</strong> המטריצה $M^{-1}$ היא מטריצת המעבר מ-$B'$ ל-$B$, כלומר $[v]_B = M^{-1}[v]_{B'}$!</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — משולש הקואורדינטות וכיוון המטריצה M',
+            svg: `<svg viewBox="0 0 360 112" width="360" height="112">
+              <defs>
+                <marker id="ch8-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker>
+                <marker id="ch8-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--thm-border)"/></marker>
+              </defs>
+              <rect x="140" y="6" width="80" height="30" rx="8" class="cv-box-green"/>
+              <text x="180" y="25" text-anchor="middle" class="cv-text-green">v ∈ V</text>
+              <rect x="26" y="68" width="90" height="34" rx="8" class="cv-box-hi"/>
+              <text x="71" y="89" text-anchor="middle" class="cv-text-primary">[v]_B</text>
+              <rect x="244" y="68" width="90" height="34" rx="8" class="cv-box-purple"/>
+              <text x="289" y="89" text-anchor="middle" class="cv-text-purple">[v]_B'</text>
+              <line x1="150" y1="36" x2="88" y2="66" class="cv-line"/>
+              <line x1="210" y1="36" x2="272" y2="66" class="cv-line"/>
+              <path d="M 120 79 L 238 79" class="cv-primary" stroke-width="2" marker-end="url(#ch8-a)"/>
+              <text x="180" y="72" text-anchor="middle" class="cv-text-primary">M = ([v₁]_B' | … | [vₙ]_B')</text>
+              <path d="M 238 93 L 120 93" class="cv-purple" stroke-width="1.8" marker-end="url(#ch8-b)"/>
+              <text x="180" y="108" text-anchor="middle" class="cv-text-purple">M⁻¹</text>
+            </svg>`,
+            caption: String.raw`$M$ מעבירה קואורדינטות <strong>מ-$B$ ל-$B'$</strong>: $[v]_{B'} = M[v]_B$, ועמודותיה הן וקטורי $B$ כתובים לפי $B'$.`
+          }
         },
         {
           type: 'tip',
@@ -193,7 +239,21 @@ window.CHAPTER_DATA.ch08 = {
               <li><strong>איך מוצאים דרגה ובסיס למרחב השורות?</strong> מדרגים את $A$! השורות <em>השונות מאפס</em> במטריצה המדורגת הן בסיס למרחב השורות, ומספרן הוא $\rho(A)$ (למה 8.5.1).</li>
               <li><strong>בסיס למרחב העמודות (זהירות!):</strong> לוקחים את העמודות <strong>מהמטריצה המקורית $A$</strong> המתאימות לעמודות האיברים הפותחים!</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — דרגת שורות = דרגת עמודות = מספר הפותחים ρ(A)',
+            html: String.raw`
+              <div class="cv-flow" style="gap:14px;">
+                <div class="cv-matrix-grid" style="grid-template-columns:repeat(4,24px);">
+                  <span class="cv-cell cv-pivot">1</span><span class="cv-cell">2</span><span class="cv-cell">0</span><span class="cv-cell">5</span>
+                  <span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-pivot">1</span><span class="cv-cell">3</span>
+                  <span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span>
+                </div>
+                <div class="cv-card cv-hi"><strong>$\rho(A) = 2$ פותחים</strong><span style="font-size:0.78rem;">שורות: 2 שונות מאפס (מהמדורגת)<br>עמודות: עמ׳ 1 ו-3 (<strong>מהמקורית!</strong>)</span></div>
+              </div>
+            `,
+            caption: String.raw`פעולות שורה שומרות על מרחב השורות — אך על מרחב העמודות רק על <strong>מיקומי הפותחים</strong>.`
+          }
         },
         {
           type: 'thm',
@@ -205,7 +265,17 @@ window.CHAPTER_DATA.ch08 = {
               <li><strong>משפט 8.6.2 (בוחן עקביות בדרגות):</strong> למערכת $Ax = b$ קיים פתרון $\iff \rho(A) = \rho([A\mid b])$.</li>
               <li><strong>משפט 8.7.1 (תלות הממד בשדה):</strong> אם $V$ מרחב לינארי מעל $\mathbb{C}$ וממדו מעל $\mathbb{C}$ הוא $n$, אז כמרחב מעל $\mathbb{R}$ ממדו הוא <strong>$2n$</strong>! (למשל $\dim_{\mathbb{C}} \mathbb{C}^3 = 3$, אבל $\dim_{\mathbb{R}} \mathbb{C}^3 = 6$!)</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — חלוקת n המשתנים לקשורים וחופשיים',
+            html: String.raw`
+              <div class="cv-bar-wrap">
+                <div class="cv-bar-seg" style="width:58%;background:var(--primary-soft);color:var(--primary);border-right:1px solid var(--border-strong);">קשורים = ρ(A)</div>
+                <div class="cv-bar-seg" style="width:42%;background:var(--ex-bg);color:var(--ex-label);">חופשיים = n − ρ(A)</div>
+              </div>
+            `,
+            caption: String.raw`סך הכל $n$ עמודות/משתנים: $\rho(A)$ קשורים (עם פותח) והשאר $n - \rho(A)$ חופשיים = $\dim P(A)$.`
+          }
         },
         {
           type: 'quick_check',

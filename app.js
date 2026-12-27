@@ -192,6 +192,18 @@
   // =============================
   // Block Renderers
   // =============================
+  function renderConceptVisual(visual) {
+    if (!visual || (!visual.svg && !visual.html)) return '';
+    const dir = visual.dir || 'ltr';
+    return `
+      <figure class="concept-visual">
+        ${visual.title ? `<div class="concept-visual-title">👁️ ${visual.title}</div>` : ''}
+        <div class="concept-visual-body" dir="${dir}">${visual.svg || visual.html || ''}</div>
+        ${visual.caption ? `<figcaption class="concept-visual-caption">${visual.caption}</figcaption>` : ''}
+      </figure>
+    `;
+  }
+
   function renderVideosBlock(block) {
     const isFile = window.location.protocol === 'file:';
     const bannerHtml = isFile
@@ -2965,7 +2977,12 @@
         div.innerHTML = `
           <div class="callout-label">${m.icon} ${block.label || ''}</div>
           <div class="callout-body">${block.content}</div>
+          ${block.visual ? renderConceptVisual(block.visual) : ''}
         `;
+        body.appendChild(div);
+      } else if (block.type === 'visual') {
+        const div = document.createElement('div');
+        div.innerHTML = renderConceptVisual(block);
         body.appendChild(div);
       } else if (block.type === 'videos') {
         const div = document.createElement('div');

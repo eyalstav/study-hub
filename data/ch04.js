@@ -86,7 +86,35 @@ window.CHAPTER_DATA.ch04 = {
               <li><strong>הגדרה כללית ($n\ge 2$):</strong> פיתוח לפי העמודה הראשונה:
               $$|A| = \sum_{i=1}^n (-1)^{i+1} a_{i1} |M_{i1}(A)|$$</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — שטח המקבילית (2×2) ומחיקת שורה/עמודה למינור (3×3)',
+            svg: `<svg viewBox="0 0 380 108" width="380" height="108">
+              <!-- 2x2 area -->
+              <rect x="8" y="8" width="166" height="92" rx="10" class="cv-box"/>
+              <polygon points="32,82 104,70 132,28 60,40" class="cv-primary-fill"/>
+              <text x="82" y="59" text-anchor="middle" class="cv-text-primary">שטח = |ad−bc|</text>
+              <text x="91" y="94" text-anchor="middle" class="cv-muted">a=(a,c), b=(b,d)</text>
+              <!-- 3x3 minor M_12 -->
+              <rect x="192" y="8" width="180" height="92" rx="10" class="cv-box"/>
+              <text x="282" y="23" text-anchor="middle" class="cv-text-bold">M₁₂: מחק שורה 1, עמודה 2</text>
+              <g transform="translate(230,30)">
+                <rect x="0" y="0" width="30" height="18" class="cv-box-red" opacity="0.5"/>
+                <rect x="34" y="0" width="30" height="18" class="cv-box-amber"/>
+                <rect x="68" y="0" width="30" height="18" class="cv-box-red" opacity="0.5"/>
+                <rect x="0" y="21" width="30" height="18" class="cv-box-green"/>
+                <rect x="34" y="21" width="30" height="18" class="cv-box-red" opacity="0.5"/>
+                <rect x="68" y="21" width="30" height="18" class="cv-box-green"/>
+                <rect x="0" y="42" width="30" height="18" class="cv-box-green"/>
+                <rect x="34" y="42" width="30" height="18" class="cv-box-red" opacity="0.5"/>
+                <rect x="68" y="42" width="30" height="18" class="cv-box-green"/>
+                <text x="49" y="13" text-anchor="middle" class="cv-text-amber">a₁₂</text>
+                <line x1="0" y1="9" x2="98" y2="9" class="cv-red" stroke-width="1.3"/>
+                <line x1="49" y1="0" x2="49" y2="60" class="cv-red" stroke-width="1.3"/>
+              </g>
+            </svg>`,
+            caption: String.raw`המשבצות הירוקות שנותרות אחרי מחיקת שורה $i$ ועמודה $j$ יוצרות את המינור $M_{ij}(A)$.`
+          }
         },
         {
           type: 'thm',
@@ -97,7 +125,21 @@ window.CHAPTER_DATA.ch04 = {
             <p style="margin:6px 0 0;font-size:0.9rem;">תמיד כדאי לפתח לפי השורה או העמודה עם <strong>הכי הרבה אפסים</strong>! טבלת הסימנים $(-1)^{i+j}$ נראית כמו לוח שחמט:
             $$\begin{pmatrix} + & - & + & - \\ - & + & - & + \\ + & - & + & - \\ - & + & - & + \end{pmatrix}$$
             מסקנה 4.2.2: אם יש ב-$A$ <strong>שורת אפסים או עמודת אפסים</strong>, אז $|A| = 0$.</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — לוח השחמט של הסימנים (−1)^(i+j)',
+            html: String.raw`
+              <div class="cv-flow" style="gap:16px;">
+                <div class="cv-matrix-grid" style="grid-template-columns:repeat(3,26px);">
+                  <span class="cv-cell cv-sign-pos">+</span><span class="cv-cell cv-sign-neg">−</span><span class="cv-cell cv-sign-pos">+</span>
+                  <span class="cv-cell cv-sign-neg">−</span><span class="cv-cell cv-sign-pos">+</span><span class="cv-cell cv-sign-neg">−</span>
+                  <span class="cv-cell cv-sign-pos">+</span><span class="cv-cell cv-sign-neg">−</span><span class="cv-cell cv-sign-pos">+</span>
+                </div>
+                <div class="cv-card cv-warn"><strong>בחרו את השורה/עמודה עם הכי הרבה $0$!</strong>כל איבר $0$ חוסך מינור שלם!</div>
+              </div>
+            `,
+            caption: String.raw`פינה שמאלית עליונה תמיד $+$, ומכאן הסימנים מתחלפים לסירוגין בכל צעד.`
+          }
         },
         {
           type: 'quick_check',
@@ -148,7 +190,18 @@ window.CHAPTER_DATA.ch04 = {
                 </tbody>
               </table>
             </div>
-          `
+          `,
+          visual: {
+            title: 'המחשה — כך כל פעולת שורה משפיעה על |A|',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-no"><strong>$R_i \leftrightarrow R_j$</strong>כופל ב-<strong>$-1$</strong></div>
+                <div class="cv-card cv-warn"><strong>$R_i \leftarrow cR_i$</strong>כופל ב-<strong>$c$</strong><br><span style="font-size:0.75rem;">לכל $A$: $|cA|=c^n|A|$</span></div>
+                <div class="cv-card cv-ok"><strong>$R_i \leftarrow R_i + cR_j$</strong><strong>ללא שינוי!</strong> ($\times 1$)</div>
+              </div>
+            `,
+            caption: String.raw`בדירוג לחישוב $|A|$: כל $R_i\leftarrow R_i+cR_j$ חינמית! רק החלפות וכפלים צריך לקזז.`
+          }
         },
         {
           type: 'widget',
@@ -190,7 +243,17 @@ window.CHAPTER_DATA.ch04 = {
             מטריצה ריבועית $A\in M_n(F)$ היא <strong>הפיכה אם ורק אם $\det(A) \neq 0$</strong>!
             <br>(באופן שקול: $A$ לא הפיכה $\iff |A| = 0$ $\iff$ למערכת ההומוגנית $Ax=0$ יש פתרון לא טריוויאלי.)
             <br>למה 4.4.2: אם $A$ שקולת שורה ל-$B$, אז $|A|=0 \iff |B|=0$.
-          `
+          `,
+          visual: {
+            title: 'המחשה — רמזור ההפיכות של דטרמיננטה',
+            html: String.raw`
+              <div class="cv-flow" style="gap:14px;">
+                <div class="cv-card cv-ok"><strong>$|A| \neq 0$</strong><span class="cv-badge-ok">✓ הפיכה</span><br><span style="font-size:0.78rem;color:var(--text-muted);">שטח/נפח לא קרס → פתרון יחיד</span></div>
+                <div class="cv-card cv-no"><strong>$|A| = 0$</strong><span class="cv-badge-no">✗ לא הפיכה</span><br><span style="font-size:0.78rem;color:var(--text-muted);">המישור/מרחב קרס → יש שורת אפסים</span></div>
+              </div>
+            `,
+            caption: String.raw`דטרמיננטה $0$ פירושה ש-$A$ "מעכה" את המרחב לממד נמוך יותר — ולכן אי אפשר לחזור אחורה.`
+          }
         },
         {
           type: 'thm',
@@ -203,7 +266,24 @@ window.CHAPTER_DATA.ch04 = {
               <li><strong>מסקנה 4.5.3:</strong> $|A^k| = |A|^k$ לכל $k\ge 1$.</li>
               <li><strong>מסקנה 4.5.4:</strong> אם $A$ הפיכה, אז <strong>$|A^{-1}| = \dfrac{1}{|A|}$</strong>.</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — מכפלת גורמי קנה מידה (נפח)',
+            svg: `<svg viewBox="0 0 380 76" width="380" height="76">
+              <defs><marker id="ch4-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker></defs>
+              <rect x="20" y="24" width="32" height="32" class="cv-box"/>
+              <text x="36" y="44" text-anchor="middle" class="cv-muted">1</text>
+              <path d="M 58 40 L 122 40" class="cv-primary" stroke-width="1.8" marker-end="url(#ch4-m)"/>
+              <text x="90" y="31" text-anchor="middle" class="cv-text-primary">B (×|B|)</text>
+              <rect x="130" y="18" width="44" height="44" class="cv-box-hi"/>
+              <text x="152" y="44" text-anchor="middle" class="cv-text-primary">|B|</text>
+              <path d="M 182 40 L 246 40" class="cv-purple" stroke-width="1.8" marker-end="url(#ch4-m)"/>
+              <text x="214" y="31" text-anchor="middle" class="cv-text-purple">A (×|A|)</text>
+              <rect x="254" y="10" width="96" height="58" rx="4" class="cv-box-green"/>
+              <text x="302" y="44" text-anchor="middle" class="cv-text-green">|A| · |B| = |AB|</text>
+            </svg>`,
+            caption: String.raw`הפעלת $B$ ואז $A$ מכפילה את הנפח ב-$|B|$ ואז ב-$|A|$ — לכן $|AB| = |A|\cdot|B|$.`
+          }
         },
         {
           type: 'thm',
@@ -212,7 +292,18 @@ window.CHAPTER_DATA.ch04 = {
             אם $A\in M_n(F)$ מקיימת $|A| \neq 0$, אז למערכת $Ax = b$ יש פתרון יחיד $(c_1,\dots,c_n)^t$ הנתון על ידי:
             $$c_k = \frac{|A_k|}{|A|} \qquad (1\le k \le n)$$
             כאשר $A_k$ מתקבלת מ-$A$ על ידי <strong>החלפת העמודה ה-$k$ בווקטור $b$</strong>.
-          `
+          `,
+          visual: {
+            title: 'המחשה — בניית Aₖ לכל נעלם xₖ',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>$x_1 = |A_1|/|A|$</strong><div class="cv-matrix-grid" style="grid-template-columns:repeat(3,18px);margin-top:4px;"><span class="cv-cell cv-pivot">b</span><span class="cv-cell">c₂</span><span class="cv-cell">c₃</span></div></div>
+                <div class="cv-card cv-purple-c"><strong>$x_2 = |A_2|/|A|$</strong><div class="cv-matrix-grid" style="grid-template-columns:repeat(3,18px);margin-top:4px;"><span class="cv-cell">c₁</span><span class="cv-cell cv-pivot">b</span><span class="cv-cell">c₃</span></div></div>
+                <div class="cv-card cv-ok"><strong>$x_3 = |A_3|/|A|$</strong><div class="cv-matrix-grid" style="grid-template-columns:repeat(3,18px);margin-top:4px;"><span class="cv-cell">c₁</span><span class="cv-cell">c₂</span><span class="cv-cell cv-pivot">b</span></div></div>
+              </div>
+            `,
+            caption: String.raw`כדי לחלץ את $x_k$, פשוט מחליפים את עמודה $k$ בווקטור התוצאות $b$ ומחלקים ב-$|A|$.`
+          }
         },
         {
           type: 'quick_check',

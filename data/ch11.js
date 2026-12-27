@@ -74,7 +74,35 @@ window.CHAPTER_DATA.ch11 = {
               <li>סקלר $\lambda \in F$ הוא <strong>ערך עצמי (ע״ע)</strong> של $A\in M_n(F)$ (או של $T:V\to V$) אם קיים וקטור <strong>שונה מאפס ($v \neq 0$)</strong> כך ש-$Av = \lambda v$. (שים לב: <strong>$\lambda = 0$ יכול להיות ע״ע!</strong> — קורה $\iff A$ לא הפיכה. אבל <strong>$v = 0$ לעולם אינו ו״ע!</strong>)</li>
               <li><strong>המרחב העצמי $V_\lambda$:</strong> אוסף כל הפתרונות של $(\lambda I - A)v = 0$ (כלומר $\ker(\lambda I - A)$, כולל את $0$ כדי שיהיה תת-מרחב!).</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — ו״ע נשאר על אותו ישר; וקטור רגיל זז הצידה',
+            svg: `<svg viewBox="0 0 360 108" width="360" height="108">
+              <defs>
+                <marker id="ch11-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ex-border)"/></marker>
+                <marker id="ch11-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker>
+                <marker id="ch11-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger-border)"/></marker>
+              </defs>
+              <!-- Eigenvector -->
+              <rect x="8" y="6" width="164" height="96" rx="10" class="cv-box"/>
+              <line x1="20" y1="80" x2="160" y2="24" class="cv-green cv-dashed" stroke-width="1.2"/>
+              <circle cx="38" cy="73" r="3" fill="var(--text)"/>
+              <line x1="38" y1="73" x2="146" y2="30" class="cv-green" stroke-width="2" marker-end="url(#ch11-g)"/>
+              <line x1="38" y1="73" x2="88" y2="53" class="cv-primary" stroke-width="3" marker-end="url(#ch11-p)"/>
+              <text x="86" y="45" class="cv-text-primary">v</text>
+              <text x="132" y="23" class="cv-text-green">Av = λv</text>
+              <text x="90" y="95" text-anchor="middle" class="cv-text-green">✓ נשאר על הישר (רק נמתח!)</text>
+              <!-- Non-eigenvector -->
+              <rect x="188" y="6" width="164" height="96" rx="10" class="cv-box"/>
+              <circle cx="218" cy="74" r="3" fill="var(--text)"/>
+              <line x1="218" y1="74" x2="310" y2="68" class="cv-primary" stroke-width="2.6" marker-end="url(#ch11-p)"/>
+              <line x1="218" y1="74" x2="294" y2="26" class="cv-red" stroke-width="2.2" marker-end="url(#ch11-r)"/>
+              <text x="312" y="72" class="cv-text-primary">u</text>
+              <text x="300" y="27" class="cv-text-red">Au</text>
+              <text x="270" y="95" text-anchor="middle" class="cv-text-red">✗ הסתובב מחוץ לישר</text>
+            </svg>`,
+            caption: String.raw`וקטור עצמי $v\neq 0$ משמר את הכיוון שלו תחת $A$ — הוא רק מוכפל בסקלר $\lambda$.`
+          }
         },
         {
           type: 'thm',
@@ -85,7 +113,30 @@ window.CHAPTER_DATA.ch11 = {
               <li>אם ל-$A\in M_n(F)$ יש <strong>$n$ ע״ע שונים ב-$F$</strong>, אז $A$ בהכרח <strong>לכסינה</strong> מעל $F$! (11.3.6 — תנאי <em>מספיק</em> אבל לא הכרחי!)</li>
               <li><strong>המטריצה המלכסנת $P$ (11.3.7):</strong> $P^{-1}AP = \operatorname{diag}(\lambda_1,\dots,\lambda_n)$ $\iff$ עמודות $P$ הן $n$ ו״ע בת״ל המתאימים ל-$\lambda_1,\dots,\lambda_n$ <strong>באותו סדר!</strong></li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — התאמת סדר בין עמודות P לאלכסון של D',
+            html: String.raw`
+              <div class="cv-flow">
+                <div style="text-align:center;">
+                  <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);margin-bottom:3px;">P (עמודות = ו״ע)</div>
+                  <div class="cv-matrix-grid" style="grid-template-columns:repeat(3,28px);">
+                    <span class="cv-cell cv-pivot">v₁</span><span class="cv-cell" style="background:var(--thm-bg);color:var(--thm-label);font-weight:700;">v₂</span><span class="cv-cell" style="background:var(--ex-bg);color:var(--ex-label);font-weight:700;">v₃</span>
+                  </div>
+                </div>
+                <span class="cv-arrow">⟷</span>
+                <div style="text-align:center;">
+                  <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);margin-bottom:3px;">D = P⁻¹AP (אותו סדר!)</div>
+                  <div class="cv-matrix-grid" style="grid-template-columns:repeat(3,28px);">
+                    <span class="cv-cell cv-pivot">λ₁</span><span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span>
+                    <span class="cv-cell cv-zero">0</span><span class="cv-cell" style="background:var(--thm-bg);color:var(--thm-label);font-weight:700;">λ₂</span><span class="cv-cell cv-zero">0</span>
+                    <span class="cv-cell cv-zero">0</span><span class="cv-cell cv-zero">0</span><span class="cv-cell" style="background:var(--ex-bg);color:var(--ex-label);font-weight:700;">λ₃</span>
+                  </div>
+                </div>
+              </div>
+            `,
+            caption: String.raw`החלפת עמודות ב-$P$ מחייבת בדיוק את אותה החלפה על האלכסון של $D$!`
+          }
         },
         {
           type: 'widget',
@@ -138,7 +189,20 @@ window.CHAPTER_DATA.ch11 = {
               <li><strong>בדיקה מהירה ל-$2\times 2$:</strong> $P_A(t) = t^2 - \operatorname{tr}(A)\,t + \det(A)$.</li>
               <li><strong>כלל עזר לכל $n$:</strong> סכום הע״ע (עם ריבויים) = $\operatorname{tr}(A)$, ומכפלת הע״ע = $\det(A)$!</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — השרשרת למציאת ערכים עצמיים',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>$Av = \lambda v$</strong>$v \neq 0$</div>
+                <div class="cv-arrow">⟺</div>
+                <div class="cv-card cv-purple-c"><strong>$(\lambda I - A)v = 0$</strong>לא טריוויאלי</div>
+                <div class="cv-arrow">⟺</div>
+                <div class="cv-card cv-ok"><strong>$\det(\lambda I - A) = 0$</strong>שורשי $P_A(t)$</div>
+              </div>
+            `,
+            caption: String.raw`בדיקת שפיות ב-3 שניות: סכום השורשים חייב לצאת $\operatorname{tr}(A)$, ומכפלתם $\det(A)$!`
+          }
         },
         {
           type: 'quick_check',
@@ -179,7 +243,21 @@ window.CHAPTER_DATA.ch11 = {
               $$\dim V_\lambda = \dim\ker(\lambda I - A) = n - \rho(\lambda I - A)$$</li>
               <li><strong>אי-שוויון היסוד (11.5.3):</strong> לכל ע״ע $\lambda$: <strong>$1 \le \dim V_\lambda \le m_a(\lambda)$</strong>!</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — מד הריבויים לכל ע״ע λ',
+            svg: `<svg viewBox="0 0 360 72" width="360" height="72">
+              <line x1="36" y1="36" x2="324" y2="36" class="cv-axis" stroke-width="3"/>
+              <circle cx="56" cy="36" r="6" fill="var(--text-muted)"/>
+              <text x="56" y="60" text-anchor="middle" class="cv-text-bold">1</text>
+              <circle cx="212" cy="36" r="7" fill="var(--primary)"/>
+              <text x="212" y="18" text-anchor="middle" class="cv-text-primary">m₉ = dim V_λ</text>
+              <circle cx="296" cy="36" r="7" fill="var(--ex-border)"/>
+              <text x="296" y="18" text-anchor="middle" class="cv-text-green">mₐ (שורש)</text>
+              <text x="180" y="60" text-anchor="middle" class="cv-muted">לכסינות: הכחול (m₉) חייב להגיע עד הירוק (mₐ) עבור כל λ!</text>
+            </svg>`,
+            caption: String.raw`תמיד $1 \le m_g(\lambda) \le m_a(\lambda)$. חסר אפילו וקטור עצמי אחד ($\exists\lambda: m_g < m_a$) $\implies$ לא לכסינה.`
+          }
         },
         {
           type: 'thm',
@@ -190,7 +268,20 @@ window.CHAPTER_DATA.ch11 = {
               <li>הפולינום האופייני $P_A(t)$ <strong>מתפרק לגורמים לינאריים מעל $F$</strong> (כלומר כל שורשיו ב-$F$, וסכום הריבויים האלגבריים = $n$).</li>
               <li>לכל ע״ע $\lambda$: <strong>הריבוי הגיאומטרי שווה לריבוי האלגברי</strong> ($\dim V_\lambda = m_a(\lambda)$, כלומר $\rho(\lambda I - A) = n - m_a(\lambda)$)!</li>
             </ol>
-          `
+          `,
+          visual: {
+            title: 'המחשה — שני המנעולים של לכסינות (A = PDP⁻¹)',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>מנעול 1: פירוק מלא ב-$F$</strong>$\sum m_a(\lambda_i) = n$</div>
+                <div class="cv-arrow">+</div>
+                <div class="cv-card cv-purple-c"><strong>מנעול 2: אין מחסור בו״ע</strong>$\forall \lambda:\; m_g(\lambda) = m_a(\lambda)$</div>
+                <div class="cv-arrow">⟺</div>
+                <div class="cv-card cv-ok"><strong>$A = P D P^{-1}$</strong>לכסינה מעל $F$!</div>
+              </div>
+            `,
+            caption: String.raw`כש-$A=PDP^{-1}$, חזקות קלות מיד: $A^k = P D^k P^{-1}$ (פשוט מעלים את האלכסון בחזקת $k$).`
+          }
         },
         {
           type: 'quick_check',

@@ -78,7 +78,22 @@ window.CHAPTER_DATA.ch10 = {
             <br>המטריצה המייצגת $[T]_B^C \in M_{m\times n}(F)$ היא המטריצה ש<strong>עמודותיה הן וקטורי הקואורדינטות של תמונות איברי $B$ לפי $C$</strong>:
             $$[T]_B^C = \Bigl(\,[T(v_1)]_C \;\Big|\; [T(v_2)]_C \;\Big|\; \cdots \;\Big|\; [T(v_n)]_C\,\Bigr)$$
             <p style="margin:6px 0 0;font-size:0.89rem;">כש-$V=W$ ו-$B=C$, כותבים בקיצור <strong>$[T]_B$</strong> (במקום $[T]_B^B$).</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — בניית המטריצה המייצגת [T]_B^C',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>בסיס תחום $B$</strong>$v_1, v_2, \dots, v_n$</div>
+                <div class="cv-arrow">$\xrightarrow{T,\; [\cdot]_C}$</div>
+                <div class="cv-matrix-grid" style="grid-template-columns:auto auto auto;">
+                  <span class="cv-cell cv-pivot">[T(v₁)]_C</span><span class="cv-cell" style="background:var(--thm-bg);color:var(--thm-label);font-weight:700;">[T(v₂)]_C</span><span class="cv-cell cv-muted">⋯</span>
+                  <span class="cv-cell cv-muted">↓</span><span class="cv-cell cv-muted">↓</span><span class="cv-cell cv-muted">↓</span>
+                </div>
+                <div class="cv-card cv-ok"><strong>סדר המטריצה</strong>$m \times n$<br><span style="font-size:0.75rem;">(טווח × תחום)</span></div>
+              </div>
+            `,
+            caption: String.raw`תחתון ($B$) = תחום (עמודות), עליון ($C$) = טווח (שורות).`
+          }
         },
         {
           type: 'thm',
@@ -90,7 +105,33 @@ window.CHAPTER_DATA.ch10 = {
               <li><strong>משפט 10.1.5:</strong> $\rho\bigl([T]_B^C\bigr) = \dim(\operatorname{Im} T)$ (ולכן $\dim\ker T = n - \rho([T]_B^C)$!).</li>
               <li><strong>מבחן מהיר לגרעין:</strong> $v \in \ker T \iff [T]_B^C [v]_B = 0$!</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — הדיאגרמה הקומוטטיבית: שתי דרכים זהות',
+            svg: `<svg viewBox="0 0 360 112" width="360" height="112">
+              <defs>
+                <marker id="ch10-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker>
+                <marker id="ch10-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ex-border)"/></marker>
+              </defs>
+              <rect x="34" y="10" width="90" height="34" rx="8" class="cv-box"/>
+              <text x="79" y="31" text-anchor="middle" class="cv-text-bold">v ∈ V</text>
+              <rect x="236" y="10" width="90" height="34" rx="8" class="cv-box"/>
+              <text x="281" y="31" text-anchor="middle" class="cv-text-bold">T(v) ∈ W</text>
+              <rect x="34" y="70" width="90" height="34" rx="8" class="cv-box-hi"/>
+              <text x="79" y="91" text-anchor="middle" class="cv-text-primary">[v]_B ∈ Fⁿ</text>
+              <rect x="236" y="70" width="90" height="34" rx="8" class="cv-box-green"/>
+              <text x="281" y="91" text-anchor="middle" class="cv-text-green">[T(v)]_C ∈ Fᵐ</text>
+              <path d="M 128 27 L 230 27" class="cv-primary" stroke-width="2" marker-end="url(#ch10-a)"/>
+              <text x="180" y="20" text-anchor="middle" class="cv-text-primary">T</text>
+              <path d="M 128 87 L 230 87" class="cv-green" stroke-width="2" marker-end="url(#ch10-b)"/>
+              <text x="180" y="80" text-anchor="middle" class="cv-text-green">כפל ב-[T]_B^C</text>
+              <path d="M 79 46 L 79 66" class="cv-line" marker-end="url(#ch10-a)"/>
+              <text x="64" y="60" text-anchor="end" class="cv-muted">[·]_B</text>
+              <path d="M 281 46 L 281 66" class="cv-line" marker-end="url(#ch10-a)"/>
+              <text x="296" y="60" class="cv-muted">[·]_C</text>
+            </svg>`,
+            caption: String.raw`הפעלת $T$ למעלה שקולה בדיוק לכפל במטריצה $[T]_B^C$ למטה!`
+          }
         },
         {
           type: 'quick_check',
@@ -138,7 +179,25 @@ window.CHAPTER_DATA.ch10 = {
               $$[TS]_B^D = [T]_C^D \cdot [S]_B^C$$</li>
               <li><strong>הפיכות (10.5.1–10.5.2):</strong> $T$ איזומורפיזם $\iff [T]_B^C$ הפיכה, ואז <strong>$[T^{-1}]_C^B = \bigl([T]_B^C\bigr)^{-1}$</strong>!</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — חוק הדומינו של הבסיסים (משמאל לימין בכפל, מימין לשמאל בפעולה)',
+            svg: `<svg viewBox="0 0 380 82" width="380" height="82">
+              <defs><marker id="ch10-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--thm-border)"/></marker></defs>
+              <rect x="18" y="18" width="90" height="44" rx="9" class="cv-box-hi"/>
+              <text x="63" y="44" text-anchor="middle" class="cv-text-primary">[T]_C^D</text>
+              <text x="122" y="44" text-anchor="middle" class="cv-text-bold">·</text>
+              <rect x="136" y="18" width="90" height="44" rx="9" class="cv-box-purple"/>
+              <text x="181" y="44" text-anchor="middle" class="cv-text-purple">[S]_B^C</text>
+              <text x="244" y="44" text-anchor="middle" class="cv-text-bold">=</text>
+              <rect x="262" y="18" width="100" height="44" rx="9" class="cv-box-green"/>
+              <text x="312" y="44" text-anchor="middle" class="cv-text-green">[TS]_B^D</text>
+              <!-- matching C highlight -->
+              <rect x="78" y="4" width="108" height="16" rx="8" class="cv-box-amber"/>
+              <text x="132" y="16" text-anchor="middle" class="cv-text-amber" style="font-size:9.5px;">הבסיס האמצעי C מתבטל!</text>
+            </svg>`,
+            caption: String.raw`הבסיס התחתון של השמאלית ($C$) חייב להתאים לעליון של הימנית ($C$) — ואז שניהם "מצטמצמים".`
+          }
         },
         {
           type: 'quick_check',
@@ -176,7 +235,30 @@ window.CHAPTER_DATA.ch10 = {
             תהי $T: V\to V$ לינארית, יהיו $B, B'$ בסיסים של $V$, ותהי $M$ מטריצת המעבר <strong>מ-$B$ ל-$B'$</strong> ($[v]_{B'} = M[v]_B$). אז:
             $$[T]_{B'} = M\,[T]_B\,M^{-1}$$
             <p style="margin:6px 0 0;font-size:0.86rem;">(בדיקת דומינו בשורה אחת! $M = [\operatorname{Id}]_B^{B'}$ ו-$M^{-1} = [\operatorname{Id}]_{B'}^B$, ולכן $[\operatorname{Id}]_B^{B'} [T]_B^B [\operatorname{Id}]_{B'}^B = [T]_{B'}^{B'}$! לעולם לא תתבלבל יותר איפה ה-$M^{-1}$!)</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — ריבוע שינוי הבסיס: [T]_B′ = M [T]_B M⁻¹',
+            svg: `<svg viewBox="0 0 360 112" width="360" height="112">
+              <defs><marker id="ch10-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker></defs>
+              <rect x="34" y="10" width="90" height="32" rx="8" class="cv-box-purple"/>
+              <text x="79" y="30" text-anchor="middle" class="cv-text-purple">[v]_B'</text>
+              <rect x="236" y="10" width="90" height="32" rx="8" class="cv-box-purple"/>
+              <text x="281" y="30" text-anchor="middle" class="cv-text-purple">[T(v)]_B'</text>
+              <rect x="34" y="70" width="90" height="32" rx="8" class="cv-box-hi"/>
+              <text x="79" y="90" text-anchor="middle" class="cv-text-primary">[v]_B</text>
+              <rect x="236" y="70" width="90" height="32" rx="8" class="cv-box-hi"/>
+              <text x="281" y="90" text-anchor="middle" class="cv-text-primary">[T(v)]_B</text>
+              <path d="M 128 26 L 230 26" class="cv-purple" stroke-width="2" marker-end="url(#ch10-s)"/>
+              <text x="180" y="19" text-anchor="middle" class="cv-text-purple">[T]_B' = M[T]_B M⁻¹</text>
+              <path d="M 128 86 L 230 86" class="cv-primary" stroke-width="2" marker-end="url(#ch10-s)"/>
+              <text x="180" y="79" text-anchor="middle" class="cv-text-primary">[T]_B</text>
+              <path d="M 79 44 L 79 66" class="cv-green" stroke-width="1.8" marker-end="url(#ch10-s)"/>
+              <text x="64" y="59" text-anchor="end" class="cv-text-green">M⁻¹</text>
+              <path d="M 281 66 L 281 44" class="cv-green" stroke-width="1.8" marker-end="url(#ch10-s)"/>
+              <text x="296" y="59" class="cv-text-green">M</text>
+            </svg>`,
+            caption: String.raw`עוקפים מלמטה: $M^{-1}$ ($B'\to B$), אז $[T]_B$, ואז $M$ ($B\to B'$) — קראו מימין לשמאל: $M[T]_B M^{-1}$!`
+          }
         },
         {
           type: 'def',
@@ -191,7 +273,20 @@ window.CHAPTER_DATA.ch10 = {
               <li><strong>הפיכות, חזקות, פולינום אופייני וערכים עצמיים</strong> (נראה בפרק 11!).</li>
             </ul>
             <p style="margin:4px 0 0;font-size:0.86rem;color:var(--danger-text);"><strong>⚠️ זהירות:</strong> שוויון ב-$\det, \operatorname{tr}, \rho$ הוא תנאי <strong>הכרחי אבל לא מספיק</strong> לדמיון! (למשל $I = \begin{pmatrix}1&0\\0&1\end{pmatrix}$ ו-$J = \begin{pmatrix}1&1\\0&1\end{pmatrix}$ בעלות אותה $\det$, $\operatorname{tr}$, ופולינום אופייני — ועדיין אינן דומות כי $I$ דומה רק לעצמה!)</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — מגן השמורות של מטריצות דומות (A ~ B)',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-ok"><strong>$\det(A)=\det(B)$</strong></div>
+                <div class="cv-card cv-ok"><strong>$\operatorname{tr}(A)=\operatorname{tr}(B)$</strong></div>
+                <div class="cv-card cv-ok"><strong>$\rho(A)=\rho(B)$</strong></div>
+                <div class="cv-card cv-purple-c"><strong>$P_A(t)=P_B(t)$</strong></div>
+                <div class="cv-card cv-warn"><strong>היזהרו!</strong>הכרחי ≠ מספיק!</div>
+              </div>
+            `,
+            caption: String.raw`אחת שונה $\implies$ בוודאות <strong>לא דומות</strong>. כולן שוות $\implies$ עדיין צריך לבדוק!`
+          }
         },
         {
           type: 'quick_check',

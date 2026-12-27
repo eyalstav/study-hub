@@ -142,7 +142,33 @@ window.CHAPTER_DATA.ch03 = {
           content: String.raw`
             עבור $A = [a_{ij}]$ מסדר $m\times n$ ו-$B = [b_{ij}]$ מסדר $n\times q$ (מספר <strong>העמודות</strong> של $A$ שווה למספר <strong>השורות</strong> של $B$), המכפלה $C = AB$ היא מטריצה מסדר $m\times q$ שבה:
             $$c_{ij} = \sum_{k=1}^n a_{ik} b_{kj} = A_{[i]}^r \cdot B_{[j]}^c$$
-          `
+          `,
+          visual: {
+            title: 'המחשה — התאמת ממדים וכפל שורה × עמודה',
+            svg: `<svg viewBox="0 0 380 100" width="380" height="100">
+              <!-- A: m x n -->
+              <rect x="20" y="20" width="84" height="54" rx="5" class="cv-box"/>
+              <rect x="20" y="34" width="84" height="14" class="cv-box-hi"/>
+              <text x="62" y="45" text-anchor="middle" class="cv-text-primary">שורה i</text>
+              <text x="62" y="14" text-anchor="middle" class="cv-text-bold">A (m × n)</text>
+              <text x="116" y="51" text-anchor="middle" class="cv-text-bold">·</text>
+              <!-- B: n x q -->
+              <rect x="130" y="16" width="66" height="62" rx="5" class="cv-box"/>
+              <rect x="160" y="16" width="18" height="62" class="cv-box-purple"/>
+              <text x="169" y="51" text-anchor="middle" class="cv-text-purple" style="font-size:9px;">cⱼ</text>
+              <text x="163" y="11" text-anchor="middle" class="cv-text-bold">B (n × q)</text>
+              <text x="212" y="51" text-anchor="middle" class="cv-text-bold">=</text>
+              <!-- C: m x q -->
+              <rect x="228" y="20" width="76" height="54" rx="5" class="cv-box"/>
+              <rect x="262" y="34" width="18" height="14" class="cv-box-green"/>
+              <text x="271" y="44" text-anchor="middle" class="cv-text-green" style="font-size:9px;">cᵢⱼ</text>
+              <text x="266" y="14" text-anchor="middle" class="cv-text-bold">AB (m × q)</text>
+              <!-- inner dims badge -->
+              <rect x="44" y="82" width="240" height="16" rx="8" class="cv-box-amber"/>
+              <text x="164" y="94" text-anchor="middle" class="cv-text-amber" style="font-size:10px;">(m × n) · (n × q) → הפנימיים (n) חייבים להיות שווים!</text>
+            </svg>`,
+            caption: String.raw`המכפלה הסקלרית של שורה $i$ מ-$A$ בעמודה $j$ מ-$B$ נכנסת בדיוק לתא $(i,j)$ של $AB$.`
+          }
         },
         {
           type: 'thm',
@@ -156,7 +182,19 @@ window.CHAPTER_DATA.ch03 = {
               <li><strong>פילוג (3.5.5):</strong> $A(B+C) = AB + AC$ ו-$(A+B)C = AC + BC$.</li>
               <li><strong>יחידה $I_n$ (3.5.3):</strong> $I_m A_{m\times n} = A_{m\times n} = A_{m\times n} I_n$.</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — בשחלוף מכפלה הסדר מתהפך',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>$(A \cdot B)^t$</strong><span style="font-size:0.78rem;color:var(--text-muted);">$A$ ואז $B$</span></div>
+                <div class="cv-arrow">＝</div>
+                <div class="cv-card cv-purple-c"><strong>$B^t \cdot A^t$</strong><span style="font-size:0.78rem;color:var(--text-muted);">$B^t$ ואז $A^t$</span></div>
+                <div class="cv-card cv-no"><strong>זהירות:</strong>$AB \neq BA$ בדרך כלל!</div>
+              </div>
+            `,
+            caption: String.raw`חשבו על גרביים ונעליים: להפוך פעולה כפולה הופך את סדר המטריצות.`
+          }
         },
         {
           type: 'tip',
@@ -237,7 +275,25 @@ window.CHAPTER_DATA.ch03 = {
             <br>מכאן מקבלים שתי תכונות קצרות וזהובות:
             <br>• אם $x_1, x_2$ פתרונות של $Ax = 0$ $\implies$ כל צירוף לינארי $s x_1 + t x_2$ פתרון.
             <br>• אם $x_p$ פתרון פרטי של $Ax = b$, אז <strong>כל</strong> פתרון הוא $x = x_p + x_h$ כאשר $Ax_h = 0$!
-          `
+          `,
+          visual: {
+            title: 'המחשה — Ax הוא צירוף לינארי של עמודות A',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-matrix-grid" style="grid-template-columns:auto auto;">
+                  <span class="cv-cell cv-pivot">c₁</span><span class="cv-cell" style="background:var(--thm-bg);color:var(--thm-label);font-weight:700;">c₂</span>
+                  <span class="cv-cell cv-muted">↓</span><span class="cv-cell cv-muted">↓</span>
+                </div>
+                <span class="cv-arrow">·</span>
+                <div class="cv-matrix-grid" style="grid-template-columns:auto;">
+                  <span class="cv-cell">x₁</span><span class="cv-cell">x₂</span>
+                </div>
+                <span class="cv-arrow">＝</span>
+                <div class="cv-card cv-ok"><strong>$x_1 \mathbf{c}_1 + x_2 \mathbf{c}_2 = \mathbf{b}$</strong></div>
+              </div>
+            `,
+            caption: String.raw`הנעלמים $x_j$ הם המשקולות של עמודות המטריצה $A$.`
+          }
         },
         {
           type: 'tip',
@@ -272,7 +328,18 @@ window.CHAPTER_DATA.ch03 = {
           content: String.raw`
             <p><strong>מטריצה הפיכה (רגולרית):</strong> מטריצה ריבועית $A\in M_n(F)$ הפיכה אם קיימת $B\in M_n(F)$ כך ש-$AB = BA = I$. אז $B$ יחידה ומסומנת $A^{-1}$.</p>
             <p style="margin:0;"><strong>מטריצה אלמנטרית $I(\varphi)$:</strong> מטריצה המתקבלת מ-$I_n$ על ידי פעולת שורה אלמנטרית יחידה $\varphi$. <strong>כפל משמאל ב-$I(\varphi)$</strong> מבצע את $\varphi$ על שורות $A$ (טענה 3.9.3): $\varphi(A) = I(\varphi)\cdot A$.</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — הופכית (הלוך וחזור ל-I) ומטריצה אלמנטרית',
+            html: String.raw`
+              <div class="cv-flow" style="gap:12px;">
+                <div class="cv-card cv-hi"><strong>$A \cdot A^{-1} = A^{-1} \cdot A = I$</strong><span style="font-size:0.78rem;color:var(--text-muted);">כפל בהופכית ״מבטל״ את $A$</span></div>
+                <div class="cv-arrow">|</div>
+                <div class="cv-card cv-purple-c"><strong>$I(\varphi) \cdot A = \varphi(A)$</strong><span style="font-size:0.78rem;color:var(--text-muted);">כפל משמאל מבצע פעולת שורה</span></div>
+              </div>
+            `,
+            caption: String.raw`מטריצה אלמנטרית היא ״אריזה״ של פעולת שורה אחת בתוך מטריצה.`
+          }
         },
         {
           type: 'thm',
@@ -285,7 +352,26 @@ window.CHAPTER_DATA.ch03 = {
               <li>עבור $s \neq 0$: $(sA)^{-1} = \frac{1}{s} A^{-1}$.</li>
             </ul>
             <p style="margin:6px 0 0;font-size:0.88rem;"><strong>לזכור גם למבחן:</strong> $B$ שקולת שורה ל-$A$ $\iff$ קיימת מטריצה <strong>הפיכה</strong> $C$ כך ש-$B = CA$ (מסקנה 3.9.9)!</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — פירוק (AB)⁻¹ בסדר הפוך',
+            svg: `<svg viewBox="0 0 380 78" width="380" height="78">
+              <defs><marker id="ch3-inv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker></defs>
+              <rect x="14" y="20" width="60" height="38" rx="9" class="cv-box-hi"/>
+              <text x="44" y="43" text-anchor="middle" class="cv-text-primary">x</text>
+              <path d="M 76 39 L 116 39" class="cv-primary" stroke-width="1.8" marker-end="url(#ch3-inv)"/>
+              <text x="96" y="30" text-anchor="middle" class="cv-text-primary">B</text>
+              <rect x="120" y="20" width="60" height="38" rx="9" class="cv-box"/>
+              <text x="150" y="43" text-anchor="middle" class="cv-text-bold">Bx</text>
+              <path d="M 182 39 L 222 39" class="cv-primary" stroke-width="1.8" marker-end="url(#ch3-inv)"/>
+              <text x="202" y="30" text-anchor="middle" class="cv-text-primary">A</text>
+              <rect x="226" y="20" width="68" height="38" rx="9" class="cv-box-purple"/>
+              <text x="260" y="43" text-anchor="middle" class="cv-text-purple">ABx</text>
+              <path d="M 260 60 Q 152 86 44 60" class="cv-green cv-dashed" stroke-width="1.6" fill="none"/>
+              <text x="152" y="74" text-anchor="middle" class="cv-text-green">חזרה: קודם A⁻¹, אחר כך B⁻¹ → B⁻¹A⁻¹</text>
+            </svg>`,
+            caption: String.raw`מה שהופעל אחרון ($A$) חייב להתבטל ראשון ($A^{-1}$)!`
+          }
         },
         {
           type: 'thm',
@@ -305,7 +391,30 @@ window.CHAPTER_DATA.ch03 = {
               <li>שורות $A$ בת״ל ב-$F^n$.</li>
               <li>עמודות $A$ (וגם שורותיה) פורשות את $F^n$.</li>
             </ol>
-          `
+          `,
+          visual: {
+            title: 'המחשה — כל הדרכים מובילות ל״הפיכה״ (לריבועית A)',
+            svg: `<svg viewBox="0 0 380 128" width="380" height="128">
+              <!-- Center hub -->
+              <rect x="135" y="44" width="110" height="40" rx="12" class="cv-box-green"/>
+              <text x="190" y="62" text-anchor="middle" class="cv-text-green">A הפיכה</text>
+              <text x="190" y="76" text-anchor="middle" class="cv-muted">(מרובעת n×n)</text>
+              <!-- 4 spokes -->
+              <line x1="135" y1="54" x2="96" y2="28" class="cv-line"/>
+              <line x1="245" y1="54" x2="284" y2="28" class="cv-line"/>
+              <line x1="135" y1="74" x2="96" y2="100" class="cv-line"/>
+              <line x1="245" y1="74" x2="284" y2="100" class="cv-line"/>
+              <rect x="8" y="8" width="106" height="34" rx="8" class="cv-box-hi"/>
+              <text x="61" y="29" text-anchor="middle" class="cv-text-primary">RREF(A) = Iₙ</text>
+              <rect x="266" y="8" width="106" height="34" rx="8" class="cv-box-purple"/>
+              <text x="319" y="29" text-anchor="middle" class="cv-text-purple">Ax=0 → רק x=0</text>
+              <rect x="8" y="86" width="106" height="34" rx="8" class="cv-box-amber"/>
+              <text x="61" y="107" text-anchor="middle" class="cv-text-amber">שורות/עמודות בסיס</text>
+              <rect x="266" y="86" width="106" height="34" rx="8" class="cv-box-hi"/>
+              <text x="319" y="107" text-anchor="middle" class="cv-text-primary">Ax=b פתרון יחיד</text>
+            </svg>`,
+            caption: String.raw`למטריצה ריבועית, כל 11 התנאים קמים ונופלים ביחד: הוכחת אחד = הוכחת את כולם!`
+          }
         },
         {
           type: 'quick_check',

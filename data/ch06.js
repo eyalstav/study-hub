@@ -85,7 +85,32 @@ window.CHAPTER_DATA.ch06 = {
               <li><strong>צמוד (conjugate):</strong> $\bar{z} = a - bi$.</li>
               <li><strong>ערך מוחלט (מודולוס):</strong> $|z| = \sqrt{a^2 + b^2} \ge 0$ (מרחק מ-$0$ במישור המרוכב).</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — המישור המרוכב: z, הצמוד z̄ והמודולוס |z|',
+            svg: `<svg viewBox="0 0 340 130" width="340" height="130">
+              <line x1="30" y1="66" x2="310" y2="66" class="cv-axis"/>
+              <line x1="120" y1="12" x2="120" y2="120" class="cv-axis"/>
+              <text x="302" y="59" text-anchor="end" class="cv-muted">Re</text>
+              <text x="128" y="18" class="cv-muted">Im</text>
+              <!-- dashed guides -->
+              <line x1="230" y1="24" x2="230" y2="108" class="cv-dashed cv-line"/>
+              <line x1="120" y1="24" x2="230" y2="24" class="cv-dashed cv-line"/>
+              <line x1="120" y1="108" x2="230" y2="108" class="cv-dashed cv-line"/>
+              <!-- vectors -->
+              <line x1="120" y1="66" x2="230" y2="24" class="cv-primary" stroke-width="2.4"/>
+              <line x1="120" y1="66" x2="230" y2="108" class="cv-purple" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="230" cy="24" r="4.5" fill="var(--primary)"/>
+              <circle cx="230" cy="108" r="4.5" fill="var(--thm-border)"/>
+              <text x="238" y="25" class="cv-text-primary">z = a + bi</text>
+              <text x="238" y="112" class="cv-text-purple">z̄ = a − bi (שיקוף!)</text>
+              <text x="168" y="39" class="cv-text-green">|z| = √(a²+b²)</text>
+              <text x="108" y="28" text-anchor="end" class="cv-muted">b</text>
+              <text x="108" y="112" text-anchor="end" class="cv-muted">−b</text>
+              <text x="236" y="79" class="cv-muted">a</text>
+            </svg>`,
+            caption: String.raw`הצמוד $\bar{z}$ הוא השתקפות של $z$ ביחס לציר $\operatorname{Re}$, ולכן $|z| = |\bar{z}|$.`
+          }
         },
         {
           type: 'thm',
@@ -114,7 +139,25 @@ window.CHAPTER_DATA.ch06 = {
                 </ul>
               </div>
             </div>
-          `
+          `,
+          visual: {
+            title: 'המחשה — אי-שוויון המשולש במישור המרוכב',
+            svg: `<svg viewBox="0 0 340 94" width="340" height="94">
+              <defs>
+                <marker id="ch6-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker>
+                <marker id="ch6-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ex-border)"/></marker>
+                <marker id="ch6-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--thm-border)"/></marker>
+              </defs>
+              <circle cx="48" cy="72" r="3" fill="var(--text)"/>
+              <line x1="48" y1="72" x2="178" y2="62" class="cv-primary" stroke-width="2.2" marker-end="url(#ch6-1)"/>
+              <line x1="180" y1="62" x2="274" y2="18" class="cv-green" stroke-width="2.2" marker-end="url(#ch6-2)"/>
+              <line x1="48" y1="72" x2="271" y2="19" class="cv-purple" stroke-width="2.5" marker-end="url(#ch6-3)"/>
+              <text x="112" y="83" text-anchor="middle" class="cv-text-primary">|z₁|</text>
+              <text x="242" y="49" class="cv-text-green">|z₂|</text>
+              <text x="145" y="34" text-anchor="middle" class="cv-text-purple">|z₁ + z₂| ≤ |z₁| + |z₂|</text>
+            </svg>`,
+            caption: String.raw`הדרך הישירה ($|z_1+z_2|$) תמיד קצרה או שווה למסלול דרך שתי הצלעות ($|z_1|+|z_2|$).`
+          }
         },
         {
           type: 'tip',
@@ -220,7 +263,17 @@ window.CHAPTER_DATA.ch06 = {
               <li><strong>כללי מעלה:</strong> $\deg(P+Q) \le \max(\deg P, \deg Q)$ (6.7.6); $\deg(PQ) = \deg P + \deg Q$ (6.7.11).</li>
               <li><strong>שורש:</strong> $c\in F$ הוא שורש של $P(x)$ אם $P(c) = 0$.</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — אנטומיה של פולינום (ודיוק סימון האו״פ)',
+            html: String.raw`
+              <div class="cv-flow" style="gap:10px;">
+                <div class="cv-card cv-hi"><strong>$P(x) = \underbrace{1}_{\text{מתוקן}} x^{\overbrace{3}^{\deg=3}} - 2x + 5$</strong><span style="font-size:0.78rem;color:var(--text-muted);">מקדם עליון $a_3 = 1 \implies$ מתוקן</span></div>
+                <div class="cv-card cv-warn"><strong>שימו לב: $\mathbb{R}_4[x]$</strong><span style="font-size:0.78rem;">עד $x^3$ בלבד ($\deg &lt; 4$)<br>ממד = $4$!</span></div>
+              </div>
+            `,
+            caption: String.raw`זכרו את מלכודת הסימון של האו״פ: ב-$\mathbb{R}_n[x]$ החזקה המרבית היא $n-1$.`
+          }
         },
         {
           type: 'thm',
@@ -233,7 +286,18 @@ window.CHAPTER_DATA.ch06 = {
               <li><strong>מסקנה 6.8.3 (מבחן קלאסי!):</strong> לפולינום שונה מ-0 ממעלה $n$ מעל <em>כל</em> שדה $F$ יש <strong>לכל היותר $n$ שורשים שונים</strong> ב-$F$.</li>
               <li><strong>מסקנה 6.8.4:</strong> מעל שדה <strong>אינסופי</strong>, אם $P(c) = Q(c)$ לכל $c\in F$, אז $P(x) = Q(x)$ (אותם מקדמים!).</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — השארית בחילוק ב-(x−c) היא בדיוק P(c)',
+            html: String.raw`
+              <div class="cv-flow">
+                <div class="cv-card cv-hi"><strong>$P(x) = Q(x)\cdot(x - c) + R$</strong><span style="font-size:0.78rem;color:var(--text-muted);">$\deg R &lt; 1 \implies R$ קבוע!</span></div>
+                <div class="cv-arrow">$\xrightarrow{x = c}$</div>
+                <div class="cv-card cv-ok"><strong>$P(c) = Q(c)\cdot 0 + R = R$</strong><span style="font-size:0.78rem;color:var(--text-muted);">שורש $\iff R = 0$</span></div>
+              </div>
+            `,
+            caption: String.raw`אין צורך לחלק חילוק ארוך כשמחלקים ב-$(x-c)$ — פשוט מציבים $c$!`
+          }
         },
         {
           type: 'quick_check',
@@ -279,7 +343,27 @@ window.CHAPTER_DATA.ch06 = {
             <p style="margin:0;">לכן כל פולינום $P(x) \neq 0$ ממעלה $n$ מעל $\mathbb{C}$ מתפרק באופן יחיד (עד כדי סדר) לגורמים לינאריים:
             $$P(x) = d(x - c_1)^{k_1}(x - c_2)^{k_2}\cdots (x - c_m)^{k_m}$$
             כאשר $d$ המקדם העליון, $c_1,\dots,c_m$ השורשים השונים, $k_i$ ה<strong>ריבוי</strong> של $c_i$, ומתקיים <strong>$k_1 + k_2 + \dots + k_m = n$</strong>!</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — פולינום ממשי מתפרק מעל ℂ לזוגות צמודים',
+            svg: `<svg viewBox="0 0 360 100" width="360" height="100">
+              <rect x="10" y="10" width="170" height="80" rx="10" class="cv-box"/>
+              <line x1="25" y1="50" x2="165" y2="50" class="cv-axis"/>
+              <line x1="95" y1="18" x2="95" y2="82" class="cv-axis"/>
+              <circle cx="58" cy="50" r="4.5" fill="var(--ex-border)"/>
+              <circle cx="132" cy="28" r="4.5" fill="var(--thm-border)"/>
+              <circle cx="132" cy="72" r="4.5" fill="var(--thm-border)"/>
+              <line x1="132" y1="28" x2="132" y2="72" class="cv-purple cv-dashed" stroke-width="1.2"/>
+              <text x="58" y="66" text-anchor="middle" class="cv-text-green">r₁</text>
+              <text x="142" y="30" class="cv-text-purple">c</text>
+              <text x="142" y="75" class="cv-text-purple">c̄</text>
+              <rect x="196" y="16" width="154" height="68" rx="10" class="cv-box-hi"/>
+              <text x="273" y="38" text-anchor="middle" class="cv-text-primary">מעל ℂ (תמיד מלא!):</text>
+              <text x="273" y="56" text-anchor="middle" class="cv-text-bold cv-mono">d·(x−c₁)^k₁…(x−cₘ)^kₘ</text>
+              <text x="273" y="73" text-anchor="middle" class="cv-muted">k₁ + k₂ + … + kₘ = deg(P)</text>
+            </svg>`,
+            caption: String.raw`שורשים לא-ממשיים של פולינום ממשי מגיעים תמיד בזוגות סימטריים ($c, \bar{c}$).`
+          }
         },
         {
           type: 'def',
@@ -291,7 +375,25 @@ window.CHAPTER_DATA.ch06 = {
               <li><strong>בוחן הנגזרת (6.11.5):</strong> עבור שורש $c$ של $P(x)$, $c$ הוא <strong>שורש פשוט $\iff P'(c) \neq 0$</strong>! (בהתאמה, $c$ שורש מריבוי $\ge 2 \iff P(c) = P'(c) = 0$.)</li>
             </ul>
             <p style="margin:6px 0 0;font-size:0.86rem;color:var(--text-muted);">* הערה: הנגזרת הפורמלית מוגדרת מעל <em>כל</em> שדה $F$ ומקיימת לינאריות וכלל המכפלה $(PQ)' = P'Q + PQ'$.</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — שורש פשוט (חוצה) מול שורש מרובה (משיק)',
+            svg: `<svg viewBox="0 0 360 100" width="360" height="100">
+              <!-- Simple root -->
+              <rect x="10" y="8" width="160" height="84" rx="10" class="cv-box"/>
+              <line x1="22" y1="54" x2="158" y2="54" class="cv-axis"/>
+              <path d="M 42 78 Q 88 52 134 20" class="cv-green" stroke-width="2.2" fill="none"/>
+              <circle cx="90" cy="52" r="4.5" fill="var(--ex-border)"/>
+              <text x="90" y="84" text-anchor="middle" class="cv-text-green">פשוט: P(c)=0, P'(c)≠0</text>
+              <!-- Double root -->
+              <rect x="190" y="8" width="160" height="84" rx="10" class="cv-box"/>
+              <line x1="202" y1="58" x2="338" y2="58" class="cv-axis"/>
+              <path d="M 218 22 Q 270 94 322 22" class="cv-purple" stroke-width="2.2" fill="none"/>
+              <circle cx="270" cy="58" r="4.5" fill="var(--thm-border)"/>
+              <text x="270" y="84" text-anchor="middle" class="cv-text-purple">ריבוי ≥ 2: P(c)=P'(c)=0</text>
+            </svg>`,
+            caption: String.raw`בשורש פשוט הגרף חוצה את ציר $x$ בשיפוע לא-אפס; בשורש כפול הוא <strong>משיק</strong> לציר ($P'(c)=0$).`
+          }
         },
         {
           type: 'tip',

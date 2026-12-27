@@ -70,7 +70,23 @@ window.CHAPTER_DATA.ch12 = {
             <p>לכל $a=(a_1,\dots,a_n),\; b=(b_1,\dots,b_n) \in \mathbb{R}^n$:
             $$a \cdot b = \sum_{i=1}^n a_i b_i = a^t b, \qquad \|a\| = \sqrt{a\cdot a} = \sqrt{\sum_{i=1}^n a_i^2}$$</p>
             <p style="margin:6px 0 0;"><strong>4 התכונות:</strong> סימטריות ($a\cdot b = b\cdot a$), לינאריות ברכיב ראשון, לינאריות ברכיב שני, ו<strong>חיוביות</strong>: $a\cdot a \ge 0$, וגם $a\cdot a = 0 \iff \mathbf{a = 0}$!</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — נורמה ‖a‖ היא אורך החץ (משפט פיתגורס)',
+            svg: `<svg viewBox="0 0 320 100" width="320" height="100">
+              <line x1="36" y1="80" x2="260" y2="80" class="cv-axis"/>
+              <line x1="60" y1="88" x2="60" y2="12" class="cv-axis"/>
+              <!-- right triangle -->
+              <polygon points="60,80 210,80 210,24" class="cv-primary-fill" opacity="0.45"/>
+              <line x1="60" y1="80" x2="210" y2="24" class="cv-primary" stroke-width="2.5"/>
+              <circle cx="210" cy="24" r="4" fill="var(--primary)"/>
+              <rect x="200" y="70" width="10" height="10" class="cv-line" fill="none"/>
+              <text x="135" y="94" text-anchor="middle" class="cv-muted">a₁</text>
+              <text x="218" y="55" class="cv-muted">a₂</text>
+              <text x="122" y="42" text-anchor="middle" class="cv-text-primary">‖a‖ = √(a₁² + a₂²)</text>
+            </svg>`,
+            caption: String.raw`חיוביות: רק ל-$\mathbf{0}$ יש אורך $0$; לכל וקטור אחר $\|a\| > 0$.`
+          }
         },
         {
           type: 'thm',
@@ -79,7 +95,27 @@ window.CHAPTER_DATA.ch12 = {
             לכל $a,b \in \mathbb{R}^n$:
             $$|a \cdot b| \le \|a\|\,\|b\|$$
             (שוויון מתקיים $\iff$ $a$ ו-$b$ תלויים לינארית!)
-          `
+          `,
+          visual: {
+            title: 'המחשה — הקשר לזווית θ: |a·b| = ‖a‖‖b‖|cos θ|',
+            svg: `<svg viewBox="0 0 340 94" width="340" height="94">
+              <defs>
+                <marker id="ch12-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker>
+                <marker id="ch12-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--thm-border)"/></marker>
+              </defs>
+              <circle cx="52" cy="72" r="3" fill="var(--text)"/>
+              <line x1="52" y1="72" x2="212" y2="72" class="cv-primary" stroke-width="2.4" marker-end="url(#ch12-a)"/>
+              <line x1="52" y1="72" x2="152" y2="20" class="cv-purple" stroke-width="2.4" marker-end="url(#ch12-b)"/>
+              <path d="M 92 72 A 40 40 0 0 0 84 55" class="cv-green" stroke-width="1.8" fill="none"/>
+              <text x="98" y="64" class="cv-text-green">θ</text>
+              <text x="218" y="76" class="cv-text-primary">b</text>
+              <text x="158" y="22" class="cv-text-purple">a</text>
+              <rect x="234" y="16" width="98" height="50" rx="8" class="cv-box"/>
+              <text x="283" y="36" text-anchor="middle" class="cv-text-bold">|cos θ| ≤ 1</text>
+              <text x="283" y="54" text-anchor="middle" class="cv-muted">שוויון: θ=0°, 180°</text>
+            </svg>`,
+            caption: String.raw`מכיוון ש-$|\cos\theta| \le 1$, המכפלה הסקלרית לעולם לא עוברת את מכפלת האורכים.`
+          }
         },
         {
           type: 'quick_check',
@@ -119,7 +155,22 @@ window.CHAPTER_DATA.ch12 = {
               <li><strong>המשלים האורתוגונלי:</strong> $U^\perp = \{v\in\mathbb{R}^n \mid v\cdot u = 0\;\forall u\in U\}$.</li>
               <li><strong>טענה 12.2.3 (קיצור דרך למציאת $U^\perp$!):</strong> אם $U = \operatorname{Sp}\{u_1,\dots,u_k\}$, אז $v\in U^\perp \iff v\cdot u_i = 0$ לכל $i=1,\dots,k$! (כלומר $U^\perp$ הוא בדיוק <strong>מרחב הפתרונות $P(A)$</strong> של המטריצה ששורותיה הם $u_1,\dots,u_k$ — טענה 12.3.1!)</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — וקטור מאונך למישור U (מערכת הומוגנית Ax = 0)',
+            svg: `<svg viewBox="0 0 340 108" width="340" height="108">
+              <defs><marker id="ch12-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--thm-border)"/></marker></defs>
+              <!-- tilted plane U -->
+              <polygon points="44,82 224,82 292,50 112,50" class="cv-primary-fill"/>
+              <text x="86" y="74" class="cv-text-primary">U (מישור)</text>
+              <!-- orthogonal line U perp -->
+              <line x1="170" y1="66" x2="170" y2="14" class="cv-purple" stroke-width="2.6" marker-end="url(#ch12-n)"/>
+              <line x1="170" y1="82" x2="170" y2="100" class="cv-purple cv-dashed" stroke-width="1.8"/>
+              <rect x="170" y="54" width="12" height="12" class="cv-green" stroke-width="1.5" fill="none"/>
+              <text x="180" y="24" class="cv-text-purple">U⊥ (90° לכולם ב-U)</text>
+            </svg>`,
+            caption: String.raw`מספיק ש-$v$ יאונך ל<strong>בסיס</strong> של $U$ — אז הוא מאונך אוטומטית לכל וקטור ב-$U$!`
+          }
         },
         {
           type: 'thm',
@@ -130,7 +181,17 @@ window.CHAPTER_DATA.ch12 = {
               <li><strong>$\mathbb{R}^n = U \oplus U^\perp$</strong> — ובפרט <strong>$\dim U^\perp = n - \dim U$</strong>!</li>
               <li><strong>$(U^\perp)^\perp = U$</strong>!</li>
             </ol>
-          `
+          `,
+          visual: {
+            title: 'המחשה — חלוקת המרחב לשני תת-מרחבים מאונכים',
+            html: String.raw`
+              <div class="cv-bar-wrap">
+                <div class="cv-bar-seg" style="width:55%;background:var(--primary-soft);color:var(--primary);border-right:1px solid var(--border-strong);">U (dim k)</div>
+                <div class="cv-bar-seg" style="width:45%;background:var(--thm-bg);color:var(--thm-label);">U⊥ (dim n − k)</div>
+              </div>
+            `,
+            caption: String.raw`כל וקטור ב-$\mathbb{R}^n$ מתפרק <strong>באופן יחיד</strong> לסכום של חלק בתוך $U$ וחלק ב-$U^\perp$ (ב-90° אליו).`
+          }
         },
         {
           type: 'quick_check',
@@ -180,7 +241,30 @@ window.CHAPTER_DATA.ch12 = {
               <li><strong>מסקנה 12.4.6 (ההיטל האורתוגונלי על $U$):</strong> אם $(u_1,\dots,u_k)$ בסיס <em>אורתוגונלי</em> של $U$, ההיטל של $a\in\mathbb{R}^n$ על $U$ הוא:
               $$P_U(a) = \sum_{i=1}^k \frac{a\cdot u_i}{\|u_i\|^2}\,u_i$$</li>
             </ul>
-          `
+          `,
+          visual: {
+            title: 'המחשה — ההיטל האורתוגונלי P_U(a) (הצל של a על U)',
+            svg: `<svg viewBox="0 0 340 108" width="340" height="108">
+              <defs>
+                <marker id="ch12-p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker>
+                <marker id="ch12-p2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ex-border)"/></marker>
+              </defs>
+              <!-- subspace U -->
+              <line x1="28" y1="84" x2="312" y2="84" class="cv-line" stroke-width="2"/>
+              <text x="308" y="99" text-anchor="end" class="cv-muted">U</text>
+              <!-- vector a -->
+              <line x1="60" y1="84" x2="210" y2="20" class="cv-primary" stroke-width="2.4" marker-end="url(#ch12-p1)"/>
+              <text x="122" y="42" class="cv-text-primary">a</text>
+              <!-- projection -->
+              <line x1="60" y1="84" x2="207" y2="84" class="cv-green" stroke-width="3.2" marker-end="url(#ch12-p2)"/>
+              <text x="135" y="100" text-anchor="middle" class="cv-text-green">P_U(a) ∈ U</text>
+              <!-- residual orthogonal -->
+              <line x1="210" y1="20" x2="210" y2="84" class="cv-purple cv-dashed" stroke-width="2"/>
+              <rect x="198" y="72" width="12" height="12" class="cv-purple" stroke-width="1.4" fill="none"/>
+              <text x="218" y="54" class="cv-text-purple">a − P_U(a) ∈ U⊥</text>
+            </svg>`,
+            caption: String.raw`מורידים אנך מ-$a$ אל $U$: הרגל של האנך היא ההיטל $P_U(a)$, והאנך עצמו הוא הרכיב ב-$U^\perp$.`
+          }
         },
         {
           type: 'quick_check',
@@ -225,7 +309,32 @@ window.CHAPTER_DATA.ch12 = {
             בהינתן בסיס $(u_1,\dots,u_k)$ של $U\subseteq\mathbb{R}^n$, בונים בסיס אורתוגונלי $(u_1^*,\dots,u_k^*)$ של $U$:
             $$u_1^* = u_1, \qquad u_i^* = u_i - \sum_{p=1}^{i-1} \frac{u_i \cdot u_p^*}{\|u_p^*\|^2}\,u_p^* \qquad (i = 2,\dots,k)$$
             <p style="margin:6px 0 0;font-size:0.88rem;">לבסיס <strong>אורתונורמלי</strong>: מחלקים כל $u_i^*$ בנורמה שלו: $\hat{u}_i = \dfrac{u_i^*}{\|u_i^*\|}$. (טיפ לחישוב ידני: מותר לכפול $u_i^*$ בסקלר חיובי כדי להיפטר משברים לפני שממשיכים לשלב הבא!)</p>
-          `
+          `,
+          visual: {
+            title: 'המחשה — גרם-שמידט בצעד אחד: מחסרים את הצל של u₂ על u₁',
+            svg: `<svg viewBox="0 0 360 112" width="360" height="112">
+              <defs>
+                <marker id="ch12-gs1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/></marker>
+                <marker id="ch12-gs2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ex-border)"/></marker>
+              </defs>
+              <circle cx="52" cy="88" r="3" fill="var(--text)"/>
+              <line x1="52" y1="88" x2="296" y2="88" class="cv-primary" stroke-width="2.4" marker-end="url(#ch12-gs1)"/>
+              <text x="292" y="104" text-anchor="end" class="cv-text-primary">u₁* = u₁</text>
+              <!-- original u2 -->
+              <line x1="52" y1="88" x2="188" y2="24" class="cv-line cv-dashed" stroke-width="2"/>
+              <text x="116" y="46" class="cv-muted">u₂ (מקורי)</text>
+              <!-- shadow projection -->
+              <line x1="52" y1="88" x2="188" y2="88" class="cv-amber" stroke-width="4" opacity="0.7"/>
+              <text x="120" y="104" text-anchor="middle" class="cv-text-amber">proj_{u₁*}(u₂)</text>
+              <!-- vertical dashed subtraction -->
+              <line x1="188" y1="24" x2="188" y2="88" class="cv-green cv-dashed" stroke-width="1.5"/>
+              <!-- resulting u2* -->
+              <line x1="52" y1="88" x2="52" y2="26" class="cv-green" stroke-width="2.8" marker-end="url(#ch12-gs2)"/>
+              <text x="60" y="28" class="cv-text-green">u₂* = u₂ − proj (90°!)</text>
+              <rect x="52" y="76" width="12" height="12" class="cv-green" stroke-width="1.4" fill="none"/>
+            </svg>`,
+            caption: String.raw`לוקחים את $u_2$ ומנקים ממנו את כל החלק שכבר נמצא בכיוון של $u_1^*$ — מה שנשאר הוא בדיוק ב-90°!`
+          }
         },
         {
           type: 'widget',
