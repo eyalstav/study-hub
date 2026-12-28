@@ -163,9 +163,9 @@ window.CHAPTER_DATA.ch11 = {
             {
               id: 'ch11-qc-open1',
               kind: 'open',
-              prompt: String.raw`מצאו את כל הערכים העצמיים של $A = \begin{pmatrix}3&1\\0&5\end{pmatrix}$ ווקטור עצמי אחד המתאים לע״ע הגדול יותר.`,
-              hint: String.raw`המטריצה משולשית עילית — הע״ע נמצאים ישר על האלכסון!`,
-              solution: String.raw`הע״ע הם $\lambda_1 = 3,\; \lambda_2 = 5$. עבור $\lambda_2 = 5$: $(5I-A)v = \begin{pmatrix}2&-1\\0&0\end{pmatrix}v = 0 \implies v = \begin{pmatrix}1\\2\end{pmatrix}$ (או כל כפולה שונה מ-0).`
+              prompt: String.raw`בדקו ישירות לפי הגדרה 11.2.1 האם $v = \begin{pmatrix}1\\2\end{pmatrix}$ הוא וקטור עצמי של $A = \begin{pmatrix}3&1\\0&5\end{pmatrix}$, ואם כן — מהו הערך העצמי $\lambda$ המתאים לו?`,
+              hint: String.raw`פשוט חשבו את $Av$ ובדקו האם התוצאה היא כפולה סקלרית $\lambda v$!`,
+              solution: String.raw`$Av = \begin{pmatrix}3&1\\0&5\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix} = \begin{pmatrix}5\\10\end{pmatrix} = 5\begin{pmatrix}1\\2\end{pmatrix} = 5v$. כיוון ש-$v\neq 0$, הוא <strong>כן ו״ע</strong> והע״ע שלו הוא <strong>$\lambda = 5$</strong>!`
             }
           ]
         }
@@ -221,6 +221,13 @@ window.CHAPTER_DATA.ch11 = {
               options: [String.raw`$\operatorname{tr}=6,\; \det=-10$`, String.raw`$\operatorname{tr}=-10,\; \det=6$`, String.raw`$\operatorname{tr}=8,\; \det=10$`],
               correct: 0,
               explanation: String.raw`סכום: $2+(-1)+5 = 6$. מכפלה: $2\cdot(-1)\cdot 5 = -10$!`
+            },
+            {
+              id: 'ch11-qc-open3',
+              kind: 'open',
+              prompt: String.raw`חשבו את הפולינום האופייני $P_A(t) = \det(tI-A)$ של $A = \begin{pmatrix}2&1\\0&4\end{pmatrix}$, מצאו את הע״ע, ואמתו שסכומם $=\operatorname{tr}(A)$ ומכפלתם $=\det(A)$.`,
+              hint: String.raw`כתבו $tI - A = \begin{pmatrix}t-2&-1\\0&t-4\end{pmatrix}$ — היא משולשית עילית!`,
+              solution: String.raw`$P_A(t) = (t-2)(t-4) = t^2 - 6t + 8$. הע״ע הם $\mathbf{2, 4}$. בדיקה: סכום $2+4 = 6 = \operatorname{tr}(A)$, מכפלה $2\cdot 4 = 8 = \det(A)$. ✓`
             }
           ]
         }

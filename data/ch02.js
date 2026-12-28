@@ -142,6 +142,13 @@ window.CHAPTER_DATA.ch02 = {
               options: [String.raw`קבוצה ריקה`, String.raw`ישר העובר דרך הראשית`, String.raw`ישר שאינו עובר בראשית`, String.raw`מישור`],
               correct: 1,
               explanation: String.raw`מערכת הומוגנית תמיד מכילה את הראשית $(0,0,0)$, ומשתנה חופשי אחד פורש ישר!`
+            },
+            {
+              id: 'ch02-qc-open3',
+              kind: 'open',
+              prompt: String.raw`כתבו הצגה פרמטרית של הישר ב-$\mathbb{R}^2$ העובר דרך $(1,2)$ ו-$(4,5)$, ובדקו האם הנקודה $(7,8)$ נמצאת עליו.`,
+              hint: String.raw`השתמשו בנוסחה $\ell = \mathbb{R}(\mathbf{c}-\mathbf{d}) + \mathbf{d}$.`,
+              solution: String.raw`וקטור כיוון: $(4,5)-(1,2)=(3,3)$, לכן $\ell = \{t(3,3)+(1,2)\mid t\in\mathbb{R}\}$. עבור $t=2$: $2(3,3)+(1,2) = (7,8)$, לכן <strong>כן, הנקודה על הישר!</strong>`
             }
           ]
         }
@@ -359,6 +366,13 @@ window.CHAPTER_DATA.ch02 = {
               options: [String.raw`חייבת להיות בת״ל`, String.raw`חייבת להיות ת״ל`, String.raw`יכולה להיות ת״ל או בת״ל`, String.raw`פורשת את $\mathbb{R}^3$`],
               correct: 0,
               explanation: String.raw`לפי טענה 2.6.4(ב), כל תת-קבוצה של קבוצה בת״ל היא בהכרח בת״ל.`
+            },
+            {
+              id: 'ch02-qc-open4',
+              kind: 'open',
+              prompt: String.raw`בדקו ישירות לפי הגדרה 2.6.1 האם הקבוצה $\{(1,2),\; (3,6)\}$ ב-$\mathbb{R}^2$ היא בת״ל או ת״ל.`,
+              hint: String.raw`חפשו סקלרים $s_1, s_2$ לא כולם אפס כך ש-$s_1(1,2) + s_2(3,6) = (0,0)$.`,
+              solution: String.raw`<strong>ת״ל!</strong> למשל עבור $s_1 = -3,\; s_2 = 1$ (לא כולם $0$): $(-3)(1,2) + 1(3,6) = (0,0)$.`
             }
           ]
         }

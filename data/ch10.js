@@ -154,9 +154,9 @@ window.CHAPTER_DATA.ch10 = {
             {
               id: 'ch10-qc-open1',
               kind: 'open',
-              prompt: String.raw`עבור $T:\mathbb{R}^2 \to \mathbb{R}^2$, $T(x,y) = (2x+y,\; -x+3y)$, מצאו את $[T]_E$ לפי הבסיס הסטנדרטי $E$, וחשבו את $\operatorname{tr}(T)$ ו-$\det(T)$.`,
-              hint: String.raw`שימו בעמודות את $T(1,0)$ ואת $T(0,1)$!`,
-              solution: String.raw`$[T]_E = \begin{pmatrix}2&1\\-1&3\end{pmatrix}$. לכן $\operatorname{tr}(T) = 2+3 = \mathbf{5}$, ו-$\det(T) = 6 - (-1) = \mathbf{7}$.`
+              prompt: String.raw`עבור $T:\mathbb{R}^2 \to \mathbb{R}^2$, $T(x,y) = (2x+y,\; -x+3y)$, מצאו את $[T]_E$ לפי הבסיס הסטנדרטי $E$, וחשבו דרכה את $[T(3, -1)]_E$.`,
+              hint: String.raw`שימו בעמודות את $T(1,0)$ ו-$T(0,1)$, ואז כפלו $[T]_E\binom{3}{-1}$ (משפט 10.2.1)!`,
+              solution: String.raw`$[T]_E = \begin{pmatrix}2&1\\-1&3\end{pmatrix}$, ולכן $[T(3,-1)]_E = \begin{pmatrix}2&1\\-1&3\end{pmatrix}\begin{pmatrix}3\\-1\end{pmatrix} = \begin{pmatrix}\mathbf{5}\\\mathbf{-6}\end{pmatrix}$. (בדיקה ישירה: $T(3,-1) = (6-1,\; -3-3) = (5,-6)$. ✓)`
             }
           ]
         }
@@ -216,6 +216,13 @@ window.CHAPTER_DATA.ch10 = {
               options: [String.raw`$[\operatorname{Id}]_B^C$`, String.raw`$[\operatorname{Id}]_C^B$`, String.raw`$[T]_B^C$`],
               correct: 0,
               explanation: String.raw`$[\operatorname{Id}(v)]_C = [v]_C = M[v]_B \implies M = [\operatorname{Id}]_B^C$! (טריק גאוני שחוסך בלבול לנצח!)`
+            },
+            {
+              id: 'ch10-qc-open3',
+              kind: 'open',
+              prompt: String.raw`נתון $[S]_B^C = \begin{pmatrix}1&2\\0&1\end{pmatrix}$ ו-$[T]_C^D = \begin{pmatrix}2&0\\1&-1\end{pmatrix}$. חשבו את $[TS]_B^D$ בעזרת משפט 10.4.1.`,
+              hint: String.raw`לפי חוק הדומינו: $[TS]_B^D = [T]_C^D \cdot [S]_B^C$ (שימו לב לסדר הכפל!).`,
+              solution: String.raw`$[TS]_B^D = \begin{pmatrix}2&0\\1&-1\end{pmatrix}\begin{pmatrix}1&2\\0&1\end{pmatrix} = \mathbf{\begin{pmatrix}2&4\\1&1\end{pmatrix}}$.`
             }
           ]
         }

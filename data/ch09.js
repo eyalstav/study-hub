@@ -173,9 +173,9 @@ window.CHAPTER_DATA.ch09 = {
             {
               id: 'ch09-qc-open1',
               kind: 'open',
-              prompt: String.raw`עבור ההעתקה הלינארית $T:\mathbb{R}^3 \to \mathbb{R}^2$ המוגדרת ע״י $T(x,y,z) = (x - y,\; y - z)$, מצאו בסיס ל-$\ker T$ ואת $\dim\operatorname{Im} T$.`,
-              hint: String.raw`השוו $x-y=0$ ו-$y-z=0$, והשתמשו במשפט הממדים 9.6.1!`,
-              solution: String.raw`מ-$x=y=z$ מקבלים $\ker T = \operatorname{Sp}\{(1,1,1)\}$, כלומר $\dim\ker T = 1$. ממשפט 9.6.1: $\dim\operatorname{Im} T = 3 - 1 = \mathbf{2}$ (ההעתקה על $\mathbb{R}^2$!).`
+              prompt: String.raw`עבור ההעתקה הלינארית $T:\mathbb{R}^3 \to \mathbb{R}^2$ המוגדרת ע״י $T(x,y,z) = (x - y,\; y - z)$, מצאו בסיס ל-$\ker T$ וקבוצה פורשת ל-$\operatorname{Im} T$ (לפי למה 9.3.6).`,
+              hint: String.raw`ל-$\ker T$: פתרו $x-y=0$ ו-$y-z=0$. ל-$\operatorname{Im} T$: חשבו $T(e_1), T(e_2), T(e_3)$!`,
+              solution: String.raw`מ-$x=y=z$ מקבלים <strong>$\ker T = \operatorname{Sp}\{(1,1,1)\}$</strong>. לפי למה 9.3.6: $T(1,0,0)=(1,0)$, $T(0,1,0)=(-1,1)$, $T(0,0,1)=(0,-1)$, ולכן <strong>$\operatorname{Im} T = \operatorname{Sp}\{(1,0), (-1,1), (0,-1)\} = \mathbb{R}^2$</strong>.`
             }
           ]
         }
@@ -306,6 +306,13 @@ window.CHAPTER_DATA.ch09 = {
               options: [String.raw`כן`, String.raw`לא — כי אם הייתה הפיכה, $T^{-1}T^2 = T^{-1}T \implies T = I_V$ (סתירה!)`, String.raw`אי אפשר לדעת`],
               correct: 1,
               explanation: String.raw`טריק קלאסי: כופלים ב-$T^{-1}$ ומקבלים $T = I_V$, בסתירה לנתון!`
+            },
+            {
+              id: 'ch09-qc-open3',
+              kind: 'open',
+              prompt: String.raw`עבור ההעתקות $S(x,y) = (y, x)$ ו-$T(x,y) = (x+y,\; 0)$ על $\mathbb{R}^2$, חשבו את $(TS)(x,y)$ ואת $(ST)(x,y)$. האם הן שוות?`,
+              hint: String.raw`הפעילו לפי הסדר: $(TS)(x,y) = T(S(x,y))$ ו-$(ST)(x,y) = S(T(x,y))$.`,
+              solution: String.raw`$(TS)(x,y) = T(y,x) = (x+y,\; 0)$, בעוד $(ST)(x,y) = S(x+y,\; 0) = (0,\; x+y)$. לכן <strong>$TS \neq ST$</strong> (הרכבת העתקות אינה חילופית!).`
             }
           ]
         }

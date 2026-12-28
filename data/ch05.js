@@ -195,14 +195,14 @@ window.CHAPTER_DATA.ch05 = {
             <div class="cv-flow" style="gap:16px;">
               <div class="cv-card cv-ok">
                 <strong>$\mathbb{Z}_5$ ($5$ ראשוני) — שדה ✓</strong>
-                <div style="margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;">
+                <div dir="ltr" style="margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;">
                   1↔1 · 2↔3 · 4↔4
                 </div>
                 <span style="font-size:0.76rem;color:var(--text-muted);">לכל $a\neq 0$ יש הופכי יחיד</span>
               </div>
               <div class="cv-card cv-no">
                 <strong>$\mathbb{Z}_6$ ($6=2\cdot 3$ פריק) — לא שדה ✗</strong>
-                <div style="margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;">
+                <div dir="ltr" style="margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;">
                   2·3 = 6 ≡ 0 &nbsp;|&nbsp; 4·3 = 12 ≡ 0
                 </div>
                 <span style="font-size:0.76rem;color:var(--text-muted);">ל-$2,3,4$ אין הופכי!</span>
@@ -225,6 +225,13 @@ window.CHAPTER_DATA.ch05 = {
               options: [String.raw`כי $2$ הפיך ב-$\mathbb{Z}_6$`, String.raw`כי $\mathbb{Z}_6$ לא שדה ול-$2$ אין הופכי (הוא מחלק אפס!)`, String.raw`טעות חישוב`, String.raw`כי $4$ זוגי`],
               correct: 1,
               explanation: String.raw`ב-$\mathbb{Z}_6$, $2\cdot 3 \equiv 0$, ולכן אסור ״לצמצם ב-2״ כמו בשדה!`
+            },
+            {
+              id: 'ch05-qc-open3',
+              kind: 'open',
+              prompt: String.raw`בשדה $\mathbb{Z}_5$, חשבו את $(3 +_5 4) \cdot_5 2$, ומצאו את ההופכי הכפלי $2^{-1}$ ב-$\mathbb{Z}_5$.`,
+              hint: String.raw`חשבו קודם את השארית של $3+4$ מודולו $5$, ואז חפשו $b\in\{0,1,2,3,4\}$ כך ש-$2\cdot b \equiv_5 1$.`,
+              solution: String.raw`$3 +_5 4 = 7 \bmod 5 = 2$, ולכן $2 \cdot_5 2 = \mathbf{4}$. לגבי ההופכי: $2\cdot 3 = 6 \equiv_5 1$, לכן <strong>$2^{-1} = 3$</strong>.`
             }
           ]
         }

@@ -150,6 +150,13 @@ window.CHAPTER_DATA.ch07 = {
               options: [String.raw`כן, תמיד`, String.raw`לא — נכשלת סגירות לכפל בסקלר ($i\cdot A \notin M_{2\times 3}(\mathbb{R})$)`, String.raw`רק אם $A$ ריבועית`, String.raw`לא — נכשל החיבור`],
               correct: 1,
               explanation: String.raw`כשכופלים מטריצה ממשית שונה מ-0 בסקלר מרוכב $i$, מקבלים רכיבים מדומים מחוץ למרחב!`
+            },
+            {
+              id: 'ch07-qc-open3',
+              kind: 'open',
+              prompt: String.raw`נגדיר על $\mathbb{R}^2$ חיבור רגיל וכפל בסקלר חדש $\lambda \odot (x, y) = (\lambda x, 0)$. בדקו את אקסיומה 10 ($1 \odot v = v$) על $v = (0, 1)$ והראו ש-$\mathbb{R}^2$ אינו מרחב לינארי עם פעולות אלו.`,
+              hint: String.raw`הציבו $\lambda = 1$ ו-$v = (0,1)$ בהגדרה של $\odot$.`,
+              solution: String.raw`$1 \odot (0,1) = (1\cdot 0,\; 0) = (0,0) \neq (0,1)$. אקסיומת היחידה (7.1.1) נכשלת, ולכן זה <strong>אינו מרחב לינארי</strong>.`
             }
           ]
         }
@@ -240,9 +247,9 @@ window.CHAPTER_DATA.ch07 = {
             {
               id: 'ch07-qc-open1',
               kind: 'open',
-              prompt: String.raw`קבעו האם $W = \{(x,y,z)\in\mathbb{R}^3 \mid x - 2y + z = 0\}$ הוא תת-מרחב של $\mathbb{R}^3$, ואם כן — מצאו לו קבוצה פורשת בת 2 וקטורים.`,
-              hint: String.raw`בודדו $x = 2y - z$ והוציאו את הפרמטרים $y$ ו-$z$!`,
-              solution: String.raw`<strong>כן!</strong> כל איבר הוא $(2y-z,\; y,\; z) = y(2,1,0) + z(-1,0,1)$, ולכן $W = \operatorname{Sp}\{(2,1,0),\; (-1,0,1)\}$. לפי משפט 7.5.1(א), $W$ תת-מרחב.`
+              prompt: String.raw`קבעו האם $W = \{(x,y,z)\in\mathbb{R}^3 \mid x - 2y + z = 0\}$ הוא תת-מרחב של $\mathbb{R}^3$ לפי מבחן תת-המרחב (משפט 7.3.2).`,
+              hint: String.raw`בדקו 3 דברים: (1) $(0,0,0)\in W$, (2) סגירות לחיבור, (3) סגירות לכפל בסקלר.`,
+              solution: String.raw`<strong>כן!</strong> (1) $0-2(0)+0=0 \implies (0,0,0)\in W$. (2) אם $w_1=(x_1,y_1,z_1),\; w_2=(x_2,y_2,z_2)\in W$, אז $(x_1+x_2)-2(y_1+y_2)+(z_1+z_2) = 0+0 = 0 \implies w_1+w_2\in W$. (3) לכל $\lambda\in\mathbb{R}$: $\lambda x_1 - 2(\lambda y_1) + \lambda z_1 = \lambda(0) = 0 \implies \lambda w_1\in W$.`
             },
             {
               id: 'ch07-qc4',
@@ -421,6 +428,13 @@ window.CHAPTER_DATA.ch07 = {
               options: [String.raw`הפיכות $\oplus$ לא-הפיכות`, String.raw`סימטריות $\oplus$ אנטי-סימטריות`, String.raw`אלכסוניות $\oplus$ משולשיות`, String.raw`עקבה $0$ $\oplus$ דטרמיננטה $0$`],
               correct: 1,
               explanation: String.raw`כל מטריצה מתפרקת יחידה כ-$A = \frac{A+A^t}{2} + \frac{A-A^t}{2}$ (סימטרית + אנטי-סימטרית), והחיתוך הוא $\{O\}$!`
+            },
+            {
+              id: 'ch07-qc-open4',
+              kind: 'open',
+              prompt: String.raw`ב-$\mathbb{R}^2$, יהיו $U = \operatorname{Sp}\{(1,0)\}$ ו-$W = \operatorname{Sp}\{(0,1)\}$. הוכיחו ישירות לפי משפט 7.7.2 ש-$\mathbb{R}^2 = U \oplus W$.`,
+              hint: String.raw`הראו שני דברים: (1) כל $(a,b)\in\mathbb{R}^2$ שווה $u+w$, (2) $U\cap W = \{(0,0)\}$.`,
+              solution: String.raw`(1) לכל $(a,b)\in\mathbb{R}^2$: $(a,b) = (a,0) + (0,b)$ כש-$(a,0)\in U$ ו-$(0,b)\in W$, לכן $\mathbb{R}^2 = U+W$. (2) אם $v\in U\cap W$, אז $v = (a,0) = (0,b) \implies a=b=0 \implies v=(0,0)$. לכן $\mathbb{R}^2 = U \oplus W$! ✓`
             }
           ]
         }

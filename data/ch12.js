@@ -134,6 +134,13 @@ window.CHAPTER_DATA.ch12 = {
               options: [String.raw`$7$`, String.raw`$10$`, String.raw`$25$`, String.raw`אינסוף`],
               correct: 1,
               explanation: String.raw`מאי-שוויון קושי-שוורץ: $|v\cdot u| \le \|v\|\|u\| = 2\cdot 5 = 10$!`
+            },
+            {
+              id: 'ch12-qc-open3',
+              kind: 'open',
+              prompt: String.raw`עבור $a = (1, 2, -2)$ ו-$b = (2, 1, 2)$ ב-$\mathbb{R}^3$, חשבו את $a\cdot b$, $\|a\|$, $\|b\|$, ואמתו את אי-שוויון קושי-שוורץ $|a\cdot b| \le \|a\|\|b\|$.`,
+              hint: String.raw`חשבו סכום מכפלות רכיב-רכיב ואת שורש סכום הריבועים של כל וקטור.`,
+              solution: String.raw`$a\cdot b = 2 + 2 - 4 = \mathbf{0}$. $\|a\| = \sqrt{1+4+4} = \mathbf{3}$, $\|b\| = \sqrt{4+1+4} = \mathbf{3}$. ואכן $|0| = 0 \le 3\cdot 3 = 9$! ✓ (והם אף אורתוגונליים.)`
             }
           ]
         }

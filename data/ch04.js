@@ -224,6 +224,13 @@ window.CHAPTER_DATA.ch04 = {
               options: [String.raw`$R_1 \leftrightarrow R_2$`, String.raw`$R_1 \leftarrow 3R_1$`, String.raw`$R_2 \leftarrow R_2 - 5R_1$`, String.raw`שכפול שורה`],
               correct: 2,
               explanation: String.raw`לפי משפט 4.3.6, הוספת כפולה של שורה אחת לשורה אחרת אינה משנה את הדטרמיננטה כלל.`
+            },
+            {
+              id: 'ch04-qc-open3',
+              kind: 'open',
+              prompt: String.raw`נתון $\begin{vmatrix}a&b\\c&d\end{vmatrix} = 5$. בעזרת תכונות הדטרמיננטה (4.3) בלבד, מצאו את $\begin{vmatrix}c&d\\2a&2b\end{vmatrix}$.`,
+              hint: String.raw`הוציאו סקלר משורה 2 והחליפו בין שתי השורות.`,
+              solution: String.raw`הוצאת $2$ משורה 2 (4.3.3): $2\begin{vmatrix}c&d\\a&b\end{vmatrix}$. החלפת שורות (4.3.2): $-2\begin{vmatrix}a&b\\c&d\end{vmatrix} = -2\cdot 5 = \mathbf{-10}$.`
             }
           ]
         }

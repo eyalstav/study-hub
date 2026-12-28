@@ -294,6 +294,13 @@ window.CHAPTER_DATA.ch08 = {
               options: [String.raw`$3$`, String.raw`$4$`, String.raw`$6$`, String.raw`$9$`],
               correct: 2,
               explanation: String.raw`מעל $\mathbb{C}$ הממד הוא $3$ (בסיס: $\{1,x,x^2\}$). לפי משפט 8.7.1, מעל $\mathbb{R}$ הממד מוכפל: $2\cdot 3 = 6$ (בסיס: $\{1,i,x,ix,x^2,ix^2\}$)!`
+            },
+            {
+              id: 'ch08-qc-open3',
+              kind: 'open',
+              prompt: String.raw`מצאו את הדרגה $\rho(A)$ ואת $\dim P(A)$ עבור המטריצה $A = \begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}$.`,
+              hint: String.raw`בצעו $R_2\leftarrow R_2 - 2R_1$ והשתמשו במשפט 8.6.1 ($\dim P(A) = n - \rho(A)$).`,
+              solution: String.raw`לאחר $R_2\leftarrow R_2-2R_1$ מתקבלת $\begin{pmatrix}1&2&3\\0&0&0\end{pmatrix}$, ולכן <strong>$\rho(A) = 1$</strong>. מספר המשתנים הוא $n = 3$, כך ש-<strong>$\dim P(A) = 3 - 1 = 2$</strong>.`
             }
           ]
         }

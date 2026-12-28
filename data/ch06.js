@@ -240,6 +240,13 @@ window.CHAPTER_DATA.ch06 = {
               options: [String.raw`$1$ (רק $-2$)`, String.raw`$2$`, String.raw`$5$`, String.raw`אין פתרונות`],
               correct: 2,
               explanation: String.raw`לכל $w \neq 0$, למשוואה $z^n = w$ יש בדיוק $n = 5$ שורשים שונים במעגל ברדיוס $\sqrt[5]{32} = 2$!`
+            },
+            {
+              id: 'ch06-qc-open3',
+              kind: 'open',
+              prompt: String.raw`כתבו את $z = 1 + i$ בהצגה קוטבית $r\operatorname{cis}\theta$, והשתמשו בדה-מואבר כדי לחשב את $(1 + i)^4$.`,
+              hint: String.raw`$r = \sqrt{1^2+1^2}$ ו-$\theta = \frac{\pi}{4}$.`,
+              solution: String.raw`$z = \sqrt{2}\operatorname{cis}\!\left(\frac{\pi}{4}\right)$. מנוסחת דה-מואבר: $z^4 = (\sqrt{2})^4\operatorname{cis}\!\left(4\cdot\frac{\pi}{4}\right) = 4\operatorname{cis}(\pi) = \mathbf{-4}$.`
             }
           ]
         }
@@ -410,6 +417,13 @@ window.CHAPTER_DATA.ch06 = {
               options: [String.raw`הוא שורש פשוט`, String.raw`הריבוי שלו הוא לפחות $2$`, String.raw`הריבוי שלו בדיוק $3$`, String.raw`אי אפשר לדעת`],
               correct: 1,
               explanation: String.raw`לפי טענה 6.11.5, שורש $c$ הוא פשוט $\iff P'(c) \neq 0$. לכן $P'(2)=0 \implies$ ריבוי $\ge 2$!`
+            },
+            {
+              id: 'ch06-qc-open4',
+              kind: 'open',
+              prompt: String.raw`עבור הפולינום $P(x) = x^3 - 3x^2 + 3x - 1$, חשבו את $P(1)$ ו-$P'(1)$ וקבעו האם $c=1$ הוא שורש פשוט או מריבוי $\ge 2$.`,
+              hint: String.raw`גזרו את $P(x)$ והשתמשו בבוחן הנגזרת (6.11.5).`,
+              solution: String.raw`$P(1) = 1-3+3-1 = 0$, ו-$P'(x) = 3x^2 - 6x + 3 \implies P'(1) = 3-6+3 = 0$. לכן לפי טענה 6.11.5, $c=1$ הוא שורש <strong>מריבוי $\ge 2$</strong> (ואכן $P(x)=(x-1)^3$, ריבוי $3$).`
             }
           ]
         }

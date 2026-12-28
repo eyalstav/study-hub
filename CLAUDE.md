@@ -69,13 +69,13 @@ Each slide contains `tag`, `title`, `subtitle`, and `blocks: [...]`:
 1. **Always use `` String.raw`...` `` for LaTeX strings in JS data files.** Without `String.raw`, JavaScript swallows escapes like `\frac`, `\neq`, `\times`, `\begin`, `\rho`, `\tau`.
 2. **Never put KaTeX `$...$` inside `<svg><text>` elements.** KaTeX does not render inside SVG text. Use plain Unicode math symbols (`λ`, `→`, `⊥`, `ℝ²`, `ℤ₅`, `∈`, `⊆`, `≠`, `≤`, `⊕`, `×`, `·`) inside `<svg>`, and reserve KaTeX for `caption` and `html`.
 3. **Theme-aware styling only.** Always use existing CSS variables (`--primary`, `--primary-soft`, `--thm-border`, `--ex-border`, `--tip-border`, `--danger-border`, `--surface`, `--surface-alt`, `--text`, `--text-muted`, `--border`) or `.cv-*` classes so diagrams stay crisp in both Light and Dark (`[data-theme="dark"]`) modes.
-4. **Preserve `localStorage` schema.** Progress is persisted strictly locally under key `linear_algebra_20109_hub_v1` (`chapterId`, `slideIndex`, `completedSlides`, `exerciseStatus`, `quickChecks`, `flaggedCards`, `tfStatus`, `tfReview`, `theme`). Do not rename or break this key.
+4. **Preserve `localStorage` schema.** Progress is persisted strictly locally under key `linear_algebra_20109_hub_v1` (`chapterId`, `slideIndex`, `completedSlides`, `exerciseStatus`, `quickChecks`, `flaggedCards`, `tfStatus`, `tfReview`, `ttsRate`, `ttsVoiceURI`, `theme`). Do not rename or break this key.
 5. **PWA / Service Worker (`sw.js`).**
    - Keep **all** paths relative (`./`, `icons/icon-192.png`) so GitHub Pages subpath hosting (`/study-hub/`) works properly.
    - Bump `CACHE_NAME` (e.g. `la20109-v2` → `la20109-v3`) when adding files or shipping updates so clients refresh caches cleanly.
    - Never intercept cross-origin requests in `sw.js` (keeps YouTube embeds and CDNs untouched).
 6. **Git / Privacy boundary.** The Git repository lives strictly inside `study-hub/`. Never initialize git in or commit files from the parent folder (which contains copyrighted course PDFs, MMNs, and original exam files).
-7. **Keyboard shortcuts.** In RTL reading order, `ArrowLeft` advances to the next slide, `ArrowRight` goes back, `F` toggles fullscreen, and `Ctrl+K` (or `Cmd+K` / `/`) opens the global fast search modal (ignored when focus is inside `input`, `textarea`, or `select`, and arrow keys stay scoped to the search modal while it is open).
+7. **Keyboard shortcuts.** In RTL reading order, `ArrowLeft` advances to the next slide, `ArrowRight` goes back, `F` toggles fullscreen, `R` toggles Hebrew Text-to-Speech read-aloud (Web Speech API with KaTeX-to-Hebrew speech conversion), and `Ctrl+K` (or `Cmd+K` / `/`) opens the global fast search modal (ignored when focus is inside `input`, `textarea`, or `select`, and arrow keys stay scoped to the search modal while it is open).
 
 ## Local Testing & Validation
 

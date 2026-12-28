@@ -102,8 +102,8 @@ window.CHAPTER_DATA.ch01 = {
               <div class="cv-flow">
                 <div class="cv-card cv-hi"><strong>$a, b \in F$</strong>איברים בשדה</div>
                 <div class="cv-arrow">→</div>
-                <div class="cv-card cv-ok"><strong>$+$ · $-$</strong>ניטרלי $0_F$ · נגדי $-a$</div>
-                <div class="cv-card cv-purple-c"><strong>$\cdot$ · $\div$ ($a\neq 0$)</strong>ניטרלי $1_F$ · הופכי $a^{-1}$</div>
+                <div class="cv-card cv-ok"><strong>$+,\; -$</strong>ניטרלי $0_F$ · נגדי $-a$</div>
+                <div class="cv-card cv-purple-c"><strong>$\cdot,\; \div$ ($a\neq 0$)</strong>ניטרלי $1_F$ · הופכי $a^{-1}$</div>
                 <div class="cv-arrow">→</div>
                 <div class="cv-card cv-hi"><strong>$\in F$</strong>נשארים בפנים!</div>
               </div>
@@ -295,6 +295,13 @@ window.CHAPTER_DATA.ch01 = {
               options: [String.raw`$R_1 \leftrightarrow R_3$`, String.raw`$R_2 \leftarrow -3R_2$`, String.raw`$R_2 \leftarrow 0\cdot R_2$`, String.raw`$R_3 \leftarrow R_3 + 7R_1$`],
               correct: 2,
               explanation: String.raw`כפל שורה ב-$0$ מוחק משוואה ואינו הפיך — לכן אינו משמר את קבוצת הפתרונות!`
+            },
+            {
+              id: 'ch01-qc-open3',
+              kind: 'open',
+              prompt: String.raw`כתבו את מטריצת המקדמים המורחבת $[A \mid b]$ עבור המערכת $\begin{cases} x + 2y = 5 \\ 2x + 3y = 8 \end{cases}$ ובצעו את הפעולה האלמנטרית $R_2 \leftarrow R_2 - 2R_1$.`,
+              hint: String.raw`העתיקו את המקדמים לשורות המטריצה ואז החסירו פעמיים שורה 1 משורה 2.`,
+              solution: String.raw`$\left(\begin{array}{cc|c}1&2&5\\2&3&8\end{array}\right) \xrightarrow{R_2\leftarrow R_2-2R_1} \left(\begin{array}{cc|c}1&2&5\\0&-1&-2\end{array}\right)$ (שקולה למערכת המקורית, ומיד רואים $y=2,\; x=1$!).`
             }
           ]
         }

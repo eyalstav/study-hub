@@ -124,6 +124,13 @@ window.CHAPTER_DATA.ch03 = {
               options: [String.raw`$5$`, String.raw`$15$`, String.raw`$5^3$`, String.raw`לא ניתן לדעת`],
               correct: 1,
               explanation: String.raw`$\operatorname{tr}(3A^t) = 3\operatorname{tr}(A^t) = 3\operatorname{tr}(A) = 15$.`
+            },
+            {
+              id: 'ch03-qc-open3',
+              kind: 'open',
+              prompt: String.raw`עבור $A = \begin{pmatrix}1&3\\0&-2\end{pmatrix}$, חשבו את $A^t$ ואת $A + A^t$, ואמתו ש-$A + A^t$ סימטרית.`,
+              hint: String.raw`החליפו שורות בעמודות לקבלת $A^t$, חברו רכיב-רכיב, ובדקו ש-$(A+A^t)^t = A+A^t$.`,
+              solution: String.raw`$A^t = \begin{pmatrix}1&0\\3&-2\end{pmatrix}$, ולכן $A+A^t = \begin{pmatrix}2&3\\3&-4\end{pmatrix}$. השחלוף של התוצאה זהה לעצמה ($\left(\begin{smallmatrix}2&3\\3&-4\end{smallmatrix}\right)^t = \left(\begin{smallmatrix}2&3\\3&-4\end{smallmatrix}\right)$), לכן היא <strong>סימטרית</strong>! ✓`
             }
           ]
         }
@@ -165,7 +172,7 @@ window.CHAPTER_DATA.ch03 = {
               <text x="266" y="14" text-anchor="middle" class="cv-text-bold">AB (m × q)</text>
               <!-- inner dims badge -->
               <rect x="44" y="82" width="240" height="16" rx="8" class="cv-box-amber"/>
-              <text x="164" y="94" text-anchor="middle" class="cv-text-amber" style="font-size:10px;">(m × n) · (n × q) → הפנימיים (n) חייבים להיות שווים!</text>
+              <text x="164" y="94" text-anchor="middle" class="cv-text-amber" style="font-size:10px;">הפנימיים (n) חייבים להיות שווים: (m×n)·(n×q)</text>
             </svg>`,
             caption: String.raw`המכפלה הסקלרית של שורה $i$ מ-$A$ בעמודה $j$ מ-$B$ נכנסת בדיוק לתא $(i,j)$ של $AB$.`
           }
@@ -232,9 +239,9 @@ window.CHAPTER_DATA.ch03 = {
             {
               id: 'ch03-qc-open1',
               kind: 'open',
-              prompt: String.raw`חשבו את $A^{-1}$ עבור $A = \begin{pmatrix}3&5\\1&2\end{pmatrix}$ ובדקו ש-$AA^{-1} = I$.`,
-              hint: String.raw`ל-$2\times 2$: $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1} = \frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.`,
-              solution: String.raw`$ad-bc = 6-5 = 1$, לכן $A^{-1} = \begin{pmatrix}2&-5\\-1&3\end{pmatrix}$. בדיקה: $\begin{pmatrix}3&5\\1&2\end{pmatrix}\begin{pmatrix}2&-5\\-1&3\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix}$. ✓`
+              prompt: String.raw`עבור $A = \begin{pmatrix}1&2\\0&-1\end{pmatrix}$ ו-$B = \begin{pmatrix}2&1\\1&0\end{pmatrix}$, חשבו את $AB$ ואמתו ש-$(AB)^t = B^t A^t$.`,
+              hint: String.raw`כפלו שורה בעמודה עבור $AB$, שחלפו אותה, והשוו למכפלת $B^t$ ב-$A^t$!`,
+              solution: String.raw`$AB = \begin{pmatrix}4&1\\-1&0\end{pmatrix} \implies (AB)^t = \begin{pmatrix}4&-1\\1&0\end{pmatrix}$. מצד שני $B^t A^t = \begin{pmatrix}2&1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\2&-1\end{pmatrix} = \begin{pmatrix}4&-1\\1&0\end{pmatrix}$. ✓`
             }
           ]
         }
@@ -310,6 +317,13 @@ window.CHAPTER_DATA.ch03 = {
               options: [String.raw`הפיכה`, String.raw`סימטרית בלבד`, String.raw`סקלרית ($C = tI$)`, String.raw`מטריצת האפס`],
               correct: 2,
               explanation: String.raw`לפי משפט 3.6.4, המטריצות היחידות שמתחלפות עם כל המטריצות הן המטריצות הסקלריות $tI$!`
+            },
+            {
+              id: 'ch03-qc-open4',
+              kind: 'open',
+              prompt: String.raw`בדקו האם המטריצות $A = \begin{pmatrix}1&2\\0&1\end{pmatrix}$ ו-$B = \begin{pmatrix}1&0\\1&1\end{pmatrix}$ מתחלפות ($AB \stackrel{?}{=} BA$).`,
+              hint: String.raw`חשבו גם $AB$ וגם $BA$ והשוו איבר-איבר.`,
+              solution: String.raw`$AB = \begin{pmatrix}3&2\\1&1\end{pmatrix}$ בעוד $BA = \begin{pmatrix}1&2\\1&3\end{pmatrix} \neq AB$. לכן הן <strong>אינן מתחלפות</strong>!`
             }
           ]
         }
@@ -368,7 +382,7 @@ window.CHAPTER_DATA.ch03 = {
               <rect x="226" y="20" width="68" height="38" rx="9" class="cv-box-purple"/>
               <text x="260" y="43" text-anchor="middle" class="cv-text-purple">ABx</text>
               <path d="M 260 60 Q 152 86 44 60" class="cv-green cv-dashed" stroke-width="1.6" fill="none"/>
-              <text x="152" y="74" text-anchor="middle" class="cv-text-green">חזרה: קודם A⁻¹, אחר כך B⁻¹ → B⁻¹A⁻¹</text>
+              <text x="152" y="74" text-anchor="middle" class="cv-text-green">חזרה: קודם A⁻¹, אחר כך B⁻¹ ← B⁻¹A⁻¹</text>
             </svg>`,
             caption: String.raw`מה שהופעל אחרון ($A$) חייב להתבטל ראשון ($A^{-1}$)!`
           }

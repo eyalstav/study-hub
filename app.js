@@ -17,6 +17,8 @@
     flaggedCards: {},    // { 'ch01:1.2.1:שדה (Field)': true }
     tfStatus: {},        // { 'tf-01': 'correct' | 'wrong' }
     tfReview: {},        // { 'tf-01': true }
+    ttsRate: 1,
+    ttsVoiceURI: '',
     theme: 'light'
   };
 
@@ -33,7 +35,9 @@
         quickChecks: parsed.quickChecks || {},
         flaggedCards: parsed.flaggedCards || {},
         tfStatus: parsed.tfStatus || {},
-        tfReview: parsed.tfReview || {}
+        tfReview: parsed.tfReview || {},
+        ttsRate: Number(parsed.ttsRate) || 1,
+        ttsVoiceURI: typeof parsed.ttsVoiceURI === 'string' ? parsed.ttsVoiceURI : ''
       };
     } catch {
       return { ...defaultState };
@@ -83,6 +87,16 @@
   // =============================
   // KaTeX Helper
   // =============================
+  function fixSvgHebrewBidi(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('svg text').forEach((el) => {
+      if (/[\u0590-\u05FF]/.test(el.textContent || '')) {
+        el.setAttribute('direction', 'rtl');
+        el.style.unicodeBidi = 'isolate';
+      }
+    });
+  }
+
   function renderMath(el) {
     if (typeof window.renderMathInElement !== 'function') return;
     try {
@@ -3344,6 +3358,7 @@
   }
 
   function renderSlide() {
+    if (typeof stopTTS === 'function') stopTTS();
     const meta = SYLLABUS.find((s) => s.id === state.chapterId) || SYLLABUS[0];
     const ch = CHAPTER_DATA[meta.id];
     if (!ch || !ch.slides || !ch.slides.length) {
@@ -3414,10 +3429,20 @@
         const div = document.createElement('div');
         div.className = `callout ${m.box}`;
         div.innerHTML = `
-          <div class="callout-label">${m.icon} ${block.label || ''}</div>
+          <div class="callout-head-row">
+            <div class="callout-label">${m.icon} ${block.label || ''}</div>
+            ${ttsSupported ? '<button type="button" class="callout-tts-btn" title="הקרא קטע זה" aria-label="הקרא קטע זה">🔊</button>' : ''}
+          </div>
           <div class="callout-body">${block.content}</div>
           ${block.visual ? renderConceptVisual(block.visual) : ''}
         `;
+        const calloutTtsBtn = div.querySelector('.callout-tts-btn');
+        if (calloutTtsBtn) {
+          calloutTtsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakSingleElement(div);
+          });
+        }
         body.appendChild(div);
       } else if (block.type === 'visual') {
         const div = document.createElement('div');
@@ -3466,6 +3491,7 @@
     }
 
     renderMath(slideContainer);
+    fixSvgHebrewBidi(slideContainer);
     slideScroll.scrollTop = 0;
   }
 
@@ -3786,6 +3812,517 @@
     });
   }
 
+  // =============================
+  // Hebrew Text-to-Speech (Web Speech API)
+  // =============================
+  const ttsSupported = typeof window !== 'undefined'
+    && 'speechSynthesis' in window
+    && typeof window.SpeechSynthesisUtterance === 'function';
+  const ttsToggleBtn = document.getElementById('ttsToggleBtn');
+  const ttsBar = document.getElementById('ttsBar');
+  const ttsPrevBtn = document.getElementById('ttsPrevBtn');
+  const ttsPauseBtn = document.getElementById('ttsPauseBtn');
+  const ttsNextBtn = document.getElementById('ttsNextBtn');
+  const ttsStopBtn = document.getElementById('ttsStopBtn');
+  const ttsProgress = document.getElementById('ttsProgress');
+  const ttsRateSelect = document.getElementById('ttsRateSelect');
+  const ttsVoiceSelect = document.getElementById('ttsVoiceSelect');
+  const ttsNoVoice = document.getElementById('ttsNoVoice');
+
+  let ttsQueue = [];
+  let ttsIdx = 0;
+  let ttsActive = false;
+  let ttsPaused = false;
+  let ttsSessionId = 0;
+  let ttsHighlightedEl = null;
+  let ttsHebrewVoices = [];
+
+  function rankHebrewVoice(v) {
+    const lang = (v.lang || '').toLowerCase();
+    const name = (v.name || '').toLowerCase();
+    if (!lang.startsWith('he') && !lang.startsWith('iw') && !name.includes('hebrew') && !name.includes('עברית')) {
+      return -1;
+    }
+    if (name.includes('microsoft') && (name.includes('natural') || name.includes('online'))) return 100;
+    if (name.includes('hila') || name.includes('avri')) return 95;
+    if (name.includes('google')) return 80;
+    if (lang === 'he-il') return 60;
+    return 40;
+  }
+
+  function populateHebrewVoices() {
+    if (!ttsSupported) return;
+    const all = window.speechSynthesis.getVoices() || [];
+    ttsHebrewVoices = all
+      .map((v) => ({ v, score: rankHebrewVoice(v) }))
+      .filter((x) => x.score >= 0)
+      .sort((a, b) => b.score - a.score)
+      .map((x) => x.v);
+
+    if (!ttsVoiceSelect) return;
+    if (ttsHebrewVoices.length > 1) {
+      ttsVoiceSelect.innerHTML = '';
+      ttsHebrewVoices.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = v.name.replace(/^Microsoft\s+/i, '').replace(/\s+-\s+Hebrew.*$/i, '');
+        ttsVoiceSelect.appendChild(opt);
+      });
+      const valid = ttsHebrewVoices.some((v) => v.voiceURI === state.ttsVoiceURI);
+      if (!valid && ttsHebrewVoices[0]) {
+        state.ttsVoiceURI = ttsHebrewVoices[0].voiceURI;
+      }
+      ttsVoiceSelect.value = state.ttsVoiceURI;
+      ttsVoiceSelect.hidden = false;
+    } else {
+      ttsVoiceSelect.hidden = true;
+    }
+    if (ttsHebrewVoices.length > 0 && ttsNoVoice) {
+      ttsNoVoice.hidden = true;
+      ttsNoVoice.innerHTML = '';
+      if (ttsBar) ttsBar.classList.remove('no-voice');
+    }
+  }
+
+  function getSelectedVoice() {
+    if (!ttsHebrewVoices.length) populateHebrewVoices();
+    if (state.ttsVoiceURI) {
+      const match = ttsHebrewVoices.find((v) => v.voiceURI === state.ttsVoiceURI);
+      if (match) return match;
+    }
+    return ttsHebrewVoices[0] || null;
+  }
+
+  function readBracedArg(str, startIdx) {
+    if (str[startIdx] !== '{') return null;
+    let depth = 0;
+    for (let i = startIdx; i < str.length; i++) {
+      if (str[i] === '{') depth++;
+      else if (str[i] === '}') {
+        depth--;
+        if (depth === 0) return { content: str.slice(startIdx + 1, i), end: i + 1 };
+      }
+    }
+    return null;
+  }
+
+  function replaceCmdWith2Args(str, cmd, formatter) {
+    let out = str;
+    let guard = 0;
+    while (guard++ < 30) {
+      const idx = out.indexOf(cmd + '{');
+      if (idx === -1) break;
+      const a1 = readBracedArg(out, idx + cmd.length);
+      if (!a1) break;
+      let p = a1.end;
+      while (out[p] === ' ') p++;
+      const a2 = readBracedArg(out, p);
+      if (!a2) break;
+      out = out.slice(0, idx) + formatter(a1.content, a2.content) + out.slice(a2.end);
+    }
+    return out;
+  }
+
+  function replaceSqrt(str) {
+    let out = str;
+    let guard = 0;
+    while (guard++ < 30) {
+      const idx = out.indexOf('\\sqrt');
+      if (idx === -1) break;
+      let p = idx + 5;
+      let degree = '';
+      if (out[p] === '[') {
+        const close = out.indexOf(']', p + 1);
+        if (close !== -1) {
+          degree = out.slice(p + 1, close);
+          p = close + 1;
+        }
+      }
+      while (out[p] === ' ') p++;
+      const arg = readBracedArg(out, p);
+      if (!arg) break;
+      const spoken = degree
+        ? ` שורש מסדר ${degree} של ${arg.content} `
+        : ` שורש ${arg.content} `;
+      out = out.slice(0, idx) + spoken + out.slice(arg.end);
+    }
+    return out;
+  }
+
+  function latexToHebrewSpeech(tex) {
+    if (!tex) return '';
+    let s = String(tex);
+
+    // Replace bulky environments
+    s = s.replace(/\\begin\{(?:pmatrix|bmatrix|matrix|array)\}[\s\S]*?\\end\{(?:pmatrix|bmatrix|matrix|array)\}/g, ' מטריצה ');
+    s = s.replace(/\\begin\{vmatrix\}[\s\S]*?\\end\{vmatrix\}/g, ' דטרמיננטה ');
+    s = s.replace(/\\begin\{cases\}[\s\S]*?\\end\{cases\}/g, ' מערכת משוואות ');
+
+    // Fractions & roots (nested-safe)
+    s = replaceCmdWith2Args(s, '\\dfrac', (a, b) => ` ${a} חלקי ${b} `);
+    s = replaceCmdWith2Args(s, '\\frac', (a, b) => ` ${a} חלקי ${b} `);
+    s = replaceSqrt(s);
+
+    // Sets & spaces
+    s = s.replace(/\\mathbb\{R\}\^(\w|\{[^}]+\})/g, ' R בחזקת $1 ');
+    s = s.replace(/\\mathbb\{C\}\^(\w|\{[^}]+\})/g, ' C בחזקת $1 ');
+    s = s.replace(/\\mathbb\{F\}\^(\w|\{[^}]+\})/g, ' F בחזקת $1 ');
+    s = s.replace(/\\mathbb\{R\}/g, ' הממשיים ');
+    s = s.replace(/\\mathbb\{C\}/g, ' המרוכבים ');
+    s = s.replace(/\\mathbb\{Q\}/g, ' הרציונליים ');
+    s = s.replace(/\\mathbb\{Z\}_(\w|\{[^}]+\})/g, ' Z מודולו $1 ');
+    s = s.replace(/\\mathbb\{Z\}/g, ' השלמים ');
+    s = s.replace(/\\mathbb\{N\}/g, ' הטבעיים ');
+    s = s.replace(/\\mathbb\{F\}/g, ' השדה F ');
+
+    // Logic, relations & linear algebra operators
+    const map = [
+      [/\\iff|\\Longleftrightarrow/g, ' אם ורק אם '],
+      [/\\implies|\\Rightarrow/g, ' גורר '],
+      [/\\notin/g, ' לא שייך ל '],
+      [/\\in(?![a-zA-Z])/g, ' שייך ל '],
+      [/\\subsetneq/g, ' מוכל ממש ב '],
+      [/\\subseteq/g, ' מוכל ב '],
+      [/\\setminus/g, ' פחות '],
+      [/\\cap(?![a-zA-Z])/g, ' חיתוך '],
+      [/\\cup(?![a-zA-Z])/g, ' איחוד '],
+      [/\\oplus/g, ' סכום ישר '],
+      [/\\perp/g, ' מאונך '],
+      [/\\neq/g, ' שונה מ '],
+      [/\\le(?![a-zA-Z])|\\leq/g, ' קטן או שווה '],
+      [/\\ge(?![a-zA-Z])|\\geq/g, ' גדול או שווה '],
+      [/\\equiv/g, ' שקול ל '],
+      [/\\forall/g, ' לכל '],
+      [/\\exists/g, ' קיים '],
+      [/\\cdot|\\times/g, ' כפול '],
+      [/\\div/g, ' חלקי '],
+      [/\\mapsto|\\to(?![a-zA-Z])|\\longrightarrow/g, ' אל '],
+      [/\\sum/g, ' סכום '],
+      [/\\infty/g, ' אינסוף '],
+      [/\\det(?![a-zA-Z])/g, ' דטרמיננטה '],
+      [/\\operatorname\{tr\}/g, ' עקבה '],
+      [/\\operatorname\{Im\}/g, ' תמונה '],
+      [/\\operatorname\{Sp\}/g, ' המרחב הנפרש '],
+      [/\\operatorname\{Re\}/g, ' חלק ממשי '],
+      [/\\operatorname\{Id\}/g, ' העתקת הזהות '],
+      [/\\operatorname\{Hom\}/g, ' מרחב ההעתקות '],
+      [/\\operatorname\{diag\}/g, ' מטריצה אלכסונית '],
+      [/\\operatorname\{cis\}/g, ' סיס '],
+      [/\\ker(?![a-zA-Z])/g, ' גרעין '],
+      [/\\dim(?![a-zA-Z])/g, ' ממד '],
+      [/\\deg(?![a-zA-Z])/g, ' מעלה '],
+      [/\\pmod\{([^}]+)\}/g, ' מודולו $1 '],
+      [/\\bmod/g, ' מודולו '],
+      [/\\bar\{([^}]+)\}|\\overline\{([^}]+)\}/g, ' צמוד $1$2 '],
+      [/\\\|([^|]+)\\\|/g, ' נורמה של $1 '],
+      [/\^\{-1\}/g, ' הופכית '],
+      [/\^\{t\}|\^t(?![a-zA-Z])/g, ' משוחלפת '],
+      [/\^2(?![0-9])/g, ' בריבוע '],
+      [/\^3(?![0-9])/g, ' בשלישית '],
+      [/\\lambda/g, ' למדא '],
+      [/\\alpha/g, ' אלפא '],
+      [/\\beta/g, ' בטא '],
+      [/\\gamma/g, ' גמא '],
+      [/\\mu/g, ' מיו '],
+      [/\\rho/g, ' רו '],
+      [/\\theta/g, ' תטא '],
+      [/\\pi(?![a-zA-Z])/g, ' פאי '],
+      [/\\varphi|\\phi/g, ' פי '],
+      [/\\delta/g, ' דלתא '],
+      [/\\dots|\\cdots|\\vdots|\\ldots/g, ' וכולי ']
+    ];
+    for (const [re, rep] of map) s = s.replace(re, rep);
+
+    // Unwrap formatting commands & clean remaining symbols
+    s = s.replace(/\\(?:text|mathbf|mathrm|mathit|operatorname|hat|vec|tilde|Bigl|Bigr|bigl|bigr|left|right|quad|qquad|!)/g, ' ');
+    s = s.replace(/\\[,;:\s]/g, ' ');
+    s = s.replace(/\\[a-zA-Z]+/g, ' ');
+    s = s.replace(/[{}]/g, ' ');
+    s = s.replace(/\^/g, ' בחזקת ');
+    s = s.replace(/_/g, ' ');
+    s = s.replace(/\s+/g, ' ').trim();
+    return s;
+  }
+
+  function extractSpeakableText(el) {
+    if (!el) return '';
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll(
+      '.videos-grid, .widget-card, .concept-visual svg, .callout-tts-btn, .ex-actions, .ex-status-btns, .card-star-btn, button, input, textarea, select, script, style, [style*="display:none"], [style*="display: none"]'
+    ).forEach((n) => n.remove());
+
+    clone.querySelectorAll('.katex-display, .katex').forEach((k) => {
+      const ann = k.querySelector('annotation[encoding="application/x-tex"]');
+      const spoken = ann ? latexToHebrewSpeech(ann.textContent || '') : '';
+      k.replaceWith(document.createTextNode(` ${spoken} `));
+    });
+
+    let txt = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+    // Strip decorative emojis/bullets that sound awkward
+    txt = txt.replace(/[📘📐💡✏️👁️🎬⚡🎯⭐☆✓✗✅❌↺↗🔍🔊⏸⏹⏭⏮🌙☀️☰✕📌🔥🎉⚖️📝🟢🟡🟠🔴]/g, ' ');
+    txt = txt.replace(/\s+/g, ' ').trim();
+    return txt;
+  }
+
+  function splitLongText(text, maxLen = 220) {
+    const clean = (text || '').trim();
+    if (!clean) return [];
+    if (clean.length <= maxLen) return [clean];
+    const parts = clean.split(/(?<=[.!?;:])\s+/);
+    const out = [];
+    let buf = '';
+    for (const part of parts) {
+      if (!part) continue;
+      if ((buf + ' ' + part).trim().length <= maxLen) {
+        buf = (buf + ' ' + part).trim();
+      } else {
+        if (buf) out.push(buf);
+        if (part.length <= maxLen) {
+          buf = part;
+        } else {
+          // Hard split on spaces if a single sentence is huge
+          const words = part.split(/\s+/);
+          let wbuf = '';
+          for (const w of words) {
+            if ((wbuf + ' ' + w).trim().length <= maxLen) {
+              wbuf = (wbuf + ' ' + w).trim();
+            } else {
+              if (wbuf) out.push(wbuf);
+              wbuf = w;
+            }
+          }
+          buf = wbuf;
+        }
+      }
+    }
+    if (buf) out.push(buf);
+    return out;
+  }
+
+  function pushElementChunks(el, out) {
+    const txt = extractSpeakableText(el);
+    if (!txt || txt.length < 2) return;
+    splitLongText(txt).forEach((piece) => out.push({ el, text: piece }));
+  }
+
+  function collectSlideChunks(root) {
+    const chunks = [];
+    if (!root) return chunks;
+    const header = root.querySelector('.slide-header');
+    if (header) {
+      const titleEl = header.querySelector('.slide-title');
+      const subEl = header.querySelector('.slide-subtitle');
+      if (titleEl) pushElementChunks(titleEl, chunks);
+      if (subEl) pushElementChunks(subEl, chunks);
+    }
+    const body = root.querySelector('.slide-body');
+    if (!body) return chunks;
+
+    const visit = (node) => {
+      if (!node || node.nodeType !== 1) return;
+      if (node.style && node.style.display === 'none') return;
+      if (node.matches('.videos-grid, .widget-card, .deck-toolbar, .exercises-toolbar, .tf-toolbar')) return;
+      if (node.matches('.callout, .mini-card, .roadmap-step, .flashcard, .exercise-card, .tf-card, .concept-visual-caption, p, h3, h4, li')) {
+        pushElementChunks(node, chunks);
+        return;
+      }
+      Array.from(node.children).forEach(visit);
+    };
+    Array.from(body.children).forEach(visit);
+    return chunks;
+  }
+
+  function clearTTSHighlight() {
+    if (ttsHighlightedEl) {
+      ttsHighlightedEl.classList.remove('tts-speaking');
+      ttsHighlightedEl = null;
+    }
+  }
+
+  function updateTTSUI() {
+    if (ttsToggleBtn) {
+      ttsToggleBtn.classList.toggle('is-active', ttsActive);
+      ttsToggleBtn.textContent = ttsActive ? '⏹' : '🔊';
+      ttsToggleBtn.title = ttsActive ? 'עצור הקראה (R)' : 'הקרא שקף (R)';
+    }
+    if (ttsBar) ttsBar.hidden = !ttsActive;
+    if (ttsPauseBtn) ttsPauseBtn.textContent = ttsPaused ? '▶' : '⏸';
+    if (ttsProgress) ttsProgress.textContent = `${Math.min(ttsIdx + 1, ttsQueue.length)} / ${ttsQueue.length}`;
+  }
+
+  function stopTTS() {
+    ttsSessionId++;
+    ttsActive = false;
+    ttsPaused = false;
+    ttsQueue = [];
+    ttsIdx = 0;
+    clearTTSHighlight();
+    if (ttsSupported) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+    if (ttsNoVoice) {
+      ttsNoVoice.hidden = true;
+      ttsNoVoice.innerHTML = '';
+    }
+    if (ttsBar) ttsBar.classList.remove('no-voice');
+    updateTTSUI();
+  }
+
+  function speakChunkAt(idx, session) {
+    if (!ttsSupported || session !== ttsSessionId || !ttsActive) return;
+    if (idx < 0 || idx >= ttsQueue.length) {
+      stopTTS();
+      return;
+    }
+    ttsIdx = idx;
+    ttsPaused = false;
+    const item = ttsQueue[idx];
+
+    clearTTSHighlight();
+    if (item.el && document.body.contains(item.el)) {
+      item.el.classList.add('tts-speaking');
+      ttsHighlightedEl = item.el;
+      try { item.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
+    }
+    updateTTSUI();
+
+    const utter = new SpeechSynthesisUtterance(item.text);
+    const voice = getSelectedVoice();
+    if (voice) {
+      utter.voice = voice;
+      utter.lang = voice.lang || 'he-IL';
+    } else {
+      utter.lang = 'he-IL';
+    }
+    utter.rate = Number(state.ttsRate) || 1;
+
+    utter.onend = () => {
+      if (session !== ttsSessionId || !ttsActive || ttsPaused) return;
+      speakChunkAt(idx + 1, session);
+    };
+    utter.onerror = (ev) => {
+      if (session !== ttsSessionId || !ttsActive) return;
+      if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return;
+      speakChunkAt(idx + 1, session);
+    };
+
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    } catch {
+      stopTTS();
+    }
+  }
+
+  function startTTS(chunks) {
+    if (!ttsSupported || !chunks || !chunks.length) return;
+    stopTTS();
+    populateHebrewVoices();
+    if (ttsHebrewVoices.length === 0) {
+      if (ttsNoVoice && ttsBar) {
+        ttsNoVoice.innerHTML = '<strong>לא נמצא קול עברי מותקן בדפדפן זה</strong> — לכן במקום להקריא רק את האנגלית, ההקראה הופסקה. כדי לשמוע עברית טבעית בחינם:<br>'
+          + '• <strong>במחשב:</strong> פתח את האתר ב-<strong>Microsoft Edge</strong> (כולל קולות עבריים טבעיים מובנים: Hila / Avri).<br>'
+          + '• <strong>בטאבלט אנדרואיד:</strong> ב-<strong>Chrome</strong> מותקן מראש קול <strong>Google עברית</strong>.<br>'
+          + '• <strong>או ב-Windows:</strong> הגדרות ← זמן ושפה ← דיבור ← הוסף קולות (עברית).';
+        ttsNoVoice.hidden = false;
+        ttsBar.classList.add('no-voice');
+        ttsBar.hidden = false;
+      }
+      if (ttsToggleBtn) {
+        ttsToggleBtn.classList.add('is-active');
+        ttsToggleBtn.textContent = '⏹';
+      }
+      ttsActive = true;
+      return;
+    }
+    ttsQueue = chunks;
+    ttsIdx = 0;
+    ttsActive = true;
+    ttsPaused = false;
+    const session = ttsSessionId;
+    speakChunkAt(0, session);
+  }
+
+  function speakSingleElement(el) {
+    const chunks = [];
+    pushElementChunks(el, chunks);
+    if (!chunks.length) return;
+    startTTS(chunks);
+  }
+
+  function toggleSlideTTS() {
+    if (ttsActive) {
+      stopTTS();
+      return;
+    }
+    const chunks = collectSlideChunks(slideContainer);
+    if (!chunks.length) return;
+    startTTS(chunks);
+  }
+
+  function togglePauseTTS() {
+    if (!ttsSupported || !ttsActive) return;
+    if (ttsPaused) {
+      ttsPaused = false;
+      // On Android Chrome resume() can hang; restarting current chunk is reliably smooth
+      speakChunkAt(ttsIdx, ttsSessionId);
+    } else {
+      ttsPaused = true;
+      ttsSessionId++;
+      try { window.speechSynthesis.cancel(); } catch {}
+      updateTTSUI();
+    }
+  }
+
+  function stepTTS(delta) {
+    if (!ttsActive || !ttsQueue.length) return;
+    const next = Math.max(0, Math.min(ttsQueue.length - 1, ttsIdx + delta));
+    ttsSessionId++;
+    speakChunkAt(next, ttsSessionId);
+  }
+
+  if (!ttsSupported) {
+    if (ttsToggleBtn) ttsToggleBtn.style.display = 'none';
+    if (ttsBar) ttsBar.hidden = true;
+  } else {
+    populateHebrewVoices();
+    if ('onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = populateHebrewVoices;
+    }
+    if (ttsRateSelect) {
+      const rateStr = String(state.ttsRate || 1);
+      if ([...ttsRateSelect.options].some((o) => o.value === rateStr)) {
+        ttsRateSelect.value = rateStr;
+      } else {
+        ttsRateSelect.value = '1';
+      }
+      ttsRateSelect.addEventListener('change', (e) => {
+        state.ttsRate = Number(e.target.value) || 1;
+        saveState();
+        if (ttsActive && !ttsPaused) {
+          ttsSessionId++;
+          speakChunkAt(ttsIdx, ttsSessionId);
+        }
+      });
+    }
+    if (ttsVoiceSelect) {
+      ttsVoiceSelect.addEventListener('change', (e) => {
+        state.ttsVoiceURI = e.target.value || '';
+        saveState();
+        if (ttsActive && !ttsPaused) {
+          ttsSessionId++;
+          speakChunkAt(ttsIdx, ttsSessionId);
+        }
+      });
+    }
+    if (ttsToggleBtn) ttsToggleBtn.addEventListener('click', toggleSlideTTS);
+    if (ttsPauseBtn) ttsPauseBtn.addEventListener('click', togglePauseTTS);
+    if (ttsPrevBtn) ttsPrevBtn.addEventListener('click', () => stepTTS(-1));
+    if (ttsNextBtn) ttsNextBtn.addEventListener('click', () => stepTTS(1));
+    if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopTTS);
+    window.addEventListener('beforeunload', stopTTS);
+  }
+
   prevSlideBtn.addEventListener('click', goPrev);
   nextSlideBtn.addEventListener('click', goNext);
 
@@ -3811,6 +4348,8 @@
       goPrev();
     } else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
       toggleFullscreen();
+    } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (ttsSupported) toggleSlideTTS();
     } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       openSearchModal();
