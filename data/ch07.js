@@ -531,7 +531,10 @@ window.CHAPTER_DATA.ch07 = {
               level: 3,
               source: 'ממ״ן 13 · 2025א ש׳ 6',
               question: String.raw`יהי $U \subseteq M_n(\mathbb{R})$ תת-מרחב לינארי. נתון שלכל $A\in U$ גם $A^2 \in U$. הוכיחו שלכל $A\in U$ מתקיים גם <strong>$A^3 \in U$</strong>!`,
-              hint: String.raw`קחו $A\in U$, שימו לב שגם $A^2 + A \in U$, והעלו בריבוע את $(A^2 + A)$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> סמנו $A\in U$, שימו לב שגם $A^2 + A \in U$, ונסו להעלות את $(A^2 + A)$ בריבוע!`,
+                String.raw`<strong>הצעד המרכזי:</strong> פתחו $(A^2+A)^2 = A^4 + 2A^3 + A^2$, השתמשו בנתון שהאיברים ב-$U$ סגורים לחזקות/חיבור כדי לבודד $A^3$.`
+              ],
               solution: String.raw`
                 <p>יהי $A\in U$. מהנתון $A^2 \in U$. מסגירות $U$ לחיבור נקבל $A^2 + A \in U$. שוב מהנתון, ריבועו גם ב-$U$:</p>
                 $$(A^2 + A)^2 = A^4 + 2A^3 + A^2 \in U$$
@@ -546,7 +549,10 @@ window.CHAPTER_DATA.ch07 = {
               question: String.raw`לכל $k\in\mathbb{N}$, נגדיר $V_k = \{p(x)\in\mathbb{R}_4[x] \mid p(k) = p(-k) = 0\}$.<br>
               א. מצאו קבוצת יוצרים ל-$V_1$ ול-$V_2$ (כך תוכיחו שהן תת-מרחבים).<br>
               ב. הוכיחו ש-<strong>$V_1 \oplus V_2 = \mathbb{R}_4[x]$</strong>.`,
-              hint: String.raw`רשמו $p(x) = a+bx+cx^2+dx^3$, הציבו $\pm 1$ (או $\pm 2$), חברו וחסרו את המשוואות כדי לבודד $c,d$ (או $a,b$)!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> רשמו פולינום כללי $p(x) = a + bx + cx^2 + dx^3$ והציבו בו את הערכים הסימטריים $\pm 1$ (או $\pm 2$).`,
+                String.raw`<strong>הצעד המרכזי:</strong> חברו וחסרו את זוגות המשוואות כדי להפריד בין המקדמים הזוגיים ($a, c$) לאי-זוגיים ($b, d$).`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> עבור $V_1$: $p(1)=a+b+c+d=0$ ו-$p(-1)=a-b+c-d=0$. חיבור/חיסור נותן $c=-a,\; d=-b$. לכן:</p>
                 $$V_1 = \operatorname{Sp}\bigl(\{1-x^2,\; x-x^3\}\bigr)$$
@@ -562,7 +568,10 @@ window.CHAPTER_DATA.ch07 = {
               source: 'מבחן אמיתי · 2024ב מועד 81 ש׳ 1א',
               question: String.raw`יהיו $U, V, W$ תת-מרחבים של מרחב לינארי. נתון $U + V + W = U \oplus V$.<br>
               הוכיחו או הפריכו: אם הסכום $U + V + W$ <strong>אינו</strong> סכום ישר, אז $U\cap W \neq \{0\}$ או $V\cap W \neq \{0\}$.`,
-              hint: String.raw`נסו להפריך ב-$\mathbb{R}^2$! בחרו $U = \operatorname{Sp}\{(1,0)\}$, $V = \operatorname{Sp}\{(0,1)\}$, ו-$W = \operatorname{Sp}\{(1,1)\}$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> הטענה לא נכונה! חפשו דוגמה נגדית פשוטה ככל האפשר במישור $\mathbb{R}^2$.`,
+                String.raw`<strong>דוגמה נגדית:</strong> בחרו 3 ישרים שונים דרך הראשית: $U = \operatorname{Sp}\{(1,0)\}$, $V = \operatorname{Sp}\{(0,1)\}$, ו-$W = \operatorname{Sp}\{(1,1)\}$, והראו שחיתוך זוגי הוא $\{0\}$ אך $U \cap (V+W) \neq \{0\}$!`
+              ],
               solution: String.raw`
                 <p><strong>הטענה לא נכונה!</strong> הנה דוגמה נגדית פשוטה ב-$\mathbb{R}^2$:</p>
                 $$U = \operatorname{Sp}\{(1,0)\},\qquad V = \operatorname{Sp}\{(0,1)\},\qquad W = \operatorname{Sp}\{(1,1)\}$$
@@ -580,7 +589,10 @@ window.CHAPTER_DATA.ch07 = {
               source: 'מבחן אמיתי · 2025א מועד 81 ש׳ 2ב',
               question: String.raw`תהי $A\in M_n(\mathbb{R})$ קבועה. לכל $C\in M_n(\mathbb{R})$ נגדיר $U = \{X\in M_n(\mathbb{R}) \mid AX + XA = C\}$.<br>
               מצאו את <strong>כל</strong> המטריצות $C$ שעבורן $U$ היא תת-מרחב לינארי של $M_n(\mathbb{R})$, והוכיחו זאת.`,
-              hint: String.raw`תת-מרחב חייב להכיל את מטריצת האפס $X = O$! הציבו $X = O$ בתנאי המגדיר את $U$!`,
+              hints: [
+                String.raw`<strong>תנאי הכרחי:</strong> כל תת-מרחב לינארי חייב להכיל את איבר האפס $X = O$! הציבו $X = O$ בתנאי המגדיר את $U$.`,
+                String.raw`<strong>תנאי מספיק:</strong> עבור ה-$C$ שמצאתם ($C=O$), בדקו ישירות את 3 תנאי משפט 7.3.2 (אפס, סגירות לחיבור ולכפל בסקלר).`
+              ],
               solution: String.raw`
                 <p><strong>הכרחי:</strong> אם $U$ תת-מרחב, אז בהכרח $O \in U$. נציב $X = O$ בתנאי:</p>
                 $$AO + OA = C \implies \mathbf{C = O}$$

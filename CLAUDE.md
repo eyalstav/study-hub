@@ -26,7 +26,8 @@ study-hub/
 └── data/
     ├── syllabus.js       # window.SYLLABUS (chapter metadata, groups, badges, subtitles)
     ├── ch01.js..ch12.js  # window.CHAPTER_DATA.chXX (slides, defs, thms, visuals, exercises)
-    └── exams.js          # window.CHAPTER_DATA.exams (strategy slide + 5 full exams)
+    ├── exams.js          # window.CHAPTER_DATA.exams (strategy slide + 5 full exams)
+    └── mastery.js        # window.CHAPTER_DATA.tf_arena (30 T/F, 12 counterexamples, X→Y guide) & review_hub
 ```
 
 ## Architecture & Data Schema
@@ -43,8 +44,10 @@ Each slide contains `tag`, `title`, `subtitle`, and `blocks: [...]`:
 - `videos`: YouTube embeds over HTTP/HTTPS, or clickable thumbnail links on `file://` to avoid YouTube Error 153.
 - `widget`: Renders one of the 10 interactive labs (`{ type: 'widget', name, ... }`).
 - `quick_check`: Mid-slide mini-practices — supports multiple-choice (`options`, `correct`, `explanation`) and open-ended (`kind: 'open'`, `hint`, `solution`, optional scratchpad + self-check toggle).
-- `definitions_deck`: Interactive flashcard/summary deck for chapter definitions.
-- `exercises`: Graded exercises with difficulty badge, source (MMN/exam), collapsible hint, solution, and completion toggle.
+- `definitions_deck`: Interactive flashcard/summary deck for chapter definitions (supports `⭐` flagging to `flaggedCards` and a `flagged` filter chip).
+- `exercises`: Graded exercises with difficulty badge, source (MMN/exam), single `hint` or progressive step-by-step `hints: [step1, step2, ...]`, collapsible solution, and completion toggle.
+- `tf_arena`: True/False ("הוכח או הפרך") arena with chapter/status filters, star-for-review toggle, instant explanation/counterexample panel, and retry (`tfStatus`, `tfReview`).
+- `review_hub`: Dynamic Weakness Review Hub collecting all flagged exercises (`review`), starred flashcards (`flaggedCards`), and wrong/starred T/F statements across the entire course.
 
 ### Visual Concept Illustrations (`visual`)
 - Any `def`, `thm`, `tip`, or `example` block can carry an optional `visual` object:
@@ -66,13 +69,13 @@ Each slide contains `tag`, `title`, `subtitle`, and `blocks: [...]`:
 1. **Always use `` String.raw`...` `` for LaTeX strings in JS data files.** Without `String.raw`, JavaScript swallows escapes like `\frac`, `\neq`, `\times`, `\begin`, `\rho`, `\tau`.
 2. **Never put KaTeX `$...$` inside `<svg><text>` elements.** KaTeX does not render inside SVG text. Use plain Unicode math symbols (`λ`, `→`, `⊥`, `ℝ²`, `ℤ₅`, `∈`, `⊆`, `≠`, `≤`, `⊕`, `×`, `·`) inside `<svg>`, and reserve KaTeX for `caption` and `html`.
 3. **Theme-aware styling only.** Always use existing CSS variables (`--primary`, `--primary-soft`, `--thm-border`, `--ex-border`, `--tip-border`, `--danger-border`, `--surface`, `--surface-alt`, `--text`, `--text-muted`, `--border`) or `.cv-*` classes so diagrams stay crisp in both Light and Dark (`[data-theme="dark"]`) modes.
-4. **Preserve `localStorage` schema.** Progress is persisted strictly locally under key `linear_algebra_20109_hub_v1` (`chapterId`, `slideIndex`, `completedSlides`, `exerciseStatus`, `quickChecks`, `theme`). Do not rename or break this key.
+4. **Preserve `localStorage` schema.** Progress is persisted strictly locally under key `linear_algebra_20109_hub_v1` (`chapterId`, `slideIndex`, `completedSlides`, `exerciseStatus`, `quickChecks`, `flaggedCards`, `tfStatus`, `tfReview`, `theme`). Do not rename or break this key.
 5. **PWA / Service Worker (`sw.js`).**
    - Keep **all** paths relative (`./`, `icons/icon-192.png`) so GitHub Pages subpath hosting (`/study-hub/`) works properly.
    - Bump `CACHE_NAME` (e.g. `la20109-v2` → `la20109-v3`) when adding files or shipping updates so clients refresh caches cleanly.
    - Never intercept cross-origin requests in `sw.js` (keeps YouTube embeds and CDNs untouched).
 6. **Git / Privacy boundary.** The Git repository lives strictly inside `study-hub/`. Never initialize git in or commit files from the parent folder (which contains copyrighted course PDFs, MMNs, and original exam files).
-7. **Keyboard shortcuts.** In RTL reading order, `ArrowLeft` advances to the next slide, `ArrowRight` goes back, and `F` toggles fullscreen (ignored when focus is inside `input`, `textarea`, or `select`).
+7. **Keyboard shortcuts.** In RTL reading order, `ArrowLeft` advances to the next slide, `ArrowRight` goes back, `F` toggles fullscreen, and `Ctrl+K` (or `Cmd+K` / `/`) opens the global fast search modal (ignored when focus is inside `input`, `textarea`, or `select`, and arrow keys stay scoped to the search modal while it is open).
 
 ## Local Testing & Validation
 

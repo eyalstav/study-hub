@@ -422,7 +422,10 @@ window.CHAPTER_DATA.ch12 = {
               question: String.raw`תהי $A\in M_n(\mathbb{R})$ מטריצה המקיימת $A^t A = I$ (מטריצה אורתוגונלית).<br>
               א. הוכיחו שקבוצת עמודות המטריצה $A$ היא קבוצה <strong>אורתונורמלית</strong>.<br>
               ב. הוכיחו שאם ל-$A$ יש ערך עצמי ממשי $\lambda\in\mathbb{R}$, אז בהכרח <strong>$\lambda = 1$ או $\lambda = -1$</strong>.`,
-              hint: String.raw`בא׳: הביטו על האיבר $(i,j)$ במכפלה $A^t A = I$! בב׳: חשבו $(Av)^t (Av)$ בשתי דרכים!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> הביטו על האיבר $(i, j)$ במכפלה $A^t A = I$: השורה ה-$i$ של $A^t$ היא העמודה ה-$i$ של $A$!`,
+                String.raw`<strong>סעיף ב׳:</strong> עבור $Av = \lambda v$ ($v\neq 0$), חשבו $(Av)^t (Av)$ בשתי דרכים — פעם ע״י $\lambda v$ ופעם ע״י $v^t(A^t A)v = v^t v$.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> האיבר $(i,j)$ של $A^t A$ הוא מכפלת השורה ה-$i$ של $A^t$ (שהיא העמודה ה-$i$ של $A$!) בעמודה ה-$j$ של $A$. מ-$A^t A = I$:
                 $$A_{[i]}^c \cdot A_{[j]}^c = \delta_{ij} = \begin{cases}1 & i=j\\0 & i\neq j\end{cases}$$
@@ -437,7 +440,10 @@ window.CHAPTER_DATA.ch12 = {
               question: String.raw`יהי $U = \{(2a+2b,\; -2a,\; a+5b,\; 4b) \mid a,b\in\mathbb{R}\} \subseteq \mathbb{R}^4$.<br>
               א. מצאו בסיס אורתונורמלי ל-$U$.<br>
               ב. מצאו בסיס אורתונורמלי ל-$U^\perp$.`,
-              hint: String.raw`בא׳: הוציאו בסיס $\{(2,-2,1,0),\; (2,0,5,4)\}$ והפעילו גרם-שמידט! בב׳: פתרו מערכת הומוגנית עם שני הווקטורים כשורות ואז גרם-שמידט!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> חלצו מהצגה הפרמטרית בסיס ל-$U$: $\{(2,-2,1,0),\; (2,0,5,4)\}$, והפעילו עליו גרם-שמידט ונרמול.`,
+                String.raw`<strong>סעיף ב׳:</strong> שימו את וקטורי הבסיס של $U$ כשורות של מטריצה ופתרו $Ax = 0$ למציאת בסיס ל-$U^\perp$, ואז הפעילו גרם-שמידט ונרמול.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> בסיס ל-$U$: $u_1 = (2,-2,1,0),\; u_2 = (2,0,5,4)$.<br>
                 גרם-שמידט: $u_1^* = (2,-2,1,0)$ ($\|u_1^*\|=3$). $u_2^* = (2,0,5,4) - \frac{9}{9}(2,-2,1,0) = (0,2,4,4)$ ($\|u_2^*\|=6$).<br>
@@ -452,7 +458,10 @@ window.CHAPTER_DATA.ch12 = {
               level: 3,
               source: 'ממ״ן 15 · 2025א ש׳ 5ג',
               question: String.raw`בהמשך לשאלה הקודמת, נתון שההיטל האורתוגונלי של $w = (1,1,m,n)$ על $U^\perp$ הוא $w_2 = \left(\frac{7}{9}, \frac{2}{3}, k, l\right)$. מצאו את $m, n, k, l$ ואת ההיטל $w_1$ של $w$ על $U$.`,
-              hint: String.raw`השתמשו בנוסחה $w_2 = (w\cdot v_3)v_3 + (w\cdot v_4)v_4$ (או בדרישה $w_2\perp U$ ו-$w-w_2 \perp U^\perp$)!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> בגלל שהבסיס $(v_1,v_2,v_3,v_4)$ כבר אורתונורמלי, ההיטל על $U^\perp$ הוא סכום מיידי (משפט 12.4.4)!`,
+                String.raw`<strong>נוסחה:</strong> חשבו $w_2 = (w\cdot v_3)v_3 + (w\cdot v_4)v_4$, ואז $w_1 = w - w_2$.`
+              ],
               solution: String.raw`
                 <p>כיוון ש-$w_2 \in U^\perp$, הוא אורתוגונלי ל-$u_1=(2,-2,1,0)$ ול-$u_2=(2,0,5,4)$:</p>
                 <ul>
@@ -472,7 +481,10 @@ window.CHAPTER_DATA.ch12 = {
               level: 3,
               source: 'מבחן אמיתי · 2025א מועד 81 ש׳ 5א',
               question: String.raw`יהיו $U, V$ תת-מרחבים של $\mathbb{R}^n$. נתון ש-$U^\perp \cap V^\perp \neq \{0\}$. הוכיחו כי <strong>$U + V \neq \mathbb{R}^n$</strong>.`,
-              hint: String.raw`קחו $0\neq w \in U^\perp \cap V^\perp$, הניחו בשלילה $U+V = \mathbb{R}^n$, כתבו $w = u + v$ וחשבו $w\cdot w$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> הניחו בשלילה כי $U + V = \mathbb{R}^n$, ושימו לב ש-$U^\perp \cap V^\perp \neq \{0\}$ נותן וקטור $w \neq 0$ שמאונך גם ל-$U$ וגם ל-$V$.`,
+                String.raw`<strong>סתירה:</strong> כתבו $w = u + v$ ($u\in U, v\in V$) וחשבו $w\cdot w = w\cdot u + w\cdot v = 0 + 0 = 0 \implies w = 0$, סתירה!`
+              ],
               solution: String.raw`
                 <p>מהנתון קיים $w\neq 0$ השייך ל-$U^\perp \cap V^\perp$, כלומר $w\cdot u = 0$ לכל $u\in U$ ו-$w\cdot v = 0$ לכל $v\in V$.</p>
                 <p>נניח בשלילה ש-$U + V = \mathbb{R}^n$. אז בפרט קיימים $u\in U,\; v\in V$ כך ש-$w = u + v$. נחשב:</p>
@@ -485,7 +497,10 @@ window.CHAPTER_DATA.ch12 = {
               level: 4,
               source: 'מבחן אמיתי · 2025א מועד 84 ש׳ 5ב',
               question: String.raw`תהי $T:\mathbb{R}^n \to \mathbb{R}^n$ העתקה לינארית. הוכיחו שאם $\ker T = (\operatorname{Im} T)^\perp$, אז <strong>$\ker T = \ker(T^2)$</strong>.`,
-              hint: String.raw`ממשפט 12.3.2 מקבלים $\operatorname{Im} T \oplus \ker T = \mathbb{R}^n$, ובפרט $\operatorname{Im} T \cap \ker T = \{0\}$! עכשיו קחו $v\in\ker(T^2)$ והביטו על $T(v)$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> הוכיחו תחילה ש-$\ker T = (\operatorname{Im} T)^\perp$ (או הפוך), ולכן ממשפט 12.3.2 מתקיים $\operatorname{Im} T \cap \ker T = \{0\}$!`,
+                String.raw`<strong>סגירה:</strong> כדי להוכיח $\ker(T^2) = \ker T$, קחו $v\in\ker(T^2)$ והביטו על $T(v)$: הוא נמצא <em>גם</em> ב-$\operatorname{Im} T$ וגם ב-$\ker T$ $\implies T(v) = 0$!`
+              ],
               solution: String.raw`
                 <p>ממשפט 12.3.2 והנתון $\ker T = (\operatorname{Im} T)^\perp$ נקבל $\operatorname{Im} T \oplus \ker T = \mathbb{R}^n$, ובפרט <strong>$\operatorname{Im} T \cap \ker T = \{0\}$</strong>.</p>
                 <p>ברור ש-$\ker T \subseteq \ker(T^2)$. לכיוון השני, יהי $v\in\ker(T^2)$, כלומר $T(T(v)) = 0$.</p>
@@ -499,7 +514,10 @@ window.CHAPTER_DATA.ch12 = {
               level: 4,
               source: 'שילוב · אורתוגונליות וע״ע',
               question: String.raw`תהי $A\in M_n(\mathbb{R})$ מטריצה <strong>סימטרית</strong> ($A^t = A$). הוכיחו שו״ע $u, v$ השייכים לשני ע״ע <strong>שונים</strong> $\lambda \neq \mu$ של $A$ הם <strong>אורתוגונליים</strong> ($u\cdot v = 0$)!`,
-              hint: String.raw`חשבו את $(Au)\cdot v = u^t A^t v$ בשתי דרכים והשתמשו ב-$A^t = A$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> כתבו את המכפלה הסקלרית ככפל מטריצות: $(Au)\cdot v = (Au)^t v = u^t A^t v$.`,
+                String.raw`<strong>הצעד המרכזי:</strong> השתמשו בסימטריות $A^t = A$ כדי להשוות $\lambda_1(u\cdot v) = \lambda_2(u\cdot v) \implies (\lambda_1 - \lambda_2)(u\cdot v) = 0$!`
+              ],
               solution: String.raw`
                 <p>נחשב את המספר $u^t A v$ בשתי דרכים (בעזרת $A^t = A$):</p>
                 $$\lambda(u\cdot v) = (\lambda u)\cdot v = (Au)^t v = u^t A^t v = u^t (Av) = u^t (\mu v) = \mu(u\cdot v)$$

@@ -14,6 +14,9 @@
     completedSlides: {}, // { 'ch01:0': true }
     exerciseStatus: {},  // { 'ch01-ex1': 'solved' | 'review' }
     quickChecks: {},     // { 'ch01-qc1': true }
+    flaggedCards: {},    // { 'ch01:1.2.1:שדה (Field)': true }
+    tfStatus: {},        // { 'tf-01': 'correct' | 'wrong' }
+    tfReview: {},        // { 'tf-01': true }
     theme: 'light'
   };
 
@@ -27,7 +30,10 @@
         ...parsed,
         completedSlides: parsed.completedSlides || {},
         exerciseStatus: parsed.exerciseStatus || {},
-        quickChecks: parsed.quickChecks || {}
+        quickChecks: parsed.quickChecks || {},
+        flaggedCards: parsed.flaggedCards || {},
+        tfStatus: parsed.tfStatus || {},
+        tfReview: parsed.tfReview || {}
       };
     } catch {
       return { ...defaultState };
@@ -117,6 +123,7 @@
     let totalDone = 0;
     let totalSlides = 0;
     SYLLABUS.forEach((item) => {
+      if (item.id === 'review_hub') return;
       const p = countChapterProgress(item.id);
       totalDone += p.done;
       totalSlides += p.total;
@@ -125,6 +132,46 @@
     overallProgressText.textContent = `${pct}%`;
     overallProgressFill.style.width = `${pct}%`;
     overallProgressSub.textContent = `${totalDone} מתוך ${totalSlides} שקפים הושלמו (בפרקים הפעילים)`;
+  }
+
+  function makeCardKey(chapterId, item) {
+    return `${chapterId}:${item.ref || ''}:${item.title || ''}`;
+  }
+
+  function collectReviewItems() {
+    const exercises = [];
+    const cards = [];
+    const tfItems = [];
+    SYLLABUS.forEach((meta) => {
+      if (meta.id === 'review_hub') return;
+      const ch = CHAPTER_DATA[meta.id];
+      if (!ch || !Array.isArray(ch.slides)) return;
+      ch.slides.forEach((slide, slideIdx) => {
+        (slide.blocks || []).forEach((block) => {
+          if (block.type === 'exercises') {
+            (block.items || []).forEach((ex) => {
+              if (state.exerciseStatus[ex.id] === 'review') {
+                exercises.push({ ex, chapterId: meta.id, chapterLabel: meta.shortLabel || meta.title, slideIdx });
+              }
+            });
+          } else if (block.type === 'definitions_deck') {
+            (block.items || []).forEach((item) => {
+              const key = makeCardKey(meta.id, item);
+              if (state.flaggedCards[key]) {
+                cards.push({ item, key, chapterId: meta.id, chapterLabel: meta.shortLabel || meta.title, slideIdx });
+              }
+            });
+          } else if (block.type === 'tf_arena') {
+            (block.items || []).forEach((tf) => {
+              if (state.tfStatus[tf.id] === 'wrong' || state.tfReview[tf.id]) {
+                tfItems.push({ tf, chapterId: meta.id, chapterLabel: meta.shortLabel || meta.title, slideIdx });
+              }
+            });
+          }
+        });
+      });
+    });
+    return { exercises, cards, tfItems, total: exercises.length + cards.length + tfItems.length };
   }
 
   // =============================
@@ -157,7 +204,12 @@
         if (!slides) btn.classList.add('planned');
 
         let statusHtml = '';
-        if (!slides) {
+        if (ch.id === 'review_hub') {
+          const revCount = collectReviewItems().total;
+          statusHtml = revCount > 0
+            ? `<span class="chapter-status status-review">⭐ ${revCount}</span>`
+            : `<span class="chapter-status status-done">✓ נקי</span>`;
+        } else if (!slides) {
           statusHtml = `<span class="chapter-status status-planned">שלב הבא</span>`;
         } else if (prog.done === prog.total && prog.total > 0) {
           statusHtml = `<span class="chapter-status status-done">✓ הושלם</span>`;
@@ -268,6 +320,7 @@
         <button class="filter-chip" data-filter="def">הגדרות</button>
         <button class="filter-chip" data-filter="thm">משפטים וטענות</button>
         <button class="filter-chip" data-filter="cor">מסקנות ולמות</button>
+        <button class="filter-chip" data-filter="flagged">⭐ לחזרה</button>
       </div>
       <div style="display:flex;gap:6px;">
         <button class="secondary-btn" data-action="hide-all">הסתר הכל לבחינה עצמית</button>
@@ -278,6 +331,21 @@
 
     const grid = document.createElement('div');
     grid.className = 'flashcards-grid';
+    let currentFilter = 'all';
+
+    function applyFilter() {
+      let flaggedCount = 0;
+      grid.querySelectorAll('.flashcard').forEach((card) => {
+        const isFlagged = !!state.flaggedCards[card.dataset.cardKey];
+        if (isFlagged) flaggedCount++;
+        const show = currentFilter === 'all'
+          || (currentFilter === 'flagged' ? isFlagged : card.dataset.kind === currentFilter);
+        card.style.display = show ? '' : 'none';
+      });
+      const flaggedChip = toolbar.querySelector('[data-filter="flagged"]');
+      if (flaggedChip) flaggedChip.textContent = flaggedCount ? `⭐ לחזרה (${flaggedCount})` : '⭐ לחזרה';
+    }
+
     block.items.forEach((item) => {
       const kindMap = {
         def: { cls: 'kind-def', label: 'הגדרה' },
@@ -285,17 +353,36 @@
         cor: { cls: 'kind-cor', label: 'מסקנה / למה' }
       };
       const k = kindMap[item.kind] || kindMap.def;
+      const cardKey = makeCardKey(state.chapterId, item);
+      const isFlagged = !!state.flaggedCards[cardKey];
       const card = document.createElement('div');
-      card.className = 'flashcard';
+      card.className = `flashcard ${isFlagged ? 'is-flagged' : ''}`;
       card.dataset.kind = item.kind;
+      card.dataset.cardKey = cardKey;
       card.innerHTML = `
         <div class="flashcard-head">
           <div class="flashcard-title">${item.title}</div>
-          <span class="flashcard-kind ${k.cls}">${item.ref ? item.ref : k.label}</span>
+          <div class="flashcard-head-actions">
+            <button type="button" class="card-star-btn ${isFlagged ? 'active' : ''}" title="סמן כרטיסייה לחזרה" aria-label="סמן לחזרה">${isFlagged ? '⭐' : '☆'}</button>
+            <span class="flashcard-kind ${k.cls}">${item.ref ? item.ref : k.label}</span>
+          </div>
         </div>
         <div class="flashcard-body">${item.body}</div>
         <div class="flashcard-prompt">👆 לחץ כדי לחשוף את הניסוח המלא מהספר</div>
       `;
+      const starBtn = card.querySelector('.card-star-btn');
+      starBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.flaggedCards[cardKey]) delete state.flaggedCards[cardKey];
+        else state.flaggedCards[cardKey] = true;
+        saveState();
+        const now = !!state.flaggedCards[cardKey];
+        card.classList.toggle('is-flagged', now);
+        starBtn.classList.toggle('active', now);
+        starBtn.textContent = now ? '⭐' : '☆';
+        applyFilter();
+        renderSidebar();
+      });
       card.addEventListener('click', () => {
         card.classList.toggle('hidden-body');
       });
@@ -307,10 +394,8 @@
       chip.addEventListener('click', () => {
         toolbar.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
         chip.classList.add('active');
-        const f = chip.dataset.filter;
-        grid.querySelectorAll('.flashcard').forEach((card) => {
-          card.style.display = (f === 'all' || card.dataset.kind === f) ? '' : 'none';
-        });
+        currentFilter = chip.dataset.filter;
+        applyFilter();
       });
     });
     toolbar.querySelector('[data-action="hide-all"]').addEventListener('click', () => {
@@ -320,18 +405,127 @@
       grid.querySelectorAll('.flashcard').forEach((c) => c.classList.remove('hidden-body'));
     });
 
+    applyFilter();
     container.appendChild(wrap);
   }
 
-  function renderExercisesBlock(block, container) {
-    const wrap = document.createElement('div');
+  function buildExerciseCard(ex, idx, options = {}) {
     const levelInfo = {
       1: { cls: 'level-1', label: '🟢 רמה 1 · בסיס' },
       2: { cls: 'level-2', label: '🟡 רמה 2 · בינוני / טכני' },
       3: { cls: 'level-3', label: '🟠 רמה 3 · ממ״ן אמיתי' },
       4: { cls: 'level-4', label: '🔴 רמה 4 · רמת מבחן' }
     };
+    const lvl = levelInfo[ex.level] || levelInfo[1];
+    const curStatus = state.exerciseStatus[ex.id] || '';
+    const hints = Array.isArray(ex.hints) && ex.hints.length
+      ? ex.hints
+      : (ex.hint ? [ex.hint] : []);
+    const isMultiHint = hints.length > 1;
 
+    const card = document.createElement('div');
+    card.className = `exercise-card ${curStatus}`;
+    card.dataset.level = String(ex.level);
+
+    const hintBtnLabel = isMultiHint
+      ? `💡 רמז 1 מתוך ${hints.length}`
+      : '💡 הצג רמז';
+
+    const hintsHtml = hints.length
+      ? hints.map((h, hi) => `
+          <div class="ex-panel ex-hint-panel ex-hint-step" data-hint-step="${hi}" style="display:none;">
+            <div class="ex-panel-label">💡 רמז${isMultiHint ? ` · שלב ${hi + 1} מתוך ${hints.length}` : ''}</div>
+            <div>${h}</div>
+          </div>
+        `).join('')
+      : '';
+
+    card.innerHTML = `
+      <div class="ex-head">
+        <div class="ex-badges">
+          <span class="level-badge ${lvl.cls}">${lvl.label}</span>
+          ${options.chapterLabel ? `<span class="source-badge">${options.chapterLabel}</span>` : ''}
+          ${ex.source ? `<span class="source-badge">${ex.source}</span>` : ''}
+          ${typeof idx === 'number' ? `<span style="font-size:0.82rem;color:var(--text-soft);font-weight:600;">שאלה ${idx + 1}</span>` : ''}
+        </div>
+        <div class="ex-status-btns">
+          ${options.jumpFn ? `<button type="button" class="ex-stat-btn" data-action="jump" title="עבור לשקף המקור">↗ לפרק</button>` : ''}
+          <button class="ex-stat-btn ${curStatus === 'solved' ? 'active-solved' : ''}" data-status="solved">✓ הצלחתי</button>
+          <button class="ex-stat-btn ${curStatus === 'review' ? 'active-review' : ''}" data-status="review">↺ לחזרה</button>
+        </div>
+      </div>
+      <div class="ex-question">${ex.question}</div>
+      <div class="ex-actions">
+        ${hints.length ? `<button class="secondary-btn" data-toggle="hint">${hintBtnLabel}</button>` : ''}
+        <button class="primary-btn" data-toggle="sol">📝 הצג פתרון מלא מוסבר</button>
+      </div>
+      ${hintsHtml}
+      <div class="ex-panel ex-sol-panel" data-panel="sol" style="display:none;">
+        <div class="ex-panel-label">✅ פתרון מלא מוסבר</div>
+        <div>${ex.solution}</div>
+      </div>
+    `;
+
+    const hintBtn = card.querySelector('[data-toggle="hint"]');
+    if (hintBtn && hints.length) {
+      let revealed = 0;
+      const stepPanels = card.querySelectorAll('[data-hint-step]');
+      hintBtn.addEventListener('click', () => {
+        if (revealed < hints.length) {
+          stepPanels[revealed].style.display = 'block';
+          revealed++;
+          if (revealed < hints.length) {
+            hintBtn.textContent = `💡 רמז ${revealed + 1} מתוך ${hints.length}`;
+          } else {
+            hintBtn.textContent = isMultiHint ? '💡 הסתר רמזים' : '💡 הסתר רמז';
+          }
+        } else {
+          stepPanels.forEach((p) => { p.style.display = 'none'; });
+          revealed = 0;
+          hintBtn.textContent = hintBtnLabel;
+        }
+      });
+    }
+
+    const solBtn = card.querySelector('[data-toggle="sol"]');
+    const solPanel = card.querySelector('[data-panel="sol"]');
+    solBtn.addEventListener('click', () => {
+      const show = solPanel.style.display === 'none';
+      solPanel.style.display = show ? 'block' : 'none';
+      solBtn.textContent = show ? '📝 הסתר פתרון' : '📝 הצג פתרון מלא מוסבר';
+    });
+
+    const jumpBtn = card.querySelector('[data-action="jump"]');
+    if (jumpBtn && options.jumpFn) {
+      jumpBtn.addEventListener('click', options.jumpFn);
+    }
+
+    card.querySelectorAll('.ex-stat-btn[data-status]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const st = btn.dataset.status;
+        if (state.exerciseStatus[ex.id] === st) {
+          delete state.exerciseStatus[ex.id];
+        } else {
+          state.exerciseStatus[ex.id] = st;
+        }
+        saveState();
+        const now = state.exerciseStatus[ex.id] || '';
+        card.classList.remove('solved', 'review');
+        if (now) card.classList.add(now);
+        card.querySelectorAll('.ex-stat-btn[data-status]').forEach((b) => {
+          b.classList.toggle('active-solved', b.dataset.status === 'solved' && now === 'solved');
+          b.classList.toggle('active-review', b.dataset.status === 'review' && now === 'review');
+        });
+        if (options.onStatusChange) options.onStatusChange(now);
+        renderSidebar();
+      });
+    });
+
+    return card;
+  }
+
+  function renderExercisesBlock(block, container) {
+    const wrap = document.createElement('div');
     const toolbar = document.createElement('div');
     toolbar.className = 'exercises-toolbar';
     toolbar.innerHTML = `
@@ -362,80 +556,7 @@
     }
 
     block.items.forEach((ex, idx) => {
-      const lvl = levelInfo[ex.level] || levelInfo[1];
-      const curStatus = state.exerciseStatus[ex.id] || '';
-      const card = document.createElement('div');
-      card.className = `exercise-card ${curStatus}`;
-      card.dataset.level = String(ex.level);
-
-      card.innerHTML = `
-        <div class="ex-head">
-          <div class="ex-badges">
-            <span class="level-badge ${lvl.cls}">${lvl.label}</span>
-            ${ex.source ? `<span class="source-badge">${ex.source}</span>` : ''}
-            <span style="font-size:0.82rem;color:var(--text-soft);font-weight:600;">שאלה ${idx + 1}</span>
-          </div>
-          <div class="ex-status-btns">
-            <button class="ex-stat-btn ${curStatus === 'solved' ? 'active-solved' : ''}" data-status="solved">✓ הצלחתי</button>
-            <button class="ex-stat-btn ${curStatus === 'review' ? 'active-review' : ''}" data-status="review">↺ לחזרה</button>
-          </div>
-        </div>
-        <div class="ex-question">${ex.question}</div>
-        <div class="ex-actions">
-          ${ex.hint ? `<button class="secondary-btn" data-toggle="hint">💡 הצג רמז</button>` : ''}
-          <button class="primary-btn" data-toggle="sol">📝 הצג פתרון מלא מוסבר</button>
-        </div>
-        ${ex.hint ? `
-          <div class="ex-panel ex-hint-panel" data-panel="hint" style="display:none;">
-            <div class="ex-panel-label">💡 רמז</div>
-            <div>${ex.hint}</div>
-          </div>
-        ` : ''}
-        <div class="ex-panel ex-sol-panel" data-panel="sol" style="display:none;">
-          <div class="ex-panel-label">✅ פתרון מלא מוסבר</div>
-          <div>${ex.solution}</div>
-        </div>
-      `;
-
-      const hintBtn = card.querySelector('[data-toggle="hint"]');
-      const hintPanel = card.querySelector('[data-panel="hint"]');
-      if (hintBtn && hintPanel) {
-        hintBtn.addEventListener('click', () => {
-          const show = hintPanel.style.display === 'none';
-          hintPanel.style.display = show ? 'block' : 'none';
-          hintBtn.textContent = show ? '💡 הסתר רמז' : '💡 הצג רמז';
-        });
-      }
-
-      const solBtn = card.querySelector('[data-toggle="sol"]');
-      const solPanel = card.querySelector('[data-panel="sol"]');
-      solBtn.addEventListener('click', () => {
-        const show = solPanel.style.display === 'none';
-        solPanel.style.display = show ? 'block' : 'none';
-        solBtn.textContent = show ? '📝 הסתר פתרון' : '📝 הצג פתרון מלא מוסבר';
-      });
-
-      card.querySelectorAll('.ex-stat-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const st = btn.dataset.status;
-          if (state.exerciseStatus[ex.id] === st) {
-            delete state.exerciseStatus[ex.id];
-          } else {
-            state.exerciseStatus[ex.id] = st;
-          }
-          saveState();
-          const now = state.exerciseStatus[ex.id] || '';
-          card.classList.remove('solved', 'review');
-          if (now) card.classList.add(now);
-          card.querySelectorAll('.ex-stat-btn').forEach((b) => {
-            b.classList.toggle('active-solved', b.dataset.status === 'solved' && now === 'solved');
-            b.classList.toggle('active-review', b.dataset.status === 'review' && now === 'review');
-          });
-          updateSummary();
-        });
-      });
-
-      list.appendChild(card);
+      list.appendChild(buildExerciseCard(ex, idx, { onStatusChange: updateSummary }));
     });
 
     wrap.appendChild(list);
@@ -452,6 +573,324 @@
     });
 
     updateSummary();
+    container.appendChild(wrap);
+  }
+
+  // =============================
+  // True / False ("הוכח או הפרך") Arena
+  // =============================
+  function buildTFCard(tf, options = {}) {
+    const status = state.tfStatus[tf.id] || '';
+    const isFlagged = !!state.tfReview[tf.id];
+    const card = document.createElement('div');
+    card.className = `tf-card ${status ? `tf-${status}` : ''} ${isFlagged ? 'is-flagged' : ''}`;
+    card.dataset.chapter = tf.chapter || '';
+    card.dataset.id = tf.id;
+
+    card.innerHTML = `
+      <div class="tf-head">
+        <div class="ex-badges">
+          <span class="source-badge">${tf.chapter}</span>
+          ${status === 'correct' ? '<span class="cv-badge-ok">✓ נכון</span>' : ''}
+          ${status === 'wrong' ? '<span class="cv-badge-no">✗ טעית — לחזרה</span>' : ''}
+        </div>
+        <div class="ex-status-btns">
+          ${options.jumpFn ? `<button type="button" class="ex-stat-btn" data-action="jump">↗ לזירה</button>` : ''}
+          <button type="button" class="card-star-btn ${isFlagged ? 'active' : ''}" data-action="star" title="סמן טענה לחזרה" aria-label="סמן טענה לחזרה">${isFlagged ? '⭐' : '☆'}</button>
+        </div>
+      </div>
+      <div class="tf-statement">${tf.statement}</div>
+      <div class="tf-actions">
+        <button type="button" class="tf-btn tf-btn-true" data-choice="true">✅ אמת</button>
+        <button type="button" class="tf-btn tf-btn-false" data-choice="false">❌ שקר</button>
+        <button type="button" class="ghost-btn tf-retry-btn" data-action="retry" style="${status ? '' : 'display:none;'}">↺ נסה שוב</button>
+      </div>
+      <div class="tf-explanation" style="display:${status ? 'block' : 'none'};">${tf.explanation}</div>
+    `;
+
+    function syncVisual() {
+      const st = state.tfStatus[tf.id] || '';
+      const fl = !!state.tfReview[tf.id];
+      card.className = `tf-card ${st ? `tf-${st}` : ''} ${fl ? 'is-flagged' : ''}`;
+      const exp = card.querySelector('.tf-explanation');
+      const retry = card.querySelector('[data-action="retry"]');
+      const star = card.querySelector('[data-action="star"]');
+      const badges = card.querySelector('.ex-badges');
+      badges.innerHTML = `<span class="source-badge">${tf.chapter}</span>`
+        + (st === 'correct' ? ' <span class="cv-badge-ok">✓ נכון</span>' : '')
+        + (st === 'wrong' ? ' <span class="cv-badge-no">✗ טעית — לחזרה</span>' : '');
+      exp.style.display = st ? 'block' : 'none';
+      retry.style.display = st ? '' : 'none';
+      star.classList.toggle('active', fl);
+      star.textContent = fl ? '⭐' : '☆';
+    }
+
+    card.querySelectorAll('.tf-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.dataset.choice === 'true';
+        const ok = chosen === tf.answer;
+        state.tfStatus[tf.id] = ok ? 'correct' : 'wrong';
+        saveState();
+        syncVisual();
+        if (options.onChange) options.onChange();
+        renderSidebar();
+      });
+    });
+
+    card.querySelector('[data-action="retry"]').addEventListener('click', () => {
+      delete state.tfStatus[tf.id];
+      saveState();
+      syncVisual();
+      if (options.onChange) options.onChange();
+      renderSidebar();
+    });
+
+    card.querySelector('[data-action="star"]').addEventListener('click', () => {
+      if (state.tfReview[tf.id]) delete state.tfReview[tf.id];
+      else state.tfReview[tf.id] = true;
+      saveState();
+      syncVisual();
+      if (options.onChange) options.onChange();
+      renderSidebar();
+    });
+
+    const jumpBtn = card.querySelector('[data-action="jump"]');
+    if (jumpBtn && options.jumpFn) jumpBtn.addEventListener('click', options.jumpFn);
+
+    return card;
+  }
+
+  function renderTFArenaBlock(block, container) {
+    const wrap = document.createElement('div');
+    const items = block.items || [];
+    const chapters = [...new Set(items.map((x) => x.chapter))];
+
+    const toolbar = document.createElement('div');
+    toolbar.className = 'exercises-toolbar tf-toolbar';
+    toolbar.innerHTML = `
+      <div class="deck-filters">
+        <button class="filter-chip active" data-tff="all">הכל (${items.length})</button>
+        <button class="filter-chip" data-tff="unanswered">לא נפתרו</button>
+        <button class="filter-chip" data-tff="flagged">טעויות + ⭐</button>
+        <select class="tf-chapter-select" aria-label="סינון לפי פרק">
+          <option value="all">כל הפרקים</option>
+          ${chapters.map((c) => `<option value="${c}">${c}</option>`).join('')}
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="tf-summary" style="font-size:0.84rem;font-weight:700;color:var(--text-muted);"></span>
+        <button type="button" class="secondary-btn" data-action="reset-tf">↺ אפס אמת/שקר</button>
+      </div>
+    `;
+    wrap.appendChild(toolbar);
+
+    const list = document.createElement('div');
+    list.className = 'tf-list';
+    wrap.appendChild(list);
+
+    let modeFilter = 'all';
+    let chFilter = 'all';
+
+    function updateSummaryAndFilter() {
+      let correct = 0;
+      let wrong = 0;
+      items.forEach((tf) => {
+        const s = state.tfStatus[tf.id];
+        if (s === 'correct') correct++;
+        else if (s === 'wrong') wrong++;
+      });
+      toolbar.querySelector('.tf-summary').textContent = `✓ נכון: ${correct}/${items.length} · ✗ טעויות: ${wrong}`;
+
+      list.querySelectorAll('.tf-card').forEach((card) => {
+        const id = card.dataset.id;
+        const st = state.tfStatus[id] || '';
+        const isFlagged = !!state.tfReview[id];
+        const okMode = modeFilter === 'all'
+          || (modeFilter === 'unanswered' && !st)
+          || (modeFilter === 'flagged' && (st === 'wrong' || isFlagged));
+        const okCh = chFilter === 'all' || card.dataset.chapter === chFilter;
+        card.style.display = (okMode && okCh) ? '' : 'none';
+      });
+    }
+
+    items.forEach((tf) => {
+      list.appendChild(buildTFCard(tf, { onChange: updateSummaryAndFilter }));
+    });
+
+    toolbar.querySelectorAll('.filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        toolbar.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        modeFilter = chip.dataset.tff;
+        updateSummaryAndFilter();
+      });
+    });
+
+    toolbar.querySelector('.tf-chapter-select').addEventListener('change', (e) => {
+      chFilter = e.target.value;
+      updateSummaryAndFilter();
+    });
+
+    toolbar.querySelector('[data-action="reset-tf"]').addEventListener('click', () => {
+      if (!confirm('לאפס את כל תשובות האמת/שקר והסימונים בזירה?')) return;
+      items.forEach((tf) => {
+        delete state.tfStatus[tf.id];
+        delete state.tfReview[tf.id];
+      });
+      saveState();
+      renderSlide();
+      renderSidebar();
+    });
+
+    updateSummaryAndFilter();
+    container.appendChild(wrap);
+  }
+
+  // =============================
+  // Weakness Review Hub ("מרתון חיזוק חולשות")
+  // =============================
+  function jumpToSlide(chapterId, slideIdx) {
+    state.chapterId = chapterId;
+    state.slideIndex = slideIdx || 0;
+    saveState();
+    renderAll();
+    if (window.innerWidth <= 900) appShell.classList.add('sidebar-collapsed');
+  }
+
+  function renderReviewHubBlock(block, container) {
+    const data = collectReviewItems();
+    const wrap = document.createElement('div');
+    wrap.className = 'review-hub';
+
+    if (data.total === 0) {
+      wrap.innerHTML = `
+        <div class="review-empty">
+          <div style="font-size:2.4rem;margin-bottom:8px;">🎉</div>
+          <h3 style="margin:0 0 8px;">אין כרגע חולשות מסומנות!</h3>
+          <p style="margin:0 auto;max-width:440px;color:var(--text-muted);line-height:1.6;">
+            בזמן הלמידה תוכל ללחוץ על <strong>↺ לחזרה</strong> בכל תרגיל, על <strong>☆</strong> בכרטיסיות ההגדרות, או לטעות/לסמן כוכב בזירת ה<strong>אמת/שקר</strong> — וכל מה שצריך חיזוק ייאסף כאן אוטומטית למרתון מרוכז.
+          </p>
+          <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="primary-btn" data-jump="tf_arena">⚖️ עבור לזירת אמת/שקר</button>
+            <button type="button" class="secondary-btn" data-jump="exams">★ עבור למבחנים אמיתיים</button>
+          </div>
+        </div>
+      `;
+      wrap.querySelectorAll('[data-jump]').forEach((b) => {
+        b.addEventListener('click', () => jumpToSlide(b.dataset.jump, 0));
+      });
+      container.appendChild(wrap);
+      return;
+    }
+
+    const summary = document.createElement('div');
+    summary.className = 'review-summary-grid';
+    summary.innerHTML = `
+      <div class="review-stat-card"><strong>${data.total}</strong><span>סה״כ פריטים לחיזוק</span></div>
+      <div class="review-stat-card"><strong>${data.exercises.length}</strong><span>תרגילים (↺ לחזרה)</span></div>
+      <div class="review-stat-card"><strong>${data.cards.length}</strong><span>כרטיסיות הגדרה (⭐)</span></div>
+      <div class="review-stat-card"><strong>${data.tfItems.length}</strong><span>טענות אמת/שקר</span></div>
+    `;
+    wrap.appendChild(summary);
+
+    const tabs = document.createElement('div');
+    tabs.className = 'deck-filters';
+    tabs.style.marginBottom = '14px';
+    tabs.innerHTML = `
+      <button class="filter-chip active" data-rtab="all">הכל (${data.total})</button>
+      ${data.exercises.length ? `<button class="filter-chip" data-rtab="exercises">תרגילים (${data.exercises.length})</button>` : ''}
+      ${data.cards.length ? `<button class="filter-chip" data-rtab="cards">כרטיסיות (${data.cards.length})</button>` : ''}
+      ${data.tfItems.length ? `<button class="filter-chip" data-rtab="tf">אמת/שקר (${data.tfItems.length})</button>` : ''}
+    `;
+    wrap.appendChild(tabs);
+
+    const sectionsWrap = document.createElement('div');
+    wrap.appendChild(sectionsWrap);
+
+    if (data.exercises.length) {
+      const sec = document.createElement('section');
+      sec.className = 'review-section';
+      sec.dataset.rsec = 'exercises';
+      sec.innerHTML = `<h3 class="review-section-title">📝 תרגילים לחזרה (${data.exercises.length})</h3>`;
+      const list = document.createElement('div');
+      list.className = 'exercise-list';
+      data.exercises.forEach(({ ex, chapterId, chapterLabel, slideIdx }) => {
+        list.appendChild(buildExerciseCard(ex, undefined, {
+          chapterLabel,
+          jumpFn: () => jumpToSlide(chapterId, slideIdx),
+          onStatusChange: (now) => { if (now !== 'review') renderSlide(); }
+        }));
+      });
+      sec.appendChild(list);
+      sectionsWrap.appendChild(sec);
+    }
+
+    if (data.cards.length) {
+      const sec = document.createElement('section');
+      sec.className = 'review-section';
+      sec.dataset.rsec = 'cards';
+      sec.innerHTML = `<h3 class="review-section-title">⭐ כרטיסיות הגדרה ומשפטים (${data.cards.length})</h3>`;
+      const grid = document.createElement('div');
+      grid.className = 'flashcards-grid';
+      data.cards.forEach(({ item, key, chapterId, chapterLabel, slideIdx }) => {
+        const card = document.createElement('div');
+        card.className = 'flashcard is-flagged';
+        card.innerHTML = `
+          <div class="flashcard-head">
+            <div class="flashcard-title">${item.title}</div>
+            <div class="flashcard-head-actions">
+              <button type="button" class="ex-stat-btn" data-action="jump" title="עבור לפרק">↗ ${chapterLabel}</button>
+              <button type="button" class="card-star-btn active" data-action="unstar" title="הסר מחיזוק חולשות">⭐</button>
+            </div>
+          </div>
+          <div class="flashcard-body">${item.body}</div>
+          <div class="flashcard-prompt">👆 לחץ להסתרה / חשיפה</div>
+        `;
+        card.querySelector('[data-action="jump"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          jumpToSlide(chapterId, slideIdx);
+        });
+        card.querySelector('[data-action="unstar"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          delete state.flaggedCards[key];
+          saveState();
+          renderAll();
+        });
+        card.addEventListener('click', () => card.classList.toggle('hidden-body'));
+        grid.appendChild(card);
+      });
+      sec.appendChild(grid);
+      sectionsWrap.appendChild(sec);
+    }
+
+    if (data.tfItems.length) {
+      const sec = document.createElement('section');
+      sec.className = 'review-section';
+      sec.dataset.rsec = 'tf';
+      sec.innerHTML = `<h3 class="review-section-title">⚖️ טענות אמת/שקר לחזרה (${data.tfItems.length})</h3>`;
+      const list = document.createElement('div');
+      list.className = 'tf-list';
+      data.tfItems.forEach(({ tf, chapterId, slideIdx }) => {
+        list.appendChild(buildTFCard(tf, {
+          jumpFn: () => jumpToSlide(chapterId, slideIdx),
+          onChange: () => renderSidebar()
+        }));
+      });
+      sec.appendChild(list);
+      sectionsWrap.appendChild(sec);
+    }
+
+    tabs.querySelectorAll('.filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        tabs.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const t = chip.dataset.rtab;
+        sectionsWrap.querySelectorAll('[data-rsec]').forEach((s) => {
+          s.style.display = (t === 'all' || s.dataset.rsec === t) ? '' : 'none';
+        });
+      });
+    });
+
     container.appendChild(wrap);
   }
 
@@ -3005,6 +3444,10 @@
         renderDefinitionsDeck(block, body);
       } else if (block.type === 'exercises') {
         renderExercisesBlock(block, body);
+      } else if (block.type === 'tf_arena') {
+        renderTFArenaBlock(block, body);
+      } else if (block.type === 'review_hub') {
+        renderReviewHubBlock(block, body);
       }
     });
 
@@ -3161,10 +3604,202 @@
     }
   }
 
+  // =============================
+  // Global Fast Search Modal (Ctrl+K)
+  // =============================
+  const searchOpenBtn = document.getElementById('searchOpenBtn');
+  const searchModal = document.getElementById('searchModal');
+  const searchBackdrop = document.getElementById('searchBackdrop');
+  const searchCloseBtn = document.getElementById('searchCloseBtn');
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+  let searchIndex = null;
+  let searchActiveIdx = 0;
+  let searchMatches = [];
+
+  function stripToText(html) {
+    return String(html || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function buildSearchIndex() {
+    if (searchIndex) return searchIndex;
+    const entries = [];
+    SYLLABUS.forEach((meta) => {
+      if (meta.id === 'review_hub') return;
+      const ch = CHAPTER_DATA[meta.id];
+      if (!ch || !Array.isArray(ch.slides)) return;
+      ch.slides.forEach((slide, slideIdx) => {
+        const chLabel = meta.shortLabel || meta.title;
+        entries.push({
+          type: 'שקף',
+          title: stripToText(slide.title),
+          snippet: stripToText(slide.subtitle || slide.tag || ''),
+          chapterLabel: chLabel,
+          chapterId: meta.id,
+          slideIdx,
+          searchText: `${chLabel} ${stripToText(slide.title)} ${stripToText(slide.subtitle)}`.toLowerCase()
+        });
+        (slide.blocks || []).forEach((block) => {
+          if (block.type === 'def' || block.type === 'thm' || block.type === 'tip' || block.type === 'example') {
+            const typeMap = { def: 'הגדרה', thm: 'משפט', tip: 'טיפ', example: 'דוגמה' };
+            const bodyTxt = stripToText(block.content);
+            entries.push({
+              type: typeMap[block.type],
+              title: stripToText(block.label || slide.title),
+              snippet: bodyTxt.slice(0, 120),
+              chapterLabel: chLabel,
+              chapterId: meta.id,
+              slideIdx,
+              searchText: `${chLabel} ${stripToText(block.label)} ${bodyTxt}`.toLowerCase()
+            });
+          } else if (block.type === 'definitions_deck') {
+            (block.items || []).forEach((item) => {
+              const bodyTxt = stripToText(item.body);
+              entries.push({
+                type: item.kind === 'def' ? 'כרטיסייה' : 'משפט',
+                title: `${item.ref ? item.ref + ' · ' : ''}${stripToText(item.title)}`,
+                snippet: bodyTxt.slice(0, 120),
+                chapterLabel: chLabel,
+                chapterId: meta.id,
+                slideIdx,
+                searchText: `${chLabel} ${item.ref || ''} ${stripToText(item.title)} ${bodyTxt}`.toLowerCase()
+              });
+            });
+          } else if (block.type === 'exercises') {
+            (block.items || []).forEach((ex) => {
+              const qTxt = stripToText(ex.question);
+              entries.push({
+                type: 'תרגיל',
+                title: stripToText(ex.source || slide.title),
+                snippet: qTxt.slice(0, 120),
+                chapterLabel: chLabel,
+                chapterId: meta.id,
+                slideIdx,
+                searchText: `${chLabel} ${stripToText(ex.source)} ${qTxt}`.toLowerCase()
+              });
+            });
+          } else if (block.type === 'tf_arena') {
+            (block.items || []).forEach((tf) => {
+              const sTxt = stripToText(tf.statement);
+              entries.push({
+                type: 'אמת/שקר',
+                title: `${tf.chapter} · ${sTxt.slice(0, 70)}`,
+                snippet: stripToText(tf.explanation).slice(0, 110),
+                chapterLabel: chLabel,
+                chapterId: meta.id,
+                slideIdx,
+                searchText: `${tf.chapter} ${sTxt} ${stripToText(tf.explanation)}`.toLowerCase()
+              });
+            });
+          }
+        });
+      });
+    });
+    searchIndex = entries;
+    return entries;
+  }
+
+  function renderSearchResults(query) {
+    if (!searchResults) return;
+    const all = buildSearchIndex();
+    const q = (query || '').trim().toLowerCase();
+    const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    if (!tokens.length) {
+      searchMatches = all.filter((e) => e.type === 'משפט' || e.type === 'הגדרה').slice(0, 12);
+    } else {
+      searchMatches = all.filter((e) => tokens.every((t) => e.searchText.includes(t))).slice(0, 28);
+    }
+    searchActiveIdx = 0;
+
+    if (!searchMatches.length) {
+      searchResults.innerHTML = `<div class="search-empty">לא נמצאו תוצאות עבור "<strong>${escapeAttr(query)}</strong>". נסה מספר סעיף (למשל <code>3.10.6</code>) או מילה כמו <code>דמיון</code>, <code>גרם</code>, <code>איזומורפיזם</code>.</div>`;
+      return;
+    }
+
+    searchResults.innerHTML = '';
+    searchMatches.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `search-result-item ${idx === 0 ? 'active' : ''}`;
+      btn.innerHTML = `
+        <div class="search-result-top">
+          <span class="search-type-badge">${item.type}</span>
+          <span class="search-result-title">${item.title}</span>
+          <span class="search-result-ch">${item.chapterLabel}</span>
+        </div>
+        ${item.snippet ? `<div class="search-result-snippet">${item.snippet}</div>` : ''}
+      `;
+      btn.addEventListener('click', () => {
+        closeSearchModal();
+        jumpToSlide(item.chapterId, item.slideIdx);
+      });
+      searchResults.appendChild(btn);
+    });
+  }
+
+  function setActiveSearchItem(idx) {
+    if (!searchResults || !searchMatches.length) return;
+    searchActiveIdx = (idx + searchMatches.length) % searchMatches.length;
+    const els = searchResults.querySelectorAll('.search-result-item');
+    els.forEach((el, i) => el.classList.toggle('active', i === searchActiveIdx));
+    if (els[searchActiveIdx]) els[searchActiveIdx].scrollIntoView({ block: 'nearest' });
+  }
+
+  function openSearchModal() {
+    if (!searchModal || !searchInput) return;
+    searchModal.hidden = false;
+    searchInput.value = '';
+    renderSearchResults('');
+    setTimeout(() => searchInput.focus(), 10);
+  }
+
+  function closeSearchModal() {
+    if (!searchModal) return;
+    searchModal.hidden = true;
+  }
+
+  if (searchOpenBtn && searchModal) {
+    searchOpenBtn.addEventListener('click', openSearchModal);
+    searchBackdrop.addEventListener('click', closeSearchModal);
+    searchCloseBtn.addEventListener('click', closeSearchModal);
+    searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActiveSearchItem(searchActiveIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActiveSearchItem(searchActiveIdx - 1);
+      } else if (e.key === 'Enter' && searchMatches[searchActiveIdx]) {
+        e.preventDefault();
+        const item = searchMatches[searchActiveIdx];
+        closeSearchModal();
+        jumpToSlide(item.chapterId, item.slideIdx);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSearchModal();
+      }
+    });
+  }
+
   prevSlideBtn.addEventListener('click', goPrev);
   nextSlideBtn.addEventListener('click', goNext);
 
   document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      if (searchModal && !searchModal.hidden) closeSearchModal();
+      else openSearchModal();
+      return;
+    }
+    if (searchModal && !searchModal.hidden) {
+      if (e.key === 'Escape') closeSearchModal();
+      return;
+    }
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
     // In RTL reading order: ArrowLeft advances forward, ArrowRight goes back
@@ -3176,6 +3811,9 @@
       goPrev();
     } else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
       toggleFullscreen();
+    } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      openSearchModal();
     }
   });
 

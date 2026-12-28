@@ -71,6 +71,7 @@
 
         <div class="topbar-left">
           <button class="pill-btn" id="markCompleteBtn" title="סמן שקף כהושלם">○ סמן כהושלם</button>
+          <button class="icon-btn" id="searchOpenBtn" title="חיפוש מהיר (Ctrl+K)" aria-label="חיפוש מהיר">🔍</button>
           <button class="icon-btn" id="fullscreenToggleBtn" title="מסך מלא (F)" aria-label="מעבר למסך מלא">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           </button>
@@ -107,6 +108,25 @@
     </main>
   </div>
 
+  <!-- Global Search Modal (Ctrl+K) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="חיפוש מהיר בקורס" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-panel">
+      <div class="search-input-row">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="text" id="searchInput" placeholder="חפש משפט, הגדרה, מספר סעיף (למשל 3.10.6), דוגמה או שאלה..." autocomplete="off">
+        <button class="icon-btn" id="searchCloseBtn" title="סגור (Esc)" aria-label="סגור חיפוש">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> ניווט</span>
+        <span><kbd>Enter</kbd> מעבר</span>
+        <span><kbd>Esc</kbd> סגירה</span>
+        <span><kbd>Ctrl</kbd>+<kbd>K</kbd> פתיחה</span>
+      </div>
+    </div>
+  </div>
+
   <!-- KaTeX (defer ensures loaded before app runs) -->
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -126,6 +146,7 @@
   <script src="data/ch11.js"></script>
   <script src="data/ch12.js"></script>
   <script src="data/exams.js"></script>
+  <script src="data/mastery.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

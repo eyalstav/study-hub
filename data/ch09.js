@@ -419,7 +419,10 @@ window.CHAPTER_DATA.ch09 = {
               source: 'מבחן אמיתי · 2025א מועד 84 ש׳ 2ב',
               question: String.raw`ב-$\mathbb{C}^3$ נתונים $u_1=(1,i,1),\; u_2=(i,1,a),\; u_3=(1+ai,0,1)$. רוצים העתקה לינארית $T:\mathbb{C}^3 \to M_2(\mathbb{C})$ שתקיים $T(u_1)=T(u_2)=T(u_3)=\begin{pmatrix}1&i\\2&1\end{pmatrix}$.<br>
               בדקו האם קיימת $T$ כזו עבור: (1) $a = 1$, (2) $a = 0$, (3) $a = -1$.`,
-              hint: String.raw`חשבו דטרמיננטה של $[u_1,u_2,u_3]$ ($= 1 - a^2$!). כש-$a=0$ זה בסיס! כש-$a=\pm 1$, מצאו את הצ״ל $u_3 = \alpha u_1 + \beta u_2$ ובדקו אם $\alpha + \beta = 1$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> בדקו קודם מתי $\{u_1,u_2,u_3\}$ בת״ל ע״י חישוב דטרמיננטה של $[u_1,u_2,u_3]$ (מתקבל $1 - a^2$).`,
+                String.raw`<strong>מקרים תלויים ($a=\pm 1$):</strong> מצאו את התלות $u_3 = \alpha u_1 + \beta u_2$. קיימת $T$ לינארית $\iff$ מתקיים גם $M = \alpha M + \beta M$, כלומר $\alpha + \beta = 1$!`
+              ],
               solution: String.raw`
                 <p>נסמן $M = \begin{pmatrix}1&i\\2&1\end{pmatrix}$. הדטרמיננטה היא $1 - a^2$:</p>
                 <ul>
@@ -437,7 +440,10 @@ window.CHAPTER_DATA.ch09 = {
               נגדיר $T: U \to \mathbb{R}^3$ ע״י $T(a+(a+b)x+(b+c)x^2+(a-b+c)x^3) = (a+b+c,\; a+b,\; a+c)$.<br>
               א. הראו ש-$\dim U = 3$ ושהעתקה $T$ היא איזומורפיזם.<br>
               ב. מצאו נוסחה מפורשת ל-$T^{-1}((a,b,c))$.`,
-              hint: String.raw`בא׳: בדקו $\ker T = \{0\}$ ומסקנה 9.6.2! בב׳: הציבו $(a+b+c, a+b, a+c) = (\alpha,\beta,\gamma)$ וחלצו את $a,b,c$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> מצאו $\ker T$ ע״י השוואת שלוש הקואורדינטות לאפס; כיוון ש-$\dim U = \dim\mathbb{R}^3 = 3$, מסקנה 9.6.2 סוגרת איזומורפיזם ברגע ש-$\ker T = \{0\}$!`,
+                String.raw`<strong>סעיף ב׳:</strong> סמנו $(a+b+c, a+b, a+c) = (\alpha,\beta,\gamma)$, חלצו את $a,b,c$ במונחי $\alpha,\beta,\gamma$, והציבו חזרה בפולינום.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> הוצאת פרמטרים: $B = (1+x+x^3,\; x+x^2-x^3,\; x^2+x^3)$, שורה-מדורג ובת״ל $\implies \dim U = 3 = \dim\mathbb{R}^3$.<br>
                 נמצא $\ker T$: $a+b+c=0,\; a+b=0,\; a+c=0 \implies c=0,\; b=0,\; a=0$. לכן $\ker T = \{0\}$, וממסקנה 9.6.2 $T$ <strong>איזומורפיזם</strong>! ✓</p>
@@ -453,7 +459,10 @@ window.CHAPTER_DATA.ch09 = {
               question: String.raw`יהי $V$ מרחב מממד $n$, ותהי $T: V\to V$ לינארית המקיימת $V = \ker T + \operatorname{Im} T$.<br>
               א. הוכיחו: $V = \ker T \oplus \operatorname{Im} T$.<br>
               ב. הוכיחו: $\operatorname{Im} T = \operatorname{Im}(T^2)$.`,
-              hint: String.raw`בא׳: משפט 9.6.1 + מסקנה 8.3.7! בב׳: $\operatorname{Im}(T^2) \subseteq \operatorname{Im} T$ מובנת; לכיוון השני קחו $T(v)$, פרקו $v = k + T(u)$ והפעילו $T$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> השתמשו במשפט הממדים 9.6.1 ($\dim\ker T + \dim\operatorname{Im} T = \dim V$) ובמסקנה 8.3.7 כדי להראות סכום ישר.`,
+                String.raw`<strong>סעיף ב׳:</strong> ההכלה $\operatorname{Im}(T^2)\subseteq\operatorname{Im} T$ מובנת תמיד. לכיוון ההפוך, קחו $T(v)\in\operatorname{Im} T$, פרקו $v = k + T(u)$ (לפי א׳!) והפעילו $T$.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> ממשפט 9.6.1: $\dim\ker T + \dim\operatorname{Im} T = \dim V$. יחד עם הנתון $V = \ker T + \operatorname{Im} T$, ממסקנה 8.3.7 נקבל <strong>$V = \ker T \oplus \operatorname{Im} T$</strong>! ✓</p>
                 <p><strong>ב.</strong> ברור ש-$\operatorname{Im}(T^2) \subseteq \operatorname{Im} T$.<br>
@@ -467,7 +476,10 @@ window.CHAPTER_DATA.ch09 = {
               level: 3,
               source: 'מבחן אמיתי · 2024ג מועד 83 ש׳ 4ב',
               question: String.raw`יהי $V$ מרחב נוצר סופית ותהיינה $S, T: V\to V$ לינאריות. נתון $\dim\operatorname{Im} T = \dim\operatorname{Im}(ST)$. הוכיחו כי $\ker S \cap \operatorname{Im} T = \{0\}$.`,
-              hint: String.raw`הוכיחו $\dim\ker(ST) = \dim\ker T$, ולכן $\ker(ST) = \ker T$ (משפט 8.3.4ב!). עכשיו קחו $w = T(v) \in \ker S \cap \operatorname{Im} T$ וחשבו $ST(v)$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> תמיד מתקיים $\ker T \subseteq \ker(ST)$. השוו ממדים דרך משפט 9.6.1 כדי להסיק $\ker(ST) = \ker T$ (משפט 8.3.4ב׳)!`,
+                String.raw`<strong>סגירה:</strong> קחו $w \in \ker S \cap \operatorname{Im} T$. כתבו $w = T(v)$, הפעילו $S$ לקבלת $v\in\ker(ST)=\ker T$, והסיקו $w = T(v) = 0$!`
+              ],
               solution: String.raw`
                 <p>ממשפט 9.6.1 והנתון $\dim\operatorname{Im}(ST) = \dim\operatorname{Im} T$, נקבל:</p>
                 $$\dim\ker(ST) = \dim V - \dim\operatorname{Im}(ST) = \dim V - \dim\operatorname{Im} T = \dim\ker T$$
@@ -480,7 +492,10 @@ window.CHAPTER_DATA.ch09 = {
               level: 4,
               source: 'מבחן אמיתי · 2025א מועד 84 ש׳ 6ב',
               question: String.raw`יהי $V$ מרחב נוצר סופית ו-$T: V\to V$ לינארית. הוכיחו שאם $\ker(T^2) \cap \operatorname{Im} T = \{0\}$, אז $\ker T = \ker(T^2)$.`,
-              hint: String.raw`$\ker T \subseteq \ker(T^2)$ ברור. הפעילו את משפט הממדים 8.3.6 על $\ker(T^2) + \operatorname{Im} T \subseteq V$ והשוו עם משפט 9.6.1!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> תמיד מתקיים $\ker T \subseteq \ker(T^2)$, לכן כדי להוכיח שוויון מספיק להראות $\dim\ker(T^2) = \dim\ker T$.`,
+                String.raw`<strong>הצעד המרכזי:</strong> הפעילו את משפט הממדים 8.3.6 על $\ker(T^2) + \operatorname{Im} T \subseteq V$, והשתמשו במשפט 9.6.1 ($\dim\ker T + \dim\operatorname{Im} T = \dim V$) ובהנחת החיתוך הטריוויאלי!`
+              ],
               solution: String.raw`
                 <p>ברור ש-$\ker T \subseteq \ker(T^2)$, לכן $\dim\ker T \le \dim\ker(T^2)$.</p>
                 <p>מצד שני, ממשפט הממדים 8.3.6 ומהנתון $\ker(T^2) \cap \operatorname{Im} T = \{0\}$:</p>
@@ -494,7 +509,10 @@ window.CHAPTER_DATA.ch09 = {
               source: 'מבחן אמיתי · 2024ג מועד 83 ש׳ 2ב',
               question: String.raw`תהי $T:\mathbb{R}^3 \to \mathbb{R}^3$ העתקה לינארית ($T\neq 0$). נתון $\dim\operatorname{Im} T > \dim\ker T$. הוכיחו שלפחות אחת משתי האפשרויות מתקיימת:<br>
               (1) $T^2 = 0$ &nbsp;&nbsp; או &nbsp;&nbsp; (2) $\operatorname{Im} T \oplus \ker T = \mathbb{R}^3$.`,
-              hint: String.raw`סכום הממדים הוא $3$ ו-$\dim\operatorname{Im} T > \dim\ker T$! לכן האפשרויות היחידות ל-$(\dim\operatorname{Im} T, \dim\ker T)$ הן $(3,0)$ או $(2,1)$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> ממשפט 9.6.1 סכום הממדים הוא $\dim\operatorname{Im} T + \dim\ker T = 3$.`,
+                String.raw`<strong>צמצום אפשרויות:</strong> מאחר ש-$\dim\operatorname{Im} T > \dim\ker T$, הזוגות השלמים היחידים האפשריים הם $(3, 0)$ או $(2, 1)$ — בדקו מי מהם שומר על הנתון!`
+              ],
               solution: String.raw`
                 <p>לפי 9.6.1: $\dim\operatorname{Im} T + \dim\ker T = 3$, ועם $\dim\operatorname{Im} T > \dim\ker T$ יש רק שתי אפשרויות:</p>
                 <ul>

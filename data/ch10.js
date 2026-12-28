@@ -431,7 +431,10 @@ window.CHAPTER_DATA.ch10 = {
               $$T(a + bx + cx^2) = (a-b+c) + (a+c)x + (2b-c)x^2$$
               א. הוכיחו ש-$T$ איזומורפיזם ומצאו את $T^{-1}$.<br>
               ב. יהי $C = (1,\; 1+x,\; x+x^2)$ בסיס סדור של $\mathbb{R}_3[x]$. מצאו בסיס סדור $B$ כך ש-$[T]_B^C = I_3$.`,
-              hint: String.raw`בב׳: $[T]_B^C = I_3 \iff T(b_1)=c_1,\; T(b_2)=c_2,\; T(b_3)=c_3 \iff b_i = T^{-1}(c_i)$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> תרגמו את הדרישה $[T]_B^C = I_3$ להגדרת המטריצה המייצגת: עמודה $j$ של $I_3$ היא $e_j = [c_j]_C$.`,
+                String.raw`<strong>הצעד המרכזי:</strong> מכאן $T(b_j) = c_j$ לכל $j=1,2,3$, ולכן $b_j = T^{-1}(c_j)$!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> לפי הבסיס הסטנדרטי $E=(1,x,x^2)$: $[T]_E = \begin{pmatrix}1&-1&1\\1&0&1\\0&2&-1\end{pmatrix}$. נדרג ל-$I$ ומקבלים שהיא הפיכה (לכן $T$ איזומורפיזם, משפט 10.5.2!) וההופכית היא:</p>
                 $$[T^{-1}]_E = \begin{pmatrix}-2&1&-1\\1&-1&0\\2&-2&1\end{pmatrix}$$
@@ -453,7 +456,10 @@ window.CHAPTER_DATA.ch10 = {
               $$[ST]_B = \begin{pmatrix}a+1&1&0\\1&2&1\\1&-a&-1\end{pmatrix}, \qquad [S]_C^B = \begin{pmatrix}2-a&1&0\\3-2a&0&1\\1&-1&1\end{pmatrix}$$
               א. מצאו את כל $a\in\mathbb{R}$ עבורם $\dim\operatorname{Im}(ST) < \dim\operatorname{Im} S$.<br>
               ב. עבור $a=1$: מצאו את $[T]_B^C$ והוכיחו ש-$\ker T = \ker(ST)$.`,
-              hint: String.raw`בא׳: מאחר ש-$\dim\operatorname{Im}(ST) < \dim\operatorname{Im} S \le 3$, בהכרח $|[ST]_B| = 0$! בב׳: $[T]_B^C = ([S]_C^B)^{-1}[ST]_B$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> מאחר ש-$\dim\operatorname{Im}(ST) < \dim\operatorname{Im} S \le 3$, המטריצה $[ST]_B$ לא מדרגה מלאה ולכן $|[ST]_B| = 0$! מצאו את $a$ ובדקו כל ערך ידנית.`,
+                String.raw`<strong>סעיף ב׳:</strong> לפי חוק הדומינו $[ST]_B = [S]_C^B [T]_B^C$, הפכו את $[S]_C^B$ וכפלו משמאל: $[T]_B^C = ([S]_C^B)^{-1}[ST]_B$.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $|[ST]_B| = (a+1)(a-2) + 2 = a^2 - a = a(a-1) = 0 \implies a=0$ או $a=1$.</p>
                 <ul>
@@ -472,7 +478,10 @@ window.CHAPTER_DATA.ch10 = {
               question: String.raw`יהיו $V,W\subseteq M_2(\mathbb{R})$ עם בסיסים $B=(b_1,b_2,b_3)$ ל-$V$ ($b_1=\begin{pmatrix}1&1\\0&0\end{pmatrix}, b_2=\begin{pmatrix}1&0\\1&0\end{pmatrix}, b_3=\begin{pmatrix}0&1\\0&1\end{pmatrix}$) ו-$C=(c_1,c_2,c_3)$ ל-$W$. נתון:
               $$[T]_B^C = \begin{pmatrix}1&a-1&1\\1&a&3\\2&3&2a\end{pmatrix}$$
               וידוע ש-$b_3$... (ספציפית, $\ker T \neq \{0\}$). מצאו את $a$ ואת $\ker T$!`,
-              hint: String.raw`$\ker T \neq \{0\} \iff |[T]_B^C| = 0$! ואז פתרו $[T]_B^C [v]_B = 0$ ותרגמו לפי הבסיס $B$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> $\ker T \neq \{0\}$ קורה אם ורק אם המטריצה המייצגת $[T]_B^C$ אינה הפיכה, כלומר $|[T]_B^C| = 0$!`,
+                String.raw`<strong>לאחר מציאת הפרמטר:</strong> פתרו $[T]_B^C [v]_B = 0$ כדי לקבל את וקטור הקואורדינטות $[v]_B$, ותרגמו אותו חזרה לאיבר של $V$ לפי הבסיס $B$.`
+              ],
               solution: String.raw`
                 <p>נחשב את הדטרמיננטה ($R_2\leftarrow R_2-R_1,\; R_3\leftarrow R_3-2R_1$):</p>
                 $$|[T]_B^C| = \begin{vmatrix}1&2\\5-2a&2a-2\end{vmatrix} = (2a-2) - 2(5-2a) = 6a - 12 = 0 \implies \mathbf{a = 2}$$
@@ -487,7 +496,10 @@ window.CHAPTER_DATA.ch10 = {
               question: String.raw`יהיו $B, C, D$ בסיסים סדורים של $V$ ($\dim V < \infty$), ותהי $M$ מטריצת המעבר מ-$C$ ל-$D$. תהי $T: V\to V$ לינארית.<br>
               1. הוכיחו: $[T]_D^B M = [T]_C^B$.<br>
               2. נתון $|[T]_D^C| = 1$, $|[T]_C^B| = 3$ ו-$|[T]_D^B| = 6$. חשבו את $\det(T)$.`,
-              hint: String.raw`ב-1: השתמשו ב-$[T]_C^B = [T]_D^B [\operatorname{Id}]_C^D$ (חוק הדומינו!). ב-2: קחו $\det$ על השוויון כדי למצוא $|M|$, ואז כתבו $[T]_D^D M = [T]_C^D$!`,
+              hints: [
+                String.raw`<strong>סעיף 1:</strong> כתבו את מטריצת המעבר כ-$M = [\operatorname{Id}]_C^D$ והפעילו את חוק הדומינו: $[T]_D^B [\operatorname{Id}]_C^D = [T]_C^B$!`,
+                String.raw`<strong>סעיף 2:</strong> קחו דטרמיננטה משני האגפים למציאת $|M|$, ואז השתמשו בקשר $[T]_D^D M = [T]_C^D$ כדי לחלץ את $\det(T) = |[T]_D^D|$.`
+              ],
               solution: String.raw`
                 <p><strong>1.</strong> מטריצת המעבר $M$ מ-$C$ ל-$D$ היא בדיוק $M = [\operatorname{Id}]_C^D$. מחוק הדומינו (10.4.1):</p>
                 $$[T]_D^B M = [T]_D^B [\operatorname{Id}]_C^D = [T\circ\operatorname{Id}]_C^B = [T]_C^B \;\checkmark$$
@@ -504,7 +516,10 @@ window.CHAPTER_DATA.ch10 = {
               נתון שלפי בסיס $B$ כלשהו:
               $$[T^2]_B = \begin{pmatrix}0 & 0 & a^2 \\ 2a^2-4a & 2a-a^2 & 2a^2-4a \\ 0 & 0 & a^2\end{pmatrix}, \qquad a\in\mathbb{R}$$
               מצאו את כל הערכים האפשריים של $a$.`,
-              hint: String.raw`משאלה קודמת ראינו ש-$\operatorname{Im}(T^2) = \operatorname{Im} T$, ולכן $\rho([T^2]_B) = \dim\operatorname{Im}(T^2) = \mathbf{2}$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> זכרו את משפט 10.1.5: דרגת מטריצה מייצגת שווה בדיוק לממד תמונת ההעתקה, $\rho([T^2]_B) = \dim\operatorname{Im}(T^2)$.`,
+                String.raw`<strong>חיבור לסעיף הקודם:</strong> הוכחנו ש-$\operatorname{Im}(T^2) = \operatorname{Im} T$, ולכן הדרגה היא פשוט $\dim\operatorname{Im} T = \mathbf{2}$!`
+              ],
               solution: String.raw`
                 <p>מהנתון $V = \ker T \oplus \operatorname{Im} T$ הוכחנו בפרק 9 ש-$\operatorname{Im}(T^2) = \operatorname{Im} T$, ולכן לפי משפט 10.1.5:</p>
                 $$\rho([T^2]_B) = \dim\operatorname{Im}(T^2) = \dim\operatorname{Im} T = \mathbf{2}$$

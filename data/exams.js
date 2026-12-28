@@ -63,7 +63,10 @@ window.CHAPTER_DATA.exams = {
               $$[ST]_B = \begin{pmatrix}a+1&1&0\\1&2&1\\1&-a&-1\end{pmatrix}, \qquad [S]_C^B = \begin{pmatrix}2-a&1&0\\3-2a&0&1\\1&-1&1\end{pmatrix},\quad a\in\mathbb{R}$$
               א. (13 נק׳) מצאו את כל ערכי $a$ המקיימים את תנאי השאלה.<br>
               ב. (12 נק׳) הציבו $a=1$: (1) מצאו את $[T]_B^C$, (2) הוכיחו ש-$\ker T = \ker(ST)$.`,
-              hint: String.raw`$\dim\operatorname{Im}(ST) < \dim\operatorname{Im} S \le 3 \implies |[ST]_B|=0 \implies a\in\{0,1\}$. בדקו את שני הערכים ידנית!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> מאחר ש-$\dim\operatorname{Im}(ST) < \dim\operatorname{Im} S \le 3$, בהכרח $|[ST]_B| = 0 \implies a\in\{0,1\}$. בדקו את דרגת שתי המטריצות לכל אחד מהערכים!`,
+                String.raw`<strong>סעיף ב׳:</strong> הציבו $a=1$, הפכו את $[S]_C^B$, וכפלו משמאל: $[T]_B^C = ([S]_C^B)^{-1}[ST]_B$. ב-2: שימו לב ש-$S$ חח״ע!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $|[ST]_B| = (a+1)(a-2)+2 = a^2 - a = 0 \implies a=0$ או $a=1$.<br>
                 • $a=0$: $\rho([ST]_B) = 2$ וגם $\rho([S]_C^B) = 2 \implies$ סתירה לאי-שוויון החד.<br>
@@ -82,7 +85,10 @@ window.CHAPTER_DATA.exams = {
               &nbsp;&nbsp;1. הוכיחו ש-$A$ ו-$B^2$ מתחלפות.<br>
               &nbsp;&nbsp;2. נתון בנוסף ש-$A$ הפיכה וש-$A^2\in U$ (כלומר $2A^3=C$, ובפתרון הרשמי $AB^2+B^2A = 2AB$). הוכיחו ש-$\operatorname{tr}(B^2) = \operatorname{tr}(B)$.<br>
               ב. (12 נק׳) ללא קשר לסעיף א׳: מצאו את כל המטריצות $C$ עבורן $U$ תת-מרחב לינארי של $M_n(\mathbb{R})$, והוכיחו זאת.`,
-              hint: String.raw`בא׳1: כפלו $AB + BA = C$ פעם משמאל ופעם מימין ב-$B$ והשוו! בב׳: הציבו $X = O$ בתנאי המגדיר את $U$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> ב-1: כפלו את $AB + BA = C$ פעם משמאל ופעם מימין ב-$B$, פתחו ובודדו $AB^2$ מול $B^2 A$ (והיעזרו ב-$CB=BC$).`,
+                String.raw`<strong>סעיף ב׳:</strong> כל תת-מרחב חייב להכיל את $X = O$! הציבו $X=O$ בתנאי כדי למצוא $C$, ואז בדקו את 3 תנאי משפט 7.3.2.`
+              ],
               solution: String.raw`
                 <p><strong>א.1.</strong> $B\in U \implies AB = C - BA$. נחשב:
                 $$AB^2 = (AB)B = (C - BA)B = CB - B(AB) = CB - B(C - BA) = CB - BC + B^2A \overset{CB=BC}{=} B^2A \;\checkmark$$</p>
@@ -99,7 +105,10 @@ window.CHAPTER_DATA.exams = {
               א. (9 נק׳) מצאו בסיס וממד ל-$U$.<br>
               ב. (6 נק׳) נגדיר $T:U\to\mathbb{R}^3$ ע״י $T(a+(a+b)x+(b+c)x^2+(a-b+c)x^3) = (a+b+c, a+b, a+c)$. הוכיחו ש-$T$ איזומורפיזם.<br>
               ג. (10 נק׳) מצאו נוסחה מפורשת ל-$T^{-1}((a,b,c))$.`,
-              hint: String.raw`ראו תרגיל זהה ומפורט בפרק 9 שאלה 5!`,
+              hints: [
+                String.raw`<strong>סעיפים א׳–ב׳:</strong> הוציאו את המקדמים $a,b,c$ כווקטורי בסיס של $U$ ($\dim U = 3$), ואז בדקו $\ker T = \{0\}$ ומסקנה 9.6.2.`,
+                String.raw`<strong>סעיף ג׳:</strong> השוו $(a+b+c, a+b, a+c) = (\alpha,\beta,\gamma)$, חלצו את $a,b,c$ במונחי $\alpha,\beta,\gamma$ והציבו חזרה בפולינום (מופיע גם בפרק 9 שאלה 5).`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> בסיס: $B = \{1+x+x^3,\; x+x^2-x^3,\; x^2+x^3\}$ (מדורג ובת״ל בקואורדינטות), $\dim U = \mathbf{3}$.</p>
                 <p><strong>ב.</strong> $\ker T$: $a+b+c=a+b=a+c=0 \implies a=b=c=0 \implies \ker T = \{0\}$. כיוון ש-$\dim U = \dim\mathbb{R}^3 = 3$, ממסקנה 9.6.2 $T$ איזומורפיזם! ✓</p>
@@ -112,7 +121,10 @@ window.CHAPTER_DATA.exams = {
               source: '2025א מועד 81 · שאלה 4 (25 נק׳)',
               question: String.raw`א. (13 נק׳) יהי $V$ מרחב מעל $\mathbb{R}$, ו-$\{v_1,\dots,v_k\}$ פורשת את $V$. נתון של-$(1)\; x_1v_1+\dots+x_kv_k = u$ יש אינסוף פתרונות, ול-$(2)\; x_1v_1+\dots+x_{k-1}v_{k-1} = w$ אין פתרון. הוכיחו ש-$\{v_1,\dots,v_{k-1}\}$ ת״ל.<br>
               ב. (12 נק׳) יהיו $B,C,D$ בסיסים סדורים של $V$, ו-$M$ מטריצת המעבר מ-$C$ ל-$D$. הוכיחו (1) $[T]_D^B M = [T]_C^B$. (2) אם $|[T]_D^C|=1, |[T]_C^B|=3, |[T]_D^B|=6$, חשבו $\det(T)$.`,
-              hint: String.raw`בא׳: חסרו 2 פתרונות של (1) כדי לקבל צ״ל לא טריוויאלי שווה $0$. בב׳: $M = [\operatorname{Id}]_C^D$.`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> חסרו שני פתרונות שונים של (1) לקבלת צ״ל לא טריוויאלי $\sum \lambda_i v_i = 0$. הניחו בשלילה $\lambda_k \neq 0$ וצרו סתירה למערכת (2)!`,
+                String.raw`<strong>סעיף ב׳:</strong> כתבו $M = [\operatorname{Id}]_C^D$ והפעילו את חוק הדומינו $[T]_D^B M = [T]_C^B$. ב-2 קחו דטרמיננטה משני האגפים.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> מחיסור 2 פתרונות שונים של (1) נקבל $\sum_{i=1}^k \lambda_i v_i = 0$ לא טריוויאלי. אילו $\lambda_k \neq 0$, ניתן היה לבטא את $v_k$ ע״י $v_1,\dots,v_{k-1}$, כך ש-$\{v_1,\dots,v_{k-1}\}$ הייתה פורשת את $V$ — בסתירה לכך של-(2) אין פתרון! לכן $\lambda_k = 0$, וקיבלנו צ״ל לא טריוויאלי של $v_1,\dots,v_{k-1}$ השווה ל-$0$ $\implies$ ת״ל. ✓</p>
                 <p><strong>ב.1.</strong> $M = [\operatorname{Id}]_C^D \implies [T]_D^B M = [T]_D^B[\operatorname{Id}]_C^D = [T]_C^B$. ✓<br>
@@ -125,7 +137,10 @@ window.CHAPTER_DATA.exams = {
               source: '2025א מועד 81 · שאלה 5 (סילבוס מלא · 25 נק׳)',
               question: String.raw`א. (10 נק׳) יהיו $U,V$ תת-מרחבים של $\mathbb{R}^n$ עם $U^\perp \cap V^\perp \neq \{0\}$. הוכיחו ש-$U + V \neq \mathbb{R}^n$.<br>
               ב. (15 נק׳) מצאו את כל ערכי $a\in\mathbb{R}$ שעבורם $A = \begin{pmatrix}a&4&-4\\4&4&2\\4&2&4\end{pmatrix}$ <strong>לא לכסינה</strong> מעל $\mathbb{R}$.`,
-              hint: String.raw`בא׳: קחו $0\neq w\in U^\perp\cap V^\perp$ והראו $w\cdot w = 0$ אם $w\in U+V$. בב׳: $P_A(t) = (t-a)(t-2)(t-6)$.`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> קחו $0\neq w\in U^\perp\cap V^\perp$, הניחו בשלילה $w\in U+V$, כתבו $w=u+v$ וחשבו $w\cdot w = w\cdot u + w\cdot v$.`,
+                String.raw`<strong>סעיף ב׳:</strong> חשבו $P_A(t) = \det(tI-A)$ (פעולת עמודות מפשטת!) לקבלת $(t-a)(t-2)(t-6)$, ואז בדקו רק $a=2$ ו-$a=6$.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> קיים $0\neq w\in U^\perp\cap V^\perp$. אילו $U+V = \mathbb{R}^n$, אז $w=u+v$ ($u\in U, v\in V$), ואז $w\cdot w = w\cdot u + w\cdot v = 0 \implies w=0$, סתירה! ✓</p>
                 <p><strong>ב.</strong> $P_A(t) = (t-a)(t-2)(t-6)$. עבור $a\neq 2,6$ יש 3 ע״ע שונים $\implies$ לכסינה.<br>
@@ -160,7 +175,10 @@ window.CHAPTER_DATA.exams = {
               question: String.raw`א. (15 נק׳) ב-$\mathbb{R}_4[x]$, יהיו $U = \operatorname{Sp}\{1-x,\; x-x^2,\; x^2-x^3\}$ ו-$W = \{p\in\mathbb{R}_4[x] \mid p(2)-p(1)=p(2)+p(1)=0\}$.<br>
               &nbsp;&nbsp;1. מצאו בסיס וממד ל-$W$. &nbsp;&nbsp; 2. האם $U\cup W$ תת-מרחב לינארי?<br>
               ב. (10 נק׳) תהיינה $A,B\in M_n(\mathbb{R})$ המקיימות $A^2 + AB = I$. הוכיחו: $\rho(A^2 - B^2) = \rho(A - B)$.`,
-              hint: String.raw`בא׳: $p(1)=p(2)=0$ (גם $u_1,u_2,u_3$ מתאפסים ב-$x=1$!). בב׳: $A(A+B)=I \implies$ $A$ ו-$A+B$ הפיכות ומתחלפות $\implies AB = BA$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> בדקו באיזה נקודות כל הפולינומים היוצרים מתאפסים (למשל $x=1$ ו-$x=2$!), כדי להראות הכלה בתת-מרחב שמתאפס שם.`,
+                String.raw`<strong>סעיף ב׳:</strong> מהנתון כתבו $A(A+B) = I$; ממסקנה 4.5.2 גם $(A+B)A = I$! פתחו סוגריים והשוו לקבלת $AB = BA$.`
+              ],
               solution: String.raw`
                 <p><strong>א.1.</strong> התנאי שקול ל-$p(1)=p(2)=0$. נציב ונחלץ $a=2c+6d,\; b=-3c-7d$. לכן בסיס ל-$W$: $\{2-3x+x^2,\; 6-7x+x^3\}$, $\dim W = \mathbf{2}$.</p>
                 <p><strong>א.2. כן!</strong> נשים לב: $2-3x+x^2 = 2(1-x) - (x-x^2) \in U$, וגם $6-7x+x^3 = 6(1-x) - (x-x^2) - (x^2-x^3) \in U$! לכן $W \subseteq U$, ומכאן $U\cup W = U$ שהוא תת-מרחב לינארי! ✓</p>
@@ -174,7 +192,10 @@ window.CHAPTER_DATA.exams = {
               question: String.raw`ב-$\mathbb{C}^3$: $A = \{u_1=(1,i,1),\; u_2=(i,1,a),\; u_3=(1+ai,0,1)\}$, $a\in\mathbb{C}$.<br>
               א. (13 נק׳) מצאו את כל $a$ עבורם $A$ ת״ל, ורשמו את $u_3$ כצ״ל של $u_1, u_2$.<br>
               ב. (12 נק׳) בדקו עבור $a=1,\; a=0,\; a=-1$ האם קיימת $T:\mathbb{C}^3\to M_2(\mathbb{C})$ לינארית עם $T(u_1)=T(u_2)=T(u_3)=\begin{pmatrix}1&i\\2&1\end{pmatrix}$.`,
-              hint: String.raw`דטרמיננטת הווקטורים היא $1 - a^2$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> שימו את שלושת הווקטורים כעמודות במטריצה מסדר $3\times 3$ וחשבו את הדטרמיננטה — מתקבל $1 - a^2$.`,
+                String.raw`<strong>ניתוח מקרים:</strong> כש-$a=0$ הקבוצה בת״ל (בסיס $\implies$ קיימת $T$ יחידה). כש-$a=\pm 1$, מצאו את הצ״ל $u_3 = \alpha u_1 + \beta u_2$ ובדקו אם $\alpha + \beta = 1$!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $|[u_1,u_2,u_3]| = 1 - a^2 = 0 \iff \mathbf{a = 1}$ או $\mathbf{a = -1}$.<br>
                 • $a=1$: $u_3 = \frac{1}{1-i}u_1 - \frac{i}{1-i}u_2$.<br>
@@ -192,7 +213,10 @@ window.CHAPTER_DATA.exams = {
               נתון $[T]_B^C = \begin{pmatrix}1&a-1&1\\1&a&3\\2&3&2a\end{pmatrix}$ וגם $c_3\in\ker T$ (בפרט $\ker T\neq\{0\}$).<br>
               א. (13 נק׳) מצאו את $a$ ואת $\ker T$.<br>
               ב. (12 נק׳) בהנחה ש-$V=W$ (ו-$c_3$ הוא הווקטור מ-$\ker T$), מצאו בסיס וממד ל-$V\cap W$.`,
-              hint: String.raw`בא׳: $|[T]_B^C| = 6a - 12 = 0 \implies a=2$. בב׳: $c_3 = \begin{pmatrix}-1&2\\-2&1\end{pmatrix} \in V\cap W$, ו-$c_1 - c_2 = b_1 \in V\cap W$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> $\ker T \neq \{0\} \iff |[T]_B^C| = 0$. חשבו את הדטרמיננטה: $6a - 12 = 0 \implies a = 2$.`,
+                String.raw`<strong>סעיף ב׳:</strong> בדקו אילו צ״ל של וקטורי $C$ נופלים בתוך $V$: שימו לב ש-$c_3 = \begin{pmatrix}-1&2\\-2&1\end{pmatrix}\in V\cap W$ וגם $c_1-c_2 = b_1 \in V\cap W$!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $|[T]_B^C| = 6a - 12 = 0 \implies \mathbf{a = 2}$. פתרון $[T]_B^C x = 0$ נותן $x = t(1,-2,1)^t$, ולכן $\ker T = \operatorname{Sp}\left\{\begin{pmatrix}-1&2\\-2&1\end{pmatrix}\right\}$.</p>
                 <p><strong>ב.</strong> גם $c_3 = \begin{pmatrix}-1&2\\-2&1\end{pmatrix} \in V\cap W$ וגם $c_1 - c_2 = \begin{pmatrix}1&1\\0&0\end{pmatrix} = b_1 \in V\cap W$. הם בת״ל ולכן $\dim(V\cap W) \ge 2$. כיוון ש-$c_1\notin V$, $V\neq W \implies \dim(V\cap W) < 3$. לכן $\dim(V\cap W) = \mathbf{2}$ והבסיס הוא $\left\{\begin{pmatrix}1&1\\0&0\end{pmatrix},\; \begin{pmatrix}-1&2\\-2&1\end{pmatrix}\right\}$! ✓</p>
@@ -206,7 +230,10 @@ window.CHAPTER_DATA.exams = {
               ב. (13 נק׳) נתונות $A_{m\times n},\; C_{n\times n},\; B_{n\times m}$ כך ש-$ACB$ הפיכה. הוכיחו או הפריכו:<br>
               &nbsp;&nbsp;1. אם $C$ הפיכה אז $AB$ הפיכה.<br>
               &nbsp;&nbsp;2. אם $C$ לא הפיכה אז $m < n$.`,
-              hint: String.raw`בא׳: מ-(1) הקבוצה כולה ת״ל; מ-(2) $\{v_1,\dots,v_{k-1}\}$ בת״ל $\implies v_k$ צ״ל של השאר $\implies$ יש פתרון יחיד ל-(3)! בב׳1: חפשו דוגמה נגדית $m=1, n=2$! בב׳2: $m = \rho(ACB) \le \rho(C) < n$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> מ-(1) הסיקו שכל הקבוצה $\{v_1,\dots,v_k\}$ ת״ל; מ-(2) הסיקו ש-$\{v_1,\dots,v_{k-1}\}$ בת״ל $\implies$ $v_k$ צ״ל יחיד של השאר!`,
+                String.raw`<strong>סעיף ב׳:</strong> ב-1 חפשו דוגמה נגדית פשוטה ב-$m=1, n=2$. ב-2 השתמשו באי-שוויון הדרגות: $m = \rho(ACB) \le \rho(C) < n$!`
+              ],
               solution: String.raw`
                 <p><strong>א. פתרון יחיד!</strong> מ-(2) הקבוצה $K=\{v_1,\dots,v_{k-1}\}$ בת״ל. מ-(1) הקבוצה $K\cup\{v_k\}$ ת״ל. לכן $v_k$ צ״ל של $K$! נציב זאת בפתרון של (1) ונקבל פתרון ל-(3). בגלל ש-$K$ בת״ל, הפתרון הוא <strong>יחיד</strong>! ✓</p>
                 <p><strong>ב.1. לא נכון!</strong> דוגמה נגדית ($m=1, n=2$): $A=(1\;\;0),\; C=\begin{pmatrix}0&1\\1&0\end{pmatrix},\; B=\binom{0}{1}$. אז $ACB=(1)$ הפיכה ו-$C$ הפיכה, אבל $AB=(0)$ אינה הפיכה! ✓</p>
@@ -219,7 +246,10 @@ window.CHAPTER_DATA.exams = {
               source: '2025א מועד 84 · שאלה 5 (סילבוס מלא · 25 נק׳)',
               question: String.raw`א. (15 נק׳) מצאו את כל $a\in\mathbb{C}$ עבורם $A = \begin{pmatrix}a&-a&a-1\\0&a^2&-a\\a&0&a\end{pmatrix}$ ו-$B = \begin{pmatrix}a^2&-2a&a\\-a&0&a\\-a&-2a&2a\end{pmatrix}$ דומות.<br>
               ב. (10 נק׳) תהי $T:\mathbb{R}^n\to\mathbb{R}^n$ לינארית. הוכיחו שאם $\ker T = (\operatorname{Im} T)^\perp$ אז $\ker T = \ker(T^2)$.`,
-              hint: String.raw`שתי השאלות מופיעות עם פתרונות מלאים בפרק 11 (ש׳ 9) ובפרק 12 (ש׳ 8)!`,
+              hints: [
+                String.raw`<strong>סעיף א׳ (דמיון עם פרמטר):</strong> התחילו משמורת הדטרמיננטה $|A| = |B|$ כדי למצוא מועמדים בודדים ל-$a$, ואז השוו עקבה/פולינום אופייני ולכסינות.`,
+                String.raw`<strong>סעיף ב׳ (מכפלה סקלרית):</strong> ממשפט 12.3.2 מקבלים $\operatorname{Im} T \cap \ker T = \{0\}$ — קחו $v\in\ker(T^2)$ והביטו על $T(v)$! (פירוט מלא גם בפרק 11 ש׳ 9 ובפרק 12 ש׳ 8.)`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $|A| = 2a^3$, $|B| = 2a^4 \implies a=0$ או $a=1$.<br>
                 • $a=0$: $B=O \neq A \implies$ לא דומות.<br>
@@ -252,7 +282,10 @@ window.CHAPTER_DATA.exams = {
               source: '2024ב מועד 81 · שאלה 1 (25 נק׳)',
               question: String.raw`א. (13 נק׳) יהיו $U,V,W$ תת-מרחבים של אותו מרחב. נתון $U+V+W = U\oplus V$. הוכיחו או הפריכו: אם $U+V+W$ אינו סכום ישר, אז $U\cap W\neq\{0\}$ או $V\cap W\neq\{0\}$.<br>
               ב. (12 נק׳) נתונות $A_{m\times n},\; C_{n\times n},\; B_{n\times m}$ כך ש-$ACB$ הפיכה ו-$n \le m$. הוכיחו ש-$C$ הפיכה.`,
-              hint: String.raw`בא׳: דוגמה נגדית ב-$\mathbb{R}^2$ עם 3 ישרים שונים דרך הראשית! בב׳: השתמשו ב-$m = \rho(ACB) \le \min(\rho(A),\rho(C),\rho(B)) \le \min(m,n) \le n$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> הטענה שקרית! בנו דוגמה נגדית במישור $\mathbb{R}^2$ עם 3 ישרים שונים דרך הראשית.`,
+                String.raw`<strong>סעיף ב׳:</strong> השתמשו בשרשרת אי-שוויוני הדרגה: $m = \rho(I_m) = \rho(ACB) \le \min(\rho(A),\rho(C),\rho(B)) \le \min(m,n) \le n$!`
+              ],
               solution: String.raw`
                 <p><strong>א. לא נכון!</strong> ב-$\mathbb{R}^2$, נבחר $U=\operatorname{Sp}\{(1,0)\},\; V=\operatorname{Sp}\{(0,1)\},\; W=\operatorname{Sp}\{(1,1)\}$. אז $U\oplus V = \mathbb{R}^2 = U+V+W$, הסכום אינו ישר כי $(1,0)+(0,1)-(1,1)=0$, אבל $U\cap W = V\cap W = \{(0,0)\}$! ✓</p>
                 <p><strong>ב.</strong> $ACB$ הפיכה מסדר $m\times m$, לכן $m = \rho(ACB) \le \min(\rho(A),\rho(C),\rho(B)) \le \rho(C) \le n$. יחד עם הנתון $n \le m$ מקבלים $m = n$ וגם $\rho(C) = n$, ולכן $C$ ($n\times n$) הפיכה! ✓</p>
@@ -266,7 +299,10 @@ window.CHAPTER_DATA.exams = {
               א. (5 נק׳) הוכיחו: $V = \ker T \oplus \operatorname{Im} T$.<br>
               ב. (10 נק׳) הוכיחו: $\operatorname{Im} T = \operatorname{Im}(T^2)$.<br>
               ג. (10 נק׳) נתון בנוסף $T^2 = T$, ו-$[T^2]_B = \begin{pmatrix}0&0&a^2\\2a^2-4a&2a-a^2&2a^2-4a\\0&0&a^2\end{pmatrix}$. מצאו את כל הערכים האפשריים של $a\in\mathbb{R}$.`,
-              hint: String.raw`בג׳: מ-$T^2=T$ נובע $([T^2]_B)^2 = [T^2]_B$! חשבו את האיבר $(1,3)$ במכפלה!`,
+              hints: [
+                String.raw`<strong>סעיפים א׳–ב׳:</strong> הוכיחו $V = \ker T \oplus \operatorname{Im} T$ דרך משפט 9.6.1 ומסקנה 8.3.7, והסיקו $\operatorname{Im}(T^2) = \operatorname{Im} T$.`,
+                String.raw`<strong>סעיף ג׳:</strong> מתכונת ההטלה $T^2 = T$ נובע שגם המטריצה המייצגת מקיימת $([T^2]_B)^2 = [T^2]_B$ — חשבו את האיבר $(1,3)$ במכפלה!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> ממשפט 9.6.1: $\dim\ker T + \dim\operatorname{Im} T = \dim V$, ויחד עם $V=\ker T+\operatorname{Im} T$ ומסקנה 8.3.7 $\implies V = \ker T\oplus\operatorname{Im} T$. ✓</p>
                 <p><strong>ב.</strong> $\operatorname{Im}(T^2)\subseteq\operatorname{Im} T$ ברור. לכיוון השני: $T(u) \in \operatorname{Im} T$; נפרק $u = k + T(w)$ ($k\in\ker T$), ואז $T(u) = T(k)+T^2(w) = T^2(w)\in\operatorname{Im}(T^2)$. ✓</p>
@@ -285,7 +321,10 @@ window.CHAPTER_DATA.exams = {
               ב. (15 נק׳) נתונות $u_1=\begin{pmatrix}1&1\\1&1\end{pmatrix}, u_2=\begin{pmatrix}1&0\\-1&0\end{pmatrix}, u_3=\begin{pmatrix}0&1\\0&-1\end{pmatrix}$ ו-$U=\operatorname{Sp}\{u_1,u_2,u_3\}$.<br>
               &nbsp;&nbsp;1. הוכיחו ש-$B=(u_1,u_2,u_3)$ בסיס של $U$.<br>
               &nbsp;&nbsp;2. יהי $C=(v_1,v_2,v_3)$ בסיס של $U$ כך ש-$M=\begin{pmatrix}1&0&1\\0&1&1\\0&1&0\end{pmatrix}$ היא מטריצת המעבר מ-$B$ ל-$C$. מצאו את $C$.`,
-              hint: String.raw`בא׳: כל $A^k v$ הוא צ״ל של עמודות $A$, ו-$\rho(A) < n$! בב׳2: מעמודות $M$: $u_1=v_1,\; u_2=v_2+v_3,\; u_3=v_1+v_2$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> שימו לב שכל וקטור $A^k v$ נמצא במרחב העמודות של $A$, ואם $\rho(A) < n$ אז הוא לא יכול לפרוש את כל $\mathbb{R}^n$!`,
+                String.raw`<strong>סעיף ב׳:</strong> קראו ישירות מעמודות מטריצת המעבר $M$ את הביטויים של $u_1,u_2,u_3$ לפי $v_1,v_2,v_3$ (או חשבו $M^{-1}$).`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> לכל $k\ge 1$, $A^k v = A(A^{k-1}v)$ נמצא במרחב העמודות $W_C(A)$ (למה 3.4.3). מאחר ש-$A$ לא הפיכה, $\dim W_C(A) = \rho(A) < n$. בסדרה יש $n$ וקטורים בתוך מרחב שממדו $< n$, ולפי משפט 8.3.2 הסדרה תלויה לינארית! ✓</p>
                 <p><strong>ב.1.</strong> עוברים לקואורדינטות לפי $E=(E_{11},E_{12},E_{21},E_{22})$ ומדרגים את 3 השורות — מקבלים 3 שורות שונות מאפס $\implies$ בת״ל ופורשות, לכן בסיס של $U$! ✓</p>
@@ -299,7 +338,10 @@ window.CHAPTER_DATA.exams = {
               question: String.raw`יהי $U = \{a+(a+b)x+(b+c)x^2+(a-b+c)x^3 \mid a,b,c\in\mathbb{R}\}\subseteq\mathbb{R}_4[x]$, ותהי $T:\mathbb{R}_4[x]\to\mathbb{R}_4[x]$ המוגדרת ע״י:
               $$T(a+bx+cx^2+dx^3) = a+(a+b)x+(b+c+d)x^2+(a-b+c+d)x^3$$
               א. (10 נק׳) מצאו בסיס וממד ל-$U$. &nbsp;&nbsp; ב. (5 נק׳) האם $T$ איזומורפיזם? &nbsp;&nbsp; ג. (10 נק׳) האם $\ker T \oplus U = \mathbb{R}_4[x]$?`,
-              hint: String.raw`בב׳: $\operatorname{Im} T = U$ (כי $c$ ו-$d$ מופיעים רק כ-$c+d$!). בג׳: מצאו $\ker T = \operatorname{Sp}\{x^2 - x^3\}$ ובדקו אם $4$ הווקטורים בת״ל!`,
+              hints: [
+                String.raw`<strong>סעיפים א׳–ב׳:</strong> פתחו את ההגדרה של $T$ ושימו לב שהמשתנים $c$ ו-$d$ מופיעים רק דרך הסכום $c + d$, לכן $\operatorname{Im} T = U$.`,
+                String.raw`<strong>סעיף ג׳:</strong> מצאו $\ker T = \operatorname{Sp}\{x^2 - x^3\}$ והשתמשו בקואורדינטות כדי לבדוק אם 4 הווקטורים בת״ל!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $B = \{1+x+x^3,\; x+x^2-x^3,\; x^2+x^3\}$, $\dim U = \mathbf{3}$.</p>
                 <p><strong>ב. לא!</strong> הוצאת פרמטרים ב-$T$ מראה ש-$\operatorname{Im} T = U$, כך ש-$\dim\operatorname{Im} T = 3 < 4$ — $T$ לא על ואינה איזומורפיזם.</p>
@@ -312,7 +354,10 @@ window.CHAPTER_DATA.exams = {
               source: '2024ב מועד 81 · שאלה 5 (25 נק׳)',
               question: String.raw`א. (10 נק׳) תהי $A\in M_5(\mathbb{R})$. נתון שהווקטורים $(-1,2,2,0,-1)^t$ ו-$(-2,4,-6,0,2)^t$ הם פתרונות של $Ax=0$. הוכיחו שבמטריצה $A$ יש עמודת אפסים.<br>
               ב. (15 נק׳) נתונה $A_k = \begin{pmatrix}k&1&1\\1&k^2&1\\1&k&k\end{pmatrix}$. (1) מצאו את כל $k\in\mathbb{R}$ עבורם $P(A_k)\neq\{0\}$. (2) מצאו את חיתוך מרחבי הפתרונות שמצאתם.`,
-              hint: String.raw`בא׳: חסרו כפול 2 של הפתרון הראשון מהשני! בב׳: חשבו $|A_k| = (k-1)^2(k+1)^2$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> היעזרו בשני הפתרונות הנתונים: חסרו כפול $2$ של הפתרון הראשון מהפתרון השני כדי לקבל פתרון להומוגנית או לחלץ קשר בין העמודות!`,
+                String.raw`<strong>סעיף ב׳:</strong> חשבו את הדטרמיננטה $|A_k| = (k-1)^2(k+1)^2$, וזכרו לפצל ולהציב ידנית את הערכים שמאפסים אותה ($k=\pm 1$).`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> מכל משוואה במערכת $a_1x_1+a_2x_2+a_3x_3+a_4x_4+a_5x_5 = 0$, הצבת שני הפתרונות נותנת:</p>
                 $$-a_1 + 2a_2 + 2a_3 - a_5 = 0, \qquad -2a_1 + 4a_2 - 6a_3 + 2a_5 = 0$$
@@ -346,7 +391,10 @@ window.CHAPTER_DATA.exams = {
               source: '2024ג מועד 83 · שאלה 1 (25 נק׳)',
               question: String.raw`א. (12 נק׳) ב-$\mathbb{R}_3[x]$, הוכיחו ש-$\operatorname{Sp}\{a_1+b_1x+c_1x^2, a_2+b_2x+c_2x^2, a_3+b_3x+c_3x^2\} = \mathbb{R}_3[x]$ אם ורק אם $\operatorname{Sp}\{a_1+a_2x+a_3x^2, b_1+b_2x+b_3x^2, c_1+c_2x+c_3x^2\} = \mathbb{R}_3[x]$.<br>
               ב. (13 נק׳) תהי $O\neq A\in M_3(\mathbb{R})$ כך ש-$W_A^R \cap W_A^C = \{0\}$. הוכיחו ש-$\rho(A) = 1$.`,
-              hint: String.raw`בא׳: המטריצה של עמודות $A$ היא המשוחלפת של המטריצה של עמודות $B$! בב׳: משפט הממדים 8.3.6 נותן $2\rho(A) \le 3$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> בנו מטריצה $M$ שעמודותיה הן הקואורדינטות של הקבוצה הראשונה — שימו לב שהמשוחלפת $M^t$ מייצגת בדיוק את הקבוצה השנייה ($\rho(M)=\rho(M^t)$)!`,
+                String.raw`<strong>סעיף ב׳:</strong> שני המרחבים $W_R, W_C$ מוכלים ב-$\mathbb{R}^3$. הפעילו משפט הממדים 8.3.6 כדי לקבל $2\rho(A) \le 3$!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> נסמן $M = \begin{pmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{pmatrix}$. הקבוצה הראשונה פורשת $\iff \rho(M) = 3 \iff \rho(M^t) = 3 \iff$ הקבוצה השנייה פורשת (משפט 8.5.2 ו-3.10.6)! ✓</p>
                 <p><strong>ב.</strong> ממשפט הממדים 8.3.6: $\dim(W_A^R + W_A^C) = \dim W_A^R + \dim W_A^C - 0 = 2\rho(A) \le 3 \implies \rho(A) \le 1.5$. מאחר ש-$A\neq O$, $\rho(A) \ge 1$, ולכן <strong>$\rho(A) = 1$</strong>! ✓</p>
@@ -358,7 +406,10 @@ window.CHAPTER_DATA.exams = {
               source: '2024ג מועד 83 · שאלה 2 (25 נק׳)',
               question: String.raw`א. (12 נק׳) תהי $B\in M_n(\mathbb{R})$, ו-$U = \{X\in M_n(\mathbb{R}) \mid XB = X\}$. (1) הוכיחו ש-$U$ תת-מרחב. (2) הוכיחו שאם $B$ לא הפיכה אז כל $X\in U$ לא הפיכה.<br>
               ב. (13 נק׳) תהי $T:\mathbb{R}^3\to\mathbb{R}^3$ ($T\neq 0$) עם $\dim\operatorname{Im} T < \dim\ker T$. הוכיחו שמתקיים $T^2 = 0$ או $\operatorname{Im} T \oplus \ker T = \mathbb{R}^3$.`,
-              hint: String.raw`בא׳2: קחו $\det$ על $XB = X$! בב׳: סכום הממדים הוא $3$, לכן בהכרח $\dim\operatorname{Im} T = 1,\; \dim\ker T = 2$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> ב-2 קחו דטרמיננטה משני אגפי $XB = X$ כדי לקבוע האם $X$ או $B-I$ הפיכות!`,
+                String.raw`<strong>סעיף ב׳:</strong> ממשפט 9.6.1 סכום הממדים הוא $3$; בשילוב אי-השוויון הנתון נקבע מיד ש-$\dim\operatorname{Im} T = 1$ ו-$\dim\ker T = 2$.`
+              ],
               solution: String.raw`
                 <p><strong>א.1.</strong> $OB=O\implies O\in U$. ואם $X,Y\in U$: $(\alpha X+\beta Y)B = \alpha XB + \beta YB = \alpha X+\beta Y \in U$ (משפט 7.3.2׳). ✓<br>
                 <strong>א.2.</strong> $XB = X \implies |X|\cdot |B| = |X|$. מאחר ש-$|B|=0$, מקבלים $|X|=0 \implies X$ לא הפיכה! ✓</p>
@@ -375,7 +426,10 @@ window.CHAPTER_DATA.exams = {
               ב. (15 נק׳) תהי $A\in M_n(\mathbb{R})$ המקיימת $AA^t = I$.<br>
               &nbsp;&nbsp;1. הוכיחו: $\det(A+I) = \det A \cdot \det(A+I)$.<br>
               &nbsp;&nbsp;2. נתון בנוסף $A(A+I) = 2I$ ו-$n = 3$. חשבו את $\det A$ ואת $\det(A+I)$.`,
-              hint: String.raw`בא׳: קחו ערך מוחלט משני האגפים ($|9z|z|| = |-i| = 1$) כדי למצוא $|z|$, ואז הציבו בחזרה במשוואה! בב׳2: $A(A+I)=2I \implies A+I$ הפיכה $\implies |A+I|\neq 0 \implies |A|=1$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳ (מרוכבים):</strong> קחו ערך מוחלט משני האגפים ($|9z|z|| = |-i| = 1$) כדי לחלץ מיד את $|z| = \frac{1}{3}$, ואז הציבו בחזרה במשוואה!`,
+                String.raw`<strong>סעיף ב׳ (מטריצות):</strong> מהנתון כתבו $A(A+I) = 2I$, הסיקו ש-$A+I$ הפיכה ($\det(A+I)\neq 0$) וכך פסלו את $\lambda = -1$ וקבלו $|A|=1$.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> ניקח ערך מוחלט משני האגפים: $9|z|^2 = |-i| = 1 \implies |z| = \frac{1}{3}$.<br>
                 נציב $|z| = \frac{1}{3}$ במשוואה המקורית: $3z = -i \implies \mathbf{z = -\frac{1}{3}i}$.<br>
@@ -392,7 +446,10 @@ window.CHAPTER_DATA.exams = {
               &nbsp;&nbsp;1. האם ייתכן ש-$B$ הפיכה ולמערכת $Ax = v_4$ יש פתרון? נמקו.<br>
               &nbsp;&nbsp;2. הוכיחו או הפריכו: אם ל-$Ax = v_4$ אינסוף פתרונות אז $\rho(B) \le 2$.<br>
               ב. (10 נק׳) תהיינה $S,T:V\to V$ לינאריות ($\dim V < \infty$) כך ש-$\dim\operatorname{Im} T = \dim\operatorname{Im}(ST)$. הוכיחו ש-$\ker S \cap \operatorname{Im} T = \{0\}$.`,
-              hint: String.raw`בא׳1: $Ax=v_4$ פתירה $\iff v_4$ צ״ל של $v_1,v_2,v_3 \iff$ עמודות $B$ ת״ל! בב׳: הוכיחו ש-$\ker(ST) = \ker T$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> תרגמו $Ax = v_4$ לשפת צירוף לינארי של עמודות (משפט 2.5.3): המערכת פתירה $\iff v_4$ צ״ל של $v_1,v_2,v_3 \iff$ עמודות $B$ ת״ל!`,
+                String.raw`<strong>סעיף ב׳:</strong> השתמשו במשפט 9.6.1 כדי להראות $\dim\ker(ST) = \dim\ker T$, הסיקו $\ker(ST) = \ker T$ (כיוון ש-$\ker T \subseteq \ker(ST)$), ואז סגרו את החיתוך.`
+              ],
               solution: String.raw`
                 <p><strong>א.1. לא ייתכן!</strong> אם $Ax=v_4$ פתירה, $v_4$ צ״ל של $v_1,v_2,v_3$, ולכן עמודות $B$ ת״ל $\implies B$ אינה הפיכה (סתירה!). ✓<br>
                 <strong>א.2. נכון!</strong> למערכת $Ax=v_4$ יש $3$ נעלמים ואינסוף פתרונות $\implies$ יש לפחות משתנה חופשי אחד $\implies$ לכל היותר $2$ איברים פותחים בצורה המדורגת של $[A\mid v_4] = B \implies \rho(B) \le 2$! ✓</p>
@@ -406,7 +463,10 @@ window.CHAPTER_DATA.exams = {
               question: String.raw`תהי $T:\mathbb{R}_3[x]\to\mathbb{R}_3[x]$, $T(a+bx+cx^2) = (a-b+c)+(a+c)x+(2b-c)x^2$.<br>
               א. (10 נק׳) הוכיחו ש-$T$ איזומורפיזם. &nbsp;&nbsp; ב. (8 נק׳) מצאו נוסחה ל-$T^{-1}$.<br>
               ג. (7 נק׳) עבור $C=(1+x,\; 1+x^2,\; x+x^2)$, מצאו בסיס סדור $B$ כך ש-$[T]_B^C = I_3$.`,
-              hint: String.raw`בג׳: $b_i = T^{-1}(c_i)$!`,
+              hints: [
+                String.raw`<strong>סעיפים א׳–ב׳:</strong> חשבו את עמודות המטריצה המייצגת $[T]_B^C$ ובדקו הפיכות דרך הדטרמיננטה או דירוג.`,
+                String.raw`<strong>סעיף ג׳:</strong> כדי ש-$[T]_B^C = I_3$ נדרוש $T(b_i) = c_i$ לכל $i=1,2,3$, כלומר פשוט <strong>$b_i = T^{-1}(c_i)$</strong>!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $[T]_E = \begin{pmatrix}1&-1&1\\1&0&1\\0&2&-1\end{pmatrix}$ עם $\det([T]_E) = -1 \neq 0 \implies T$ איזומורפיזם (משפט 10.5.2)! ✓</p>
                 <p><strong>ב.</strong> $[T^{-1}]_E = ([T]_E)^{-1} = \begin{pmatrix}2&-1&1\\-1&1&0\\-2&2&-1\end{pmatrix}$, ולכן:
@@ -442,7 +502,10 @@ window.CHAPTER_DATA.exams = {
               &nbsp;&nbsp;1. אם $A, B, A-B$ הפיכות אז $A^2-B^2$ הפיכה.<br>
               &nbsp;&nbsp;2. אם $A+B$ ו-$A-B$ הפיכות אז $A^2-B^2$ הפיכה.<br>
               ב. יהיו $v_1,v_2,v_3\in\mathbb{R}^n$ כך ש-$\|v_1\|^2=\|v_2\|^2=\|v_3\|^2=4$, $v_2\cdot v_3 = 1$, ו-$v_1\cdot v_2 = v_1\cdot v_3 = 0$. מצאו את $\dim U$ ($U=\operatorname{Sp}\{v_1,v_2,v_3\}$) ובסיס אורתוגונלי ל-$U$ במונחי $v_1,v_2,v_3$.`,
-              hint: String.raw`בא׳2: בחרו $A=\begin{pmatrix}0&0\\1&0\end{pmatrix},\; B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$! בב׳: הפעילו גרם-שמידט ישירות על $v_1,v_2,v_3$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> כדי להפריך $\operatorname{tr}(AB)=0 \implies \operatorname{tr}(A)=0$ או $\operatorname{tr}(B)=0$, נסו $A = \begin{pmatrix}0&0\\1&0\end{pmatrix}$ ו-$B = \begin{pmatrix}0&1\\0&0\end{pmatrix}$ (מטריצות יחידה לא אלכסוניות!).`,
+                String.raw`<strong>סעיף ב׳:</strong> הפעילו גרם-שמידט שלב-אחר-שלב ישירות על $v_1, v_2, v_3$ — וודאו אורתוגונליות של כל זוג בסוף.`
+              ],
               solution: String.raw`
                 <p><strong>א.1. לא נכון!</strong> $A=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\; B=\begin{pmatrix}-1&0\\0&1\end{pmatrix}$: שלושתן הפיכות, אבל $A^2-B^2 = I - I = O$. ✓<br>
                 <strong>א.2. לא נכון!</strong> $A=\begin{pmatrix}0&0\\1&0\end{pmatrix},\; B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$: $A+B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ ו-$A-B=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ שתיהן הפיכות, אבל $A^2 = B^2 = O \implies A^2-B^2 = O$! ✓</p>
@@ -457,7 +520,10 @@ window.CHAPTER_DATA.exams = {
               ב. נתונה $A = \begin{pmatrix}2&-a&1-a\\0&a+3&a\\0&-a-2&1-a\end{pmatrix}$, $a\in\mathbb{R}$.<br>
               &nbsp;&nbsp;1. הוכיחו שלכל $a\in\mathbb{R}$, $A$ לכסינה.<br>
               &nbsp;&nbsp;2. חשבו את $\det(A)$.`,
-              hint: String.raw`בא׳: קחו עקבה! ואז הניחו בשלילה $A$ הפיכה, כפלו משמאל ב-$A^{-1}$ וקחו עקבה שוב! בב׳: בפולינום האופייני בצעו $R_2\leftarrow R_2+R_3$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> קחו עקבה משני האגפים! ואז הניחו בשלילה ש-$A$ הפיכה, כפלו משמאל ב-$A^{-1}$ וקחו עקבה שוב כדי לקבל סתירה.`,
+                String.raw`<strong>סעיף ב׳:</strong> בחישוב הפולינום האופייני $\det(tI-A)$, בצעו תחילה $R_2\leftarrow R_2+R_3$ כדי לחשוף גורם משותף מיד!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $\operatorname{tr}(A) = \operatorname{tr}(AB) - \operatorname{tr}(BA) = 0$ (למה 10.7.6).<br>
                 נניח בשלילה ש-$A$ הפיכה ($\det A \neq 0$). נכפול משמאל ב-$A^{-1}$: $B - A^{-1}BA = I$. ניקח עקבה: $\operatorname{tr}(B) - \operatorname{tr}(A^{-1}BA) = \operatorname{tr}(I) = n \implies 0 = n$ — סתירה! לכן <strong>$\det A = 0$</strong>. ✓</p>
@@ -473,7 +539,10 @@ window.CHAPTER_DATA.exams = {
               ב. תהי $T:V\to V$ לינארית מעל $\mathbb{C}$ ($\dim V < \infty$) המקיימת $T^2 + T - 2I = O$.<br>
               &nbsp;&nbsp;1. הוכיחו של-$T$ לכל היותר 2 ע״ע שונים ומצאו אותם.<br>
               &nbsp;&nbsp;2. נתון בנוסף שקיים $n\in\mathbb{N}$ כך ש-$T^n = I$. הוכיחו ש-$T = I$.`,
-              hint: String.raw`בא׳: קחו צ״ל לא טריוויאלי $\sum\alpha_i(v_i-w)=0$ והראו ש-$\sum\alpha_i \neq 0$! בב׳: $(T+2I)(T-I)=O$ והשתמשו ב-$T^n v = (-2)^n v$ כדי לפסול $\lambda=-2$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> הניחו $\sum \alpha_i(v_i - w) = 0$, פתחו סוגריים ל-$\sum \alpha_i v_i - (\sum \alpha_i)w = 0$, והשתמשו בכך ש-$w$ אינו צ״ל של $v_i$!`,
+                String.raw`<strong>סעיף ב׳:</strong> פרקו לגורמים $(T+2I)(T-I)=O$ לקבלת ע״ע אפשריים $\lambda\in\{-2,1\}$. הפעילו $T^n v = (-2)^n v$ כדי לפסול את $\lambda = -2$!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> קיימים $\alpha_1,\dots,\alpha_m$ לא כולם 0 כך ש-$\sum \alpha_i(v_i-w)=0 \implies \sum \alpha_i v_i = (\sum \alpha_i)w$. אילו $\sum\alpha_i = 0$, נקבל $\sum\alpha_i v_i = 0$ — סתירה לבת״ל! לכן $\sum\alpha_i \neq 0$, מחלקים ומקבלים $w \in \operatorname{Sp}\{v_1,\dots,v_m\}$. ✓</p>
                 <p><strong>ב.1.</strong> אם $Tv=\lambda v$ ($v\neq 0$), אז $(\lambda^2+\lambda-2)v=0 \implies (\lambda+2)(\lambda-1)=0 \implies \lambda\in\{1, -2\}$. ✓<br>
@@ -487,7 +556,10 @@ window.CHAPTER_DATA.exams = {
               question: String.raw`א. נתונות $A_{n\times m}$ ו-$B_{m\times k}$ ($m<n$) כך ש-$\rho(A)=m$. הוכיחו ש-$\rho(AB) = \rho(B)$.<br>
               ב. ב-$\mathbb{R}^4$, נתונים $U=\operatorname{Sp}\{(1,1,1,1),\; (a,2a+1,1,2a+1),\; (a,a,1,a^2)\}$ ו-$W=\operatorname{Sp}\{(1,2,1,a+2),\; (1,1,2,1)\}$.<br>
               &nbsp;&nbsp;1. מצאו את $\dim U$ לכל $a\in\mathbb{R}$. &nbsp;&nbsp; 2. לאילו ערכי $a$ מתקיים $U\oplus W = \mathbb{R}^4$?`,
-              hint: String.raw`בא׳: $\dim P(A)=m-m=0 \implies P(AB)=P(B)$! בב׳: דרגו את 3 הווקטורים כשורות!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> מאחר של-$A$ דרגה מלאה ($m$), מתקיים $P(A) = \{0\}$ ולכן $P(AB) = P(B)$ — השתמשו במשפט 8.6.1!`,
+                String.raw`<strong>סעיף ב׳:</strong> שימו את שלושת הווקטורים כשורות במטריצה ודרגו כדי למצוא בסיס נקי ל-$W$ ואת $\dim W$.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $\rho(A)=m \implies P(A)=\{0\} \implies (ABx=0 \iff Bx=0) \implies P(AB)=P(B) \implies \rho(AB) = k-\dim P(AB) = k-\dim P(B) = \rho(B)$! ✓</p>
                 <p><strong>ב.1.</strong> בדירוג מקבלים: עבור $a\neq 1$ מתקבל $\dim U = \mathbf{3}$; עבור $a=1$ מתקבל $\dim U = \mathbf{2}$.<br>
@@ -500,7 +572,10 @@ window.CHAPTER_DATA.exams = {
               source: '2023ב מועד 82 · שאלה 5 (25 נק׳)',
               question: String.raw`א. מעל $\mathbb{F} = \mathbb{Z}_5$, הוכיחו שלכל $a\in\mathbb{Z}_5$, הקבוצה $B = \{u_1=1+ax^2,\; u_2=ax+x^2,\; u_3=1+(a+1)x\}$ היא בסיס של $\mathbb{Z}_5[x]_3$ (פולינומים ממעלה $< 3$).<br>
               ב. תהי $T:\mathbb{F}_3[x]\to\mathbb{F}_3[x]$ המקיימת $T(u_1)=1-x,\; T(u_2)=-1-x^2,\; T(u_3)=-2x+x^2$ (מעל $\mathbb{R}$). הוכיחו ש-$T$ איזומורפיזם.`,
-              hint: String.raw`בא׳: חשבו דטרמיננטה ($-a^2-a-1$) והציבו את כל 5 הערכים $a=0,1,2,3,4$ מודולו $5$! בב׳: בדקו $\det \neq 0$ עבור תמונות הבסיס!`,
+              hints: [
+                String.raw`<strong>סעיף א׳ (מעל $\mathbb{Z}_5$):</strong> חשבו את הדטרמיננטה מודולו $5$ (מתקבל $-a^2 - a - 1 \equiv_5 4a^2+4a+4$), והציבו את כל 5 הערכים $a=0,1,2,3,4$!`,
+                String.raw`<strong>סעיף ב׳:</strong> כתבו את תמונות איברי הבסיס כעמודות ובדקו האם הדטרמיננטה שונה מאפס מודולו $5$!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $\det\begin{pmatrix}1&0&a\\0&a&1\\1&a+1&0\end{pmatrix} = -a^2 - a - 1$. נבדוק לכל $a\in\mathbb{Z}_5$: $a=0\mapsto 4$; $a=1\mapsto 2$; $a=2\mapsto 3$; $a=3\mapsto 2$; $a=4\mapsto 3$. אף ערך לא נותן $0$! לכן המטריצה הפיכה לכל $a\in\mathbb{Z}_5$, והקבוצה $B$ בסיס! ✓</p>
                 <p><strong>ב.</strong> דטרמיננטת קואורדינטות התמונות לפי $E=(1,x,x^2)$ היא $\begin{vmatrix}1&-1&0\\-1&0&-2\\0&-1&1\end{vmatrix} = -3 \neq 0$ (מעל $\mathbb{R}$). לכן $\{T(u_1),T(u_2),T(u_3)\}$ בסיס $\implies \operatorname{Im} T = \mathbb{R}_3[x] \implies$ ממסקנה 9.6.2 $T$ איזומורפיזם! ✓</p>

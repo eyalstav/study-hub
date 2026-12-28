@@ -437,7 +437,10 @@ window.CHAPTER_DATA.ch08 = {
               $$U = \operatorname{Sp}\left\{\begin{pmatrix}a&a\\a&a\end{pmatrix},\; \begin{pmatrix}a&2a+1\\1&2a+1\end{pmatrix},\; \begin{pmatrix}a&a\\1&a^2\end{pmatrix}\right\}, \quad W = \operatorname{Sp}\left\{\begin{pmatrix}1&3\\1&a+2\end{pmatrix},\; \begin{pmatrix}1&1\\2&1\end{pmatrix}\right\}$$
               א. קבעו את $\dim U$ לפי ערכי $a\in\mathbb{R}$.<br>
               ב. האם קיים $a\in\mathbb{R}$ עבורו $U \oplus W = M_2(\mathbb{R})$?`,
-              hint: String.raw`עברו לקואורדינטות לפי הבסיס הסטנדרטי $E=(E_{11},E_{12},E_{21},E_{22})$ ודרגו! בסעיף ב׳: כדי ש-$U\oplus W = M_2(\mathbb{R})$ חייבים $\dim U + \dim W = 4$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> תרגמו כל מטריצה לווקטור קואורדינטות ב-$\mathbb{R}^4$ לפי הבסיס הסטנדרטי $E=(E_{11},E_{12},E_{21},E_{22})$ ודרגו!`,
+                String.raw`<strong>מפתח לסעיף ב׳:</strong> כדי ש-$U\oplus W = M_2(\mathbb{R})$ (משפט 8.3.7), חייבים ש-$\dim U + \dim W = 4$ וגם $U\cap W = \{O\}$.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> נשים את וקטורי הקואורדינטות כשורות ונדרג:</p>
                 $$\begin{pmatrix}a&a&a&a\\a&2a+1&1&2a+1\\a&a&1&a^2\end{pmatrix} \xrightarrow{\substack{R_2\leftarrow R_2-R_1\\R_3\leftarrow R_3-R_1}} \begin{pmatrix}a&a&a&a\\0&a+1&1-a&a+1\\0&0&1-a&a^2-a\end{pmatrix}$$
@@ -462,7 +465,10 @@ window.CHAPTER_DATA.ch08 = {
               question: String.raw`תהיינה $A_{n\times m}$ ו-$B_{m\times n}$ ($m < n$) כך ש-$\rho(A) = m$.<br>
               א. הוכיחו ש-$\rho(AB) = \rho(B)$.<br>
               ב. נתון בנוסף $BAB = O$. הוכיחו כי $\rho(B) \le \min\!\left(n, \dfrac{m}{2}\right)$.`,
-              hint: String.raw`בא׳: $\rho(A)=m$ (עמודות $A$ בת״ל!) $\implies P(A)=\{0\} \implies P(AB)=P(B)$! בב׳: עמודות $AB$ פותרות $Bx=0$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> מ-$\rho(A)=m$ נובע של-$A$ אין משתנים חופשיים (עמודות $A$ בת״ל), ולכן $P(A) = \{0\}$! הסיקו מזה $P(AB) = P(B)$ והשתמשו במשפט 8.6.1.`,
+                String.raw`<strong>סעיף ב׳:</strong> קראו את התנאי $B(AB)=O$ כעמודות: כל עמודה של $AB$ נמצאת ב-$P(B)$, ולכן $\rho(AB) \le \dim P(B) = n - \rho(B)$!`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> מאחר ש-$A$ מסדר $n\times m$ ו-$\rho(A)=m$, לפי 8.6.1: $\dim P(A) = m - m = 0 \implies P(A) = \{0\}$.</p>
                 <p>נוכיח $P(AB) = P(B)$: אם $Bx=0$ ברור ש-$ABx=0$. להיפך, אם $ABx=0$ אז $Bx \in P(A) = \{0\} \implies Bx=0$. לכן $P(AB)=P(B)$, וממשפט 8.6.1:</p>
@@ -478,7 +484,10 @@ window.CHAPTER_DATA.ch08 = {
               source: 'מבחן אמיתי · 2024ב מועד 81 ש׳ 3ב',
               question: String.raw`נתון הבסיס הסדור $B = \left(u_1=\begin{pmatrix}1&1\\1&1\end{pmatrix},\; u_2=\begin{pmatrix}1&0\\-1&0\end{pmatrix},\; u_3=\begin{pmatrix}0&1\\0&-1\end{pmatrix}\right)$ של $U = \operatorname{Sp}(B) \subseteq M_2(\mathbb{R})$.<br>
               יהי $C = (c_1,c_2,c_3)$ בסיס סדור של $U$, ונתון ש-$M = \begin{pmatrix}1&0&1\\0&1&1\\0&1&0\end{pmatrix}$ היא מטריצת המעבר <strong>מ-$B$ ל-$C$</strong>. מצאו את הבסיס $C$.`,
-              hint: String.raw`חשבו את $M^{-1}$ (שהיא מטריצת המעבר מ-$C$ ל-$B$!) או קראו ישירות מעמודות $M$ את $[u_j]_C$ והפכו את המשוואות!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> זהו את כיוון $M$: אם $M$ מעבירה מ-$B$ ל-$C$ ($[v]_C = M[v]_B$), אז $M^{-1}$ מעבירה מ-$C$ ל-$B$.`,
+                String.raw`<strong>הצעד המרכזי:</strong> חשבו את $M^{-1}$ (או קראו ישירות מעמודות $M$ את $[u_j]_C$ והפכו את המשוואות) כדי לשחזר את וקטורי $B$.`
+              ],
               solution: String.raw`
                 <p>מעמודות $M$ (או ע״י חישוב $M^{-1}$):</p>
                 $$u_1 = c_1, \qquad u_2 = c_2 + c_3, \qquad u_3 = c_1 + c_2$$
@@ -497,7 +506,10 @@ window.CHAPTER_DATA.ch08 = {
               source: 'מבחן אמיתי · 2024ג מועד 83 ש׳ 1ב',
               question: String.raw`תהי $O \neq A \in M_3(\mathbb{R})$. נסמן ב-$W_R$ את מרחב השורות של $A$ וב-$W_C$ את מרחב העמודות של $A$.<br>
               נתון $W_R \cap W_C = \{0\}$. הוכיחו ש-<strong>$\rho(A) = 1$</strong>.`,
-              hint: String.raw`השתמשו במשפט הממדים 8.3.6 על $W_R + W_C \subseteq \mathbb{R}^3$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> שימו לב ששני המרחבים $W_R$ ו-$W_C$ מוכלים ב-$\mathbb{R}^3$, ולכן $\dim(W_R + W_C) \le 3$.`,
+                String.raw`<strong>הצעד המרכזי:</strong> הציבו במשפט הממדים 8.3.6: $\dim(W_R\cap W_C) = \rho(A) + \rho(A) - \dim(W_R+W_C) \ge 2\rho(A) - 3$!`
+              ],
               solution: String.raw`
                 <p>מאחר ש-$A\neq O$, מתקיים $\rho(A) \ge 1$. בנוסף, ממשפט 8.5.2 מתקיים $\dim W_R = \dim W_C = \rho(A)$.</p>
                 <p>שניהם תת-מרחבים של $\mathbb{R}^3$, ולכן $W_R + W_C \subseteq \mathbb{R}^3 \implies \dim(W_R + W_C) \le 3$. ממשפט הממדים 8.3.6 ומהנתון $\dim(W_R\cap W_C) = 0$:</p>
@@ -513,7 +525,10 @@ window.CHAPTER_DATA.ch08 = {
               $$A = \{a_1+b_1x+c_1x^2,\; a_2+b_2x+c_2x^2,\; a_3+b_3x+c_3x^2\}$$
               $$B = \{a_1+a_2x+a_3x^2,\; b_1+b_2x+b_3x^2,\; c_1+c_2x+c_3x^2\}$$
               הוכיחו: $\operatorname{Sp}(A) = \mathbb{R}_3[x] \iff \operatorname{Sp}(B) = \mathbb{R}_3[x]$.`,
-              hint: String.raw`בנו מטריצה $M$ מסדר $3\times 3$ שעמודותיה הם וקטורי הקואורדינטות של $A$ — ואז מה הן עמודות $M^t$? השתמשו ב-$\rho(M) = \rho(M^t)$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> כתבו את וקטורי הקואורדינטות של הקבוצה הראשונה כעמודות במטריצה $M$ מסדר $3\times 3$.`,
+                String.raw`<strong>הטריק:</strong> הביטו על המטריצה המשוחלפת $M^t$ — עמודותיה הן בדיוק וקטורי הקבוצה השנייה! השתמשו ב-$\rho(M) = \rho(M^t)$.`
+              ],
               solution: String.raw`
                 <p>נסמן $M = \begin{pmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{pmatrix}$.</p>
                 <ul>
@@ -529,7 +544,10 @@ window.CHAPTER_DATA.ch08 = {
               level: 4,
               source: 'מבחן אמיתי · 2024ב מועד 81 ש׳ 5א (מותאם)',
               question: String.raw`תהי $A\in M_5(\mathbb{R})$ עם $P(A) = \operatorname{Sp}\{v_1, v_2\}$ (כלומר $\rho(A) = 3$), כאשר $v_1 = (1, 0, 2, -2, -1)^t$ ו-$v_2 = (2, 0, 4, -4, 0)^t$. הוכיחו שבמטריצה $A$ יש <strong>עמודת אפסים</strong> (ואיזו עמודה זו!).`,
-              hint: String.raw`זכרו: $\mathbf{e}_j \in P(A) \iff A\mathbf{e}_j = 0 \iff$ העמודה ה-$j$ של $A$ היא עמודת אפסים! מצאו צירוף לינארי פשוט של $v_1$ ו-$v_2$ שנותן $\mathbf{e}_j$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> זכרו ש-$\mathbf{e}_j \in P(A) \iff A\mathbf{e}_j = 0 \iff$ העמודה ה-$j$ של $A$ היא עמודת אפסים!`,
+                String.raw`<strong>הצעד המרכזי:</strong> מכיוון ש-$P(A)$ מרחב לינארי (סגור לצירופים לינאריים), חפשו צירוף לינארי פשוט של $v_1$ ו-$v_2$ ששווה לווקטור יחידה $\mathbf{e}_j$.`
+              ],
               solution: String.raw`
                 <p>נחשב את הצירוף הלינארי $2v_1 - v_2$:</p>
                 $$2v_1 - v_2 = 2(1,0,2,-2,-1)^t - (2,0,4,-4,0)^t = (0,0,0,0,-2)^t$$

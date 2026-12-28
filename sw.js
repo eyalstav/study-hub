@@ -1,4 +1,4 @@
-const CACHE_NAME = 'la20109-v2';
+const CACHE_NAME = 'la20109-v3';
 
 const PRECACHE_URLS = [
   './',
@@ -21,7 +21,8 @@ const PRECACHE_URLS = [
   './data/ch10.js',
   './data/ch11.js',
   './data/ch12.js',
-  './data/exams.js'
+  './data/exams.js',
+  './data/mastery.js'
 ];
 
 self.addEventListener('install', (e) => {

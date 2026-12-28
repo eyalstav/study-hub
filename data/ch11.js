@@ -416,7 +416,10 @@ window.CHAPTER_DATA.ch11 = {
               ב. הוכיחו ש-$A$ ו-$B$ מתחלפות.<br>
               ג. אם ל-$A$ ול-$B$ יש ע״ע משותף $\lambda$ לאותו ו״ע $v$, מצאו את $\lambda$.<br>
               ד. הוכיחו שאם $A$ לכסינה, אז גם $B$ לכסינה.`,
-              hint: String.raw`בא׳: פתחו סוגריים, העבירו אגף ובודדו $I = A(\dots)$ כדי להוכיח ש-$A$ הפיכה! ואז קחו $\det$!`,
+              hints: [
+                String.raw`<strong>סעיף א׳:</strong> פתחו סוגריים ב-$(A-I)(A+2I) = AB$, העבירו את $AB$ אגף, ובודדו את $2I$ כדי לכתוב $A(\cdots) = I$ (וכך תוכיחו ש-$A$ הפיכה!).`,
+                String.raw`<strong>המשך (ב׳–ד׳):</strong> ממסקנה 4.5.2 גם $(\cdots)A = I$ — השוו כדי לקבל $AB = BA$! ואז הפעילו את המשוואה על ו״ע $v$ של $A$ כדי להוכיח ש-$v$ הוא גם ו״ע של $B$.`
+              ],
               solution: String.raw`
                 <p><strong>א.</strong> $A^2 + A - 2I = AB \implies A\!\left(\frac{1}{2}A - \frac{1}{2}B + \frac{1}{2}I\right) = I \implies$ ממסקנה 4.5.2, $A$ הפיכה! ניקח דטרמיננטה: $0 \neq |A||B| = |A-I||A+2I| \implies |A-I|\neq 0$ ו-$|A+2I|\neq 0 \implies$ $1$ ו-$-2$ אינם ע״ע של $A$. ✓</p>
                 <p><strong>ב.</strong> ממסקנה 4.5.2 גם $\left(\frac{1}{2}A - \frac{1}{2}B + \frac{1}{2}I\right)A = I \implies A^2 - BA + A = 2I = A^2 - AB + A \implies \mathbf{AB = BA}$. ✓</p>
@@ -432,7 +435,10 @@ window.CHAPTER_DATA.ch11 = {
               source: 'ממ״ן 15 · 2025א ש׳ 2',
               question: String.raw`נתונות מטריצות דומות $A = \begin{pmatrix}6&4&36\\0&b&0\\0&a&2\end{pmatrix}$ ו-$B = \begin{pmatrix}8&0&-2\\-9&a&3\\4&0&c\end{pmatrix}$ ($a\neq 4$).<br>
               מצאו את כל האפשרויות ל-$(a,b,c)$ והוכיחו שבכולן הן לכסינות.`,
-              hint: String.raw`השוו פולינומים אופייניים $P_A(t) = (t-6)(t-b)(t-2)$ ו-$P_B(t) = (t-a)(t^2 - (8+c)t + 8c+8)$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> חשבו את הפולינום האופייני של כל מטריצה בנפרד: $P_A(t) = (t-6)(t-b)(t-2)$ ו-$P_B(t) = (t-a)(t^2 - (8+c)t + 8c + 8)$.`,
+                String.raw`<strong>הצעד המרכזי:</strong> מטריצות דומות חייבות להיות בעלות אותו פולינום אופייני — השוו שורשים/מקדמים וקבלו מקרים בודדים ל-$a,b,c$!`
+              ],
               solution: String.raw`
                 <p>ממשפט 11.4.3: $P_A(t) = P_B(t)$. כיוון ש-$a\neq 4$, האפשרויות ל-$a$ הן $a=2$ או $a=6$ (כמו כן $a=b$ לאפשרויות שונות):</p>
                 <ul>
@@ -447,7 +453,10 @@ window.CHAPTER_DATA.ch11 = {
               level: 3,
               source: 'ממ״ן 15 · 2025א ש׳ 3',
               question: String.raw`הוכיחו או הפריכו: קיימת העתקה לינארית $T:V\to V$ ($\dim V < \infty$) מעל $\mathbb{R}$ המקיימת גם $T^2 - 3T + 2I = O$ וגם $T^4 - 2T^3 + T^2 = I$.`,
-              hint: String.raw`מהראשון: הע״ע האפשריים של $T$ הם רק $1, 2$ (והיא חייבת שיהיה לפחות ע״ע אחד מעל $\mathbb{C}$!). הציבו $\lambda=1,2$ במשוואה השנייה!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> מהמשוואה הראשונה, אם $Tv = \lambda v$ ($v\neq 0$), מקבלים תנאי ריבועי על $\lambda$ שמשאיר רק את $\lambda \in \{1, 2\}$!`,
+                String.raw`<strong>המשך:</strong> מעל $\mathbb{C}$ קיים לפחות ע״ע אחד (המשפט היסודי של האלגברה!) — הציבו כל אפשרות $\lambda = 1, 2$ במשוואה השנייה.`
+              ],
               solution: String.raw`
                 <p><strong>לא קיימת!</strong> מהמשוואה הראשונה $(T-I)(T-2I)=O$. מעל $\mathbb{C}$ (או ע״י מעבר למטריצה מייצגת), יש ל-$T$ לפחות ע״ע אחד $\lambda\in\mathbb{C}$ המקיים $(\lambda-1)(\lambda-2)=0$, כלומר $\lambda\in\{1, 2\}$.</p>
                 <p>אם $Tv = \lambda v$ ($v\neq 0$), נציב במשוואה השנייה: $(\lambda^4 - 2\lambda^3 + \lambda^2)v = v \implies \lambda^4 - 2\lambda^3 + \lambda^2 - 1 = 0$.</p>
@@ -463,7 +472,10 @@ window.CHAPTER_DATA.ch11 = {
               level: 3,
               source: 'לכסינות מעל Q / R / C',
               question: String.raw`הציגו דוגמה למטריצה $A\in M_2(\mathbb{R})$ שלכסינה מעל $\mathbb{C}$ אך לא מעל $\mathbb{R}$, ודוגמה למטריצה שאינה לכסינה אפילו מעל $\mathbb{C}$.`,
-              hint: String.raw`סיבוב ב-$90^\circ$ וגזירה (בלוק ז׳ורדן)!`,
+              hints: [
+                String.raw`<strong>טיפ ראשון:</strong> למטריצה לא לכסינה מעל $\mathbb{R}$ אבל כן מעל $\mathbb{C}$, חשבו על מטריצת סיבוב ב-$90^\circ$ ($P(t) = t^2 + 1$).`,
+                String.raw`<strong>טיפ שני:</strong> למטריצה לא לכסינה מעל אף שדה, קחו בלוק ז׳ורדן $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ ($m_a(0)=2$, $m_g(0)=1$).`
+              ],
               solution: String.raw`
                 <ul>
                   <li><strong>לכסינה מעל $\mathbb{C}$ בלבד:</strong> $A = \begin{pmatrix}0&-1\\1&0\end{pmatrix}$ עם $P_A(t) = t^2 + 1$ (שורשים $\pm i \notin \mathbb{R}$, אבל 2 שורשים שונים ב-$\mathbb{C}$!).</li>
@@ -477,7 +489,10 @@ window.CHAPTER_DATA.ch11 = {
               source: 'מבחן אמיתי · 2025א מועד 81 ש׳ 5ב',
               question: String.raw`מצאו את <strong>כל</strong> הערכים של $a\in\mathbb{R}$ שעבורם המטריצה הבאה <strong>אינה לכסינה</strong> מעל $\mathbb{R}$:
               $$A = \begin{pmatrix}a & 4 & -4 \\ 4 & 4 & 2 \\ 4 & 2 & 4\end{pmatrix}$$`,
-              hint: String.raw`חשבו $P_A(t) = |tI - A|$ בעזרת $C_2\leftarrow C_2 + C_3$! תקבלו $(t-a)(t-2)(t-6)$ — ואז בדקו רק את המקרים $a=2$ ו-$a=6$!`,
+              hints: [
+                String.raw`<strong>פתיחה:</strong> חשבו את הפולינום האופייני $P_A(t) = |tI - A|$ — פעולת עמודות $C_2\leftarrow C_2 + C_3$ מוציאה גורם מיד!`,
+                String.raw`<strong>מבחן לכסינות:</strong> תקבלו $P_A(t) = (t-a)(t-2)(t-6)$. עבור $a\notin\{2,6\}$ יש 3 ע״ע שונים $\implies$ לכסינה מיד! בדקו ידנית רק את $a=2$ ו-$a=6$ (דרשו $\rho(aI-A)=1$).`
+              ],
               solution: String.raw`
                 <p>בפולינום האופייני, נבצע $C_2\leftarrow C_2+C_3$ ואז $R_3\leftarrow R_3-R_2$:</p>
                 $$P_A(t) = \begin{vmatrix}t-a&-4&4\\-4&t-4&-2\\-4&-2&t-4\end{vmatrix} = (t-6)\begin{vmatrix}t-a&0&4\\-4&1&-2\\0&0&t-2\end{vmatrix} = (t-a)(t-2)(t-6)$$
@@ -495,7 +510,10 @@ window.CHAPTER_DATA.ch11 = {
               source: 'מבחן אמיתי · 2025א מועד 84 ש׳ 5א',
               question: String.raw`מצאו את <strong>כל</strong> הערכים של $a\in\mathbb{C}$ שעבורם המטריצות הבאות <strong>דומות</strong> מעל $\mathbb{C}$:
               $$A = \begin{pmatrix}a&-a&a-1\\0&a^2&-a\\a&0&a\end{pmatrix}, \qquad B = \begin{pmatrix}a^2&-2a&a\\-a&0&a\\-a&-2a&2a\end{pmatrix}$$`,
-              hint: String.raw`התחילו משמורת הדטרמיננטה $|A| = |B|$ כדי למצוא מועמדים בודדים ל-$a$, ואז בדקו פולינום אופייני ולכסינות!`,
+              hints: [
+                String.raw`<strong>סינון מהיר:</strong> התחילו משמורת הדטרמיננטה $|A| = |B|$ (ומ-$\operatorname{tr}(A)=\operatorname{tr}(B)$) כדי לצמצם מועמדים בודדים ל-$a$.`,
+                String.raw`<strong>בדיקה סופית:</strong> לכל מועמד $a$, השוו פולינום אופייני ולכסינות — אם שתיהן לכסינות עם אותם ע״ע, הן דומות לאותה אלכסונית $D$ ולכן דומות זו לזו!`
+              ],
               solution: String.raw`
                 <p>נחשב דטרמיננטות (פיתוח לפי עמודה 1 ב-$A$, ושורה 2 ב-$B$):</p>
                 $$|A| = 2a^3, \qquad |B| = 2a^4 \implies 2a^3(1 - a) = 0 \implies a = 0 \text{ או } a = 1$$
